@@ -3036,7 +3036,9 @@ const App = (() => {
           result = await UserAuth.login(email, password, rememberMe);
         }
 
-        if (result.ok) {
+        if (result.ok && result.needsLoginCode) {
+          _showLoginOTPStep(result.email || email, result.userId);
+        } else if (result.ok) {
           console.log(`[LOGIN] ✓ Success: ${email}`);
           _dismissLoginScreen();
         } else {
@@ -3257,8 +3259,9 @@ const App = (() => {
   }
 
   function _showLoginError(msg) {
-    // Use the dedicated error box if available, otherwise inline
-    const errBox = $('login-error');
+    const otpStep = $('login-otp-step');
+    const otpVisible = otpStep && otpStep.style.display === 'block';
+    const errBox = (otpVisible && $('login-error-otp')) ? $('login-error-otp') : $('login-error');
     if (errBox) {
       errBox.textContent = msg;
       errBox.classList.add('visible');

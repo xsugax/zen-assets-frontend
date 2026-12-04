@@ -632,13 +632,19 @@ const UserAuth = (() => {
       body: { 
         email, 
         password,
+        rememberMe: rememberMe === true,
         deviceId: typeof DeviceManager !== 'undefined' ? DeviceManager.getDeviceId() : undefined,
         deviceName: typeof DeviceManager !== 'undefined' ? DeviceManager.getDeviceName() : undefined,
       },
       auth: false,
     });
 
-    // Direct login — backend returns token immediately (no OTP)
+    if (result.ok && result.needsLoginCode) {
+      _pendingRememberMe = rememberMe === true;
+      return { ok: true, needsLoginCode: true, userId: result.userId, email: result.email || email };
+    }
+
+    // Direct login — remembered sessions return a token immediately
     if (result.ok && result.token) {
       // Block suspended/frozen/blocked users from logging in
       const userStatus = (result.user.status || 'active').toLowerCase();
@@ -722,11 +728,17 @@ const UserAuth = (() => {
       body: { 
         email, 
         pin,
+        rememberMe: rememberMe === true,
         deviceId: typeof DeviceManager !== 'undefined' ? DeviceManager.getDeviceId() : undefined,
         deviceName: typeof DeviceManager !== 'undefined' ? DeviceManager.getDeviceName() : undefined,
       },
       auth: false,
     });
+
+    if (result.ok && result.needsLoginCode) {
+      _pendingRememberMe = rememberMe === true;
+      return { ok: true, needsLoginCode: true, userId: result.userId, email: result.email || email };
+    }
 
     if (result.ok && result.token) {
       const session = {
@@ -842,8 +854,8 @@ const UserAuth = (() => {
       const hasRefresh = (typeof TokenManager !== 'undefined' && !!TokenManager.loadTokens().refreshToken)
         || !!_loadRefresh();
       if (!hasRefresh) {
-        _persistAuth(null);
-        return false;
+      _persistAuth(null);
+      return false;
       }
       return true;
     }
@@ -945,7 +957,7 @@ const UserAuth = (() => {
         userId: sessionBefore?.userId,
       });
     }
-
+    
     // ═ STEP 1: Clear Auth FIRST (most important — do this before anything else) ═
     console.log('🔐 LOGOUT: Clearing authentication...');
     localStorage.removeItem(STORAGE_REMEMBER);
@@ -1308,7 +1320,7 @@ const UserAuth = (() => {
   function _sendEmail(type, data) {
     try {
       fetch('/api/email/' + type, {
-        method: 'POST',
+      method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       }).catch(function () { /* silent — email is non-blocking */ });

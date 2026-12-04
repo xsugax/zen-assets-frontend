@@ -432,7 +432,7 @@ small { font-size: .8em; opacity: .7; display: block; }
   padding: 14px 36px;
   background: rgba(6, 8, 14, 0.92);
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(212, 165, 116, 0.18);
+  border-bottom: 1px solid #9a7b4f;
   flex-shrink: 0;
   box-shadow: 0 2px 24px rgba(0,0,0,0.4);
 }

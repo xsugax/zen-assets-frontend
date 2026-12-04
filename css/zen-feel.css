@@ -304,14 +304,11 @@
   position: relative;
   gap: 18px;
   padding: 28px 22px 22px;
-  border-radius: 28px;
+  border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04) 14%, rgba(8,12,18,0.72));
-  border: 1.5px solid rgba(240, 215, 164, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.38),
-    inset 0 -18px 28px rgba(0,0,0,0.28),
-    0 32px 70px rgba(0,0,0,0.42);
+    rgba(12, 16, 24, 0.96);
+  border: 1px solid #9a7b4f;
+  box-shadow: none;
 }
 #login-screen .lp-ascent::before {
   content: "";
@@ -319,8 +316,8 @@
   left: 22px;
   right: 22px;
   top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #f0d7a4 20%, #fff6df 50%, #f0d7a4 80%, transparent);
+  height: 0;
+  background: none;
 }
 #login-screen .ascent-head {
   display: flex;
@@ -352,7 +349,7 @@
   padding: 6px;
   border-radius: 999px;
   background: rgba(0,0,0,0.32);
-  border: 1px solid rgba(240, 215, 164, 0.22);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
 }
 #login-screen .ascent-h {
@@ -383,7 +380,7 @@
   padding: 8px;
   border-radius: 18px;
   background: rgba(0,0,0,0.22);
-  border: 1px solid rgba(240, 215, 164, 0.16);
+  border: 1px solid rgba(154, 123, 79, 0.55);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
 }
 #login-screen .ascent-card {
@@ -396,7 +393,7 @@
   border-radius: 14px;
   color: #f3f6fa;
   background: rgba(6, 10, 16, 0.38);
-  border: 1px solid rgba(240, 215, 164, 0.16);
+  border: 1px solid rgba(154, 123, 79, 0.55);
   border-left-width: 6px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
   backdrop-filter: none;
@@ -436,7 +433,7 @@
   width: auto;
   margin: 0;
   padding: 0 0 0 14px;
-  border-left: 1px solid rgba(212, 165, 116, 0.28);
+  border-left: 1px solid rgba(154, 123, 79, 0.72);
   border-top: 0;
   display: flex;
   flex-direction: row;
@@ -645,7 +642,7 @@
   gap: 0;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(240, 215, 164, 0.2);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   background: rgba(0,0,0,0.22);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
 }
@@ -654,7 +651,7 @@
   border-radius: 0;
   background: transparent;
   border: 0;
-  border-right: 1px solid rgba(240, 215, 164, 0.16);
+  border-right: 1px solid rgba(154, 123, 79, 0.55);
   box-shadow: none;
 }
 #login-screen .ascent-why article:last-child { border-right: 0; }
@@ -679,7 +676,7 @@
   gap: 10px;
   padding: 14px;
   border-radius: 16px;
-  border: 1px solid rgba(240, 215, 164, 0.2);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   background: rgba(0,0,0,0.28);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
   backdrop-filter: none;
@@ -1003,14 +1000,11 @@
   row-gap: 10px;
   align-items: center;
   padding: 28px 32px 26px;
-  border-radius: 22px;
+  border-radius: 16px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04) 18%, rgba(8,12,18,0.72));
-  border: 1.5px solid rgba(240, 215, 164, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.38),
-    inset 0 -18px 28px rgba(0,0,0,0.28),
-    0 32px 70px rgba(0,0,0,0.42);
+    rgba(12, 16, 24, 0.96);
+  border: 1px solid #9a7b4f;
+  box-shadow: none;
 }
 #login-screen .lp-mandate::before {
   content: "";
@@ -1018,8 +1012,8 @@
   left: 22px;
   right: 22px;
   top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #f0d7a4 20%, #fff6df 50%, #f0d7a4 80%, transparent);
+  height: 0;
+  background: none;
 }
 #login-screen .lp-mandate-kicker {
   margin: 0;
@@ -1051,11 +1045,9 @@
   gap: 0;
   overflow: hidden;
   border-radius: 18px;
-  border: 1.5px solid rgba(240, 215, 164, 0.48);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(8,12,18,0.45));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.32),
-    0 16px 36px rgba(0,0,0,0.28);
+  box-shadow: none;
 }
 #login-screen .hero-book-cell {
   display: flex;
@@ -1066,7 +1058,7 @@
   border-radius: 0;
   background: transparent;
   border: 0;
-  border-right: 1px solid rgba(240, 215, 164, 0.2);
+  border-right: 1px solid rgba(154, 123, 79, 0.72);
   box-shadow: none;
 }
 #login-screen .hero-book-cell span {
@@ -1105,7 +1097,7 @@
   padding: 18px;
   border-radius: 16px;
   background: rgba(0,0,0,0.28);
-  border: 1px solid rgba(240, 215, 164, 0.2);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
 }
 #login-screen .node-scale-copy h3 {
@@ -1140,14 +1132,14 @@
   padding: 12px 10px;
   border-radius: 12px;
   background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(240, 215, 164, 0.12);
+  border: 1px solid rgba(154, 123, 79, 0.55);
 }
 #login-screen .node-scale-book li.is-gold {
-  border-color: rgba(240, 215, 164, 0.7);
+  border-color: #9a7b4f;
   background: linear-gradient(180deg, rgba(240,215,164,0.16), rgba(8,12,18,0.2));
 }
 #login-screen .node-scale-book li.is-diamond {
-  border-color: rgba(240, 215, 164, 0.9);
+  border-color: #9a7b4f;
   background: linear-gradient(180deg, rgba(240,215,164,0.28), rgba(201,162,39,0.08));
 }
 #login-screen .node-scale-name {
@@ -1196,15 +1188,18 @@
 #login-screen #lp-activity,
 #login-screen #lp-faq {
   position: relative;
-  border-radius: 22px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04) 14%, rgba(8,12,18,0.72));
-  border: 1.5px solid rgba(240, 215, 164, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.38),
-    inset 0 -18px 28px rgba(0,0,0,0.28),
-    0 32px 70px rgba(0,0,0,0.42);
+    rgba(12, 16, 24, 0.96);
+  border: 1px solid #9a7b4f;
+  box-shadow: none;
 }
+#login-screen .lp-hero-desk,
+#login-screen .lp-mandate { border-radius: 16px; }
+#login-screen .lp-ascent { border-radius: 8px; }
+#login-screen #lp-how,
+#login-screen #lp-proof { border-radius: 12px; }
+#login-screen #lp-activity { border-radius: 4px; }
+#login-screen #lp-faq { border-radius: 2px; }
 #login-screen .lp-hero-desk::before,
 #login-screen #lp-how::before,
 #login-screen #lp-proof::before,
@@ -1215,9 +1210,9 @@
   left: 22px;
   right: 22px;
   top: 0;
-  height: 3px;
+  height: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, #f0d7a4 20%, #fff6df 50%, #f0d7a4 80%, transparent);
+  background: none;
 }
 #login-screen .lp-hero-desk,
 #login-screen #lp-how,
@@ -1236,13 +1231,13 @@
 #login-screen .lp-hero-desk .lp-hero-copy { padding-right: 28px; }
 #login-screen .lp-hero-desk .lp-hero-aside {
   padding-left: 28px;
-  border-left: 1px solid rgba(240, 215, 164, 0.2);
+  border-left: 1px solid rgba(154, 123, 79, 0.72);
 }
 #login-screen .lp-hero-desk .hero-book {
   border-radius: 16px;
-  border: 1px solid rgba(240, 215, 164, 0.22);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   background: rgba(0,0,0,0.28);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  box-shadow: none;
 }
 #login-screen .login-live-counter {
   background: transparent;
@@ -1259,12 +1254,12 @@
 }
 #login-screen .llc-green { color: #2ebd85 !important; }
 #login-screen .llc-label { color: #9aabbd; letter-spacing: 0.12em; }
-#login-screen .llc-divider { background: rgba(240, 215, 164, 0.2); }
+#login-screen .llc-divider { background: rgba(154, 123, 79, 0.72); }
 #login-screen .lvp-comparison {
   gap: 0;
   overflow: hidden;
   border-radius: 16px;
-  border: 1px solid rgba(240, 215, 164, 0.22);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   background: rgba(0,0,0,0.22);
 }
 #login-screen .comparison-block,
@@ -1277,7 +1272,7 @@
   transform: none;
   backdrop-filter: none;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(240, 215, 164, 0.16);
+  border-bottom: 1px solid rgba(154, 123, 79, 0.55);
 }
 #login-screen .comparison-block.winning {
   background: linear-gradient(180deg, rgba(240,215,164,0.14), transparent 78%);
@@ -1327,14 +1322,14 @@
   gap: 0;
   overflow: hidden;
   border-radius: 16px;
-  border: 1px solid rgba(240, 215, 164, 0.22);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   background: rgba(0,0,0,0.22);
 }
 #login-screen .lp-how-step {
   background: transparent;
   border: 0;
   border-radius: 0;
-  border-right: 1px solid rgba(240, 215, 164, 0.16);
+  border-right: 1px solid rgba(154, 123, 79, 0.55);
   padding: 18px 16px;
 }
 #login-screen .lp-how-step:last-child { border-right: 0; }
@@ -1353,7 +1348,7 @@
 #login-screen .lt-header { display: none; }
 #login-screen .lt-card {
   background: rgba(0,0,0,0.22);
-  border: 1px solid rgba(240, 215, 164, 0.22);
+  border: 1px solid rgba(154, 123, 79, 0.72);
   border-radius: 16px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
 }
@@ -1377,7 +1372,7 @@
 #login-screen .atf-header {
   padding: 0 0 12px;
   background: transparent;
-  border-bottom: 1px solid rgba(240, 215, 164, 0.2);
+  border-bottom: 1px solid rgba(154, 123, 79, 0.72);
 }
 #login-screen .atf-title {
   color: #f0d7a4;
@@ -1401,7 +1396,7 @@
 #login-screen .atf-row.loss .atf-pl { color: #d08080; }
 #login-screen .atf-footer {
   background: transparent;
-  border-top: 1px solid rgba(240, 215, 164, 0.16);
+  border-top: 1px solid rgba(154, 123, 79, 0.55);
 }
 #login-screen .atf-win-rate { color: #c5d0dc; }
 #login-screen .atf-win-rate strong { color: #f0d7a4; }
@@ -1428,7 +1423,7 @@
   background: transparent;
   border: 0;
   border-radius: 0;
-  border-bottom: 1px solid rgba(240, 215, 164, 0.16);
+  border-bottom: 1px solid rgba(154, 123, 79, 0.55);
   box-shadow: none;
 }
 #login-screen .faq-item:last-child { border-bottom: 0; }
@@ -1437,23 +1432,20 @@
 
 #login-screen .login-top-nav {
   background: rgba(8, 12, 18, 0.94);
-  border-bottom: 1px solid rgba(240, 215, 164, 0.35);
-  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.06);
+  border-bottom: 1px solid #9a7b4f;
+  box-shadow: none;
 }
 #login-screen .fomo-banner {
   background: rgba(8, 12, 18, 0.92);
-  border-bottom: 1px solid rgba(240, 215, 164, 0.28);
+  border-bottom: 1px solid rgba(154, 123, 79, 0.72);
 }
 #login-screen .fomo-item strong { color: #f0d7a4; }
 #login-screen .login-form-card {
-  border-radius: 22px;
-  border: 1.5px solid rgba(240, 215, 164, 0.5);
+  border-radius: 14px;
+  border: 1px solid #9a7b4f;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04) 14%, rgba(8,12,18,0.94));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.38),
-    inset 0 -18px 28px rgba(0,0,0,0.28),
-    0 32px 70px rgba(0,0,0,0.42);
+    rgba(12, 16, 24, 0.96);
+  box-shadow: none;
 }
 #login-screen .login-form-card::before {
   content: "";
@@ -1461,9 +1453,9 @@
   left: 22px;
   right: 22px;
   top: 0;
-  height: 3px;
+  height: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, #f0d7a4 20%, #fff6df 50%, #f0d7a4 80%, transparent);
+  background: none;
 }
 #login-screen .login-ambient {
   background: radial-gradient(ellipse at 50% 0%, rgba(240, 215, 164, 0.07), transparent 55%);
@@ -1479,7 +1471,7 @@
 }
 #login-screen .ltn-live-pill {
   background: rgba(240, 215, 164, 0.08);
-  border: 1px solid rgba(240, 215, 164, 0.35);
+  border: 1px solid #9a7b4f;
   color: #f0d7a4;
 }
 #login-screen .ltn-live-pill .live-dot {
@@ -1493,14 +1485,11 @@
   width: min(1168px, calc(100% - 112px));
   margin-left: auto;
   margin-right: auto;
-  border-radius: 22px;
-  border: 1.5px solid rgba(240, 215, 164, 0.5);
+  border-radius: 10px;
+  border: 1px solid #9a7b4f;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04) 14%, rgba(8,12,18,0.72));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.38),
-    inset 0 -18px 28px rgba(0,0,0,0.28),
-    0 32px 70px rgba(0,0,0,0.42);
+    rgba(12, 16, 24, 0.96);
+  box-shadow: none;
 }
 #login-screen .goals-preview-strip { margin-bottom: 18px; padding: 18px 22px; }
 #login-screen .goals-preview-strip::before,
@@ -1510,19 +1499,19 @@
   left: 22px;
   right: 22px;
   top: 0;
-  height: 3px;
+  height: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, #f0d7a4 20%, #fff6df 50%, #f0d7a4 80%, transparent);
+  background: none;
 }
 #login-screen .site-footer {
   background: transparent;
   border-top: 0;
 }
-#login-screen .site-footer .sf-inner { margin-bottom: 48px; }
+#login-screen .site-footer .sf-inner { margin-bottom: 48px; border-radius: 4px; }
 #login-screen .gps-item i,
 #login-screen .sf-mission {
   background: rgba(0,0,0,0.22);
-  border: 1px solid rgba(240, 215, 164, 0.22);
+  border: 1px solid rgba(154, 123, 79, 0.72);
 }
 #login-screen .sf-mission { border-radius: 16px; }
 #login-screen .sf-mission-icon {
@@ -1545,10 +1534,10 @@
 #login-screen .gps-item strong { color: #f0d7a4; }
 #login-screen .sf-top,
 #login-screen .sf-columns {
-  border-bottom-color: rgba(240, 215, 164, 0.16);
+  border-bottom-color: rgba(154, 123, 79, 0.55);
 }
 #login-screen .sf-social a {
-  border-color: rgba(240, 215, 164, 0.22);
+  border-color: rgba(154, 123, 79, 0.72);
   color: #f0d7a4;
   background: rgba(0,0,0,0.22);
 }
@@ -1559,7 +1548,7 @@
 }
 #login-screen .sf-nl-form input {
   background: rgba(0,0,0,0.28);
-  border-color: rgba(240, 215, 164, 0.28);
+  border-color: rgba(154, 123, 79, 0.72);
   color: #f7f1e6;
 }
 @media (max-width: 980px) {
@@ -1603,13 +1592,13 @@
   #login-screen .ascent-card-top { width: auto; }
   #login-screen .hero-book,
   #login-screen .node-scale { grid-template-columns: 1fr; }
-  #login-screen .lp-ascent { padding: 22px 14px 16px; border-radius: 18px; }
+  #login-screen .lp-ascent { padding: 22px 14px 16px; border-radius: 8px; }
   #login-screen .lp-mandate {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 22px 16px 18px;
-    border-radius: 18px;
+    border-radius: 16px;
   }
   #login-screen .lp-mandate-body { grid-column: auto; grid-row: auto; }
   #login-screen .lp-mandate-title { font-size: 22px; }
@@ -1619,8 +1608,12 @@
   #login-screen #lp-activity,
   #login-screen #lp-faq {
     padding: 22px 16px 18px;
-    border-radius: 18px;
   }
+  #login-screen .lp-hero-desk { border-radius: 16px; }
+  #login-screen #lp-how,
+  #login-screen #lp-proof { border-radius: 12px; }
+  #login-screen #lp-activity { border-radius: 4px; }
+  #login-screen #lp-faq { border-radius: 2px; }
   #login-screen .lp-hero-desk {
     display: flex;
     flex-direction: column;
@@ -1630,11 +1623,11 @@
   #login-screen .lp-hero-desk .lp-hero-aside {
     padding: 16px 0 0;
     border-left: 0;
-    border-top: 1px solid rgba(240, 215, 164, 0.2);
+    border-top: 1px solid rgba(154, 123, 79, 0.72);
   }
   #login-screen .lp-how-step {
     border-right: 0;
-    border-bottom: 1px solid rgba(240, 215, 164, 0.16);
+    border-bottom: 1px solid rgba(154, 123, 79, 0.55);
   }
   #login-screen .lp-how-step:last-child { border-bottom: 0; }
   #login-screen .login-live-counter { flex-wrap: wrap; gap: 12px; }
@@ -1643,11 +1636,12 @@
   #login-screen .goals-preview-strip,
   #login-screen .site-footer .sf-inner {
     width: min(1168px, calc(100% - 28px));
-    border-radius: 18px;
+    border-radius: 10px;
   }
-  #login-screen .hero-book-cell { border-right: 0; border-bottom: 1px solid rgba(240, 215, 164, 0.2); }
+  #login-screen .site-footer .sf-inner { border-radius: 4px; }
+  #login-screen .hero-book-cell { border-right: 0; border-bottom: 1px solid rgba(154, 123, 79, 0.72); }
   #login-screen .hero-book-cell.is-year { border-bottom: 0; }
-  #login-screen .ascent-why article { border-right: 0; border-bottom: 1px solid rgba(240, 215, 164, 0.16); }
+  #login-screen .ascent-why article { border-right: 0; border-bottom: 1px solid rgba(154, 123, 79, 0.55); }
   #login-screen .ascent-why article:last-child { border-bottom: 0; }
   #login-screen .ascent-horizons { width: 100%; border-radius: 16px; }
   #login-screen .node-scale-book { grid-template-columns: 1fr 1fr; align-items: stretch; }
@@ -1663,7 +1657,7 @@
     width: auto;
     margin-left: 0;
     border-left: 0;
-    border-top: 1px solid rgba(212, 165, 116, 0.35);
+    border-top: 1px solid rgba(154, 123, 79, 0.72);
     padding: 10px 0 0;
   }
   #login-screen .ad-frame { grid-template-columns: 1fr; min-height: 0; }
@@ -1689,7 +1683,7 @@
     margin: 4px 0 0;
     padding: 8px 0 0;
     border-left: 0;
-    border-top: 1px solid rgba(212, 165, 116, 0.28);
+    border-top: 1px solid rgba(154, 123, 79, 0.72);
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
