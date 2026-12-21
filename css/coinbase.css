@@ -330,6 +330,11 @@ body {
   border-color: transparent !important;
 }
 
+#login-screen .desk-hero {
+  min-height: 0 !important;
+  padding: 40px 0 24px !important;
+  align-items: center;
+}
 #login-screen .desk-hero-art {
   min-height: 560px !important;
   perspective: 1600px !important;
@@ -396,12 +401,12 @@ body {
 #login-screen .vault-back {
   inset: 36px 10px 18px 48px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 30%),
-    linear-gradient(160deg, #071433, #020814);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent 30%),
+    linear-gradient(160deg, #D9E2F2, #EEF3FF);
   transform: translateZ(-78px) rotateZ(7deg);
   box-shadow:
-    18px 28px 0 #01040C,
-    0 40px 70px rgba(0, 20, 80, 0.34);
+    18px 28px 0 #E6EAF2,
+    0 40px 70px rgba(10, 11, 13, 0.12);
 }
 #login-screen .vault-mid {
   inset: 22px 22px 28px 28px;
@@ -427,14 +432,14 @@ body {
   overflow: visible;
   color: #FFFFFF !important;
   background:
-    linear-gradient(145deg, #1A1D24, #0A0B0D 42%, #151820) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    linear-gradient(145deg, #FFFFFF, #F4F7FF 42%, #E8EEF8) !important;
+  border: 1px solid #DEE1E6 !important;
   border-radius: 36px !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -10px 18px rgba(0, 0, 0, 0.35),
-    16px 22px 0 #05070C,
-    0 36px 64px rgba(4, 16, 46, 0.38) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -10px 18px rgba(10, 11, 13, 0.06),
+    16px 22px 0 #E6EAF2,
+    0 36px 64px rgba(10, 11, 13, 0.14) !important;
   transform: translateZ(48px) !important;
 }
 #login-screen .vault-phone-edge {
@@ -444,9 +449,9 @@ body {
   bottom: 18px;
   width: 14px;
   border-radius: 0 10px 10px 0;
-  background: linear-gradient(180deg, #2A2E38, #0A0B0D 40%, #1A1D24);
+  background: linear-gradient(180deg, #F4F7FF, #D9E2F2 40%, #C8CDD4);
   transform: rotateY(18deg);
-  box-shadow: 8px 0 18px rgba(0, 0, 0, 0.28);
+  box-shadow: 8px 0 18px rgba(10, 11, 13, 0.12);
 }
 #login-screen .vault-shine {
   position: absolute;
@@ -1415,18 +1420,19 @@ body.admin-body textarea {
   gap: 12px;
   align-items: center;
   padding: 16px 18px;
-  background: #0A0B0D;
-  color: #FFFFFF;
+  background: #F7F7F7;
+  color: #0A0B0D;
   overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #EEF0F3;
+  box-shadow: none;
 }
 #login-screen .chain-tape-label {
   position: relative;
   z-index: 2;
   flex: 0 0 auto;
   padding-right: 10px;
-  background: #0A0B0D;
-  color: #8A919E;
+  background: #F7F7F7;
+  color: #5B616E;
   font-size: 12px;
   font-weight: 600;
 }
@@ -1729,10 +1735,43 @@ html[data-mode="dark"] #register-overlay,
 html[data-mode="dark"] #forgot-password-overlay {
   background: rgba(0, 0, 0, 0.64) !important;
 }
+html[data-mode="dark"] #login-screen .vault-back {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 30%),
+    linear-gradient(160deg, #071433, #020814);
+  box-shadow:
+    18px 28px 0 #01040C,
+    0 40px 70px rgba(0, 20, 80, 0.34);
+}
+html[data-mode="dark"] #login-screen .desk-vault-slab,
+html[data-mode="dark"] #login-screen .vault-phone {
+  background:
+    linear-gradient(145deg, #1A1D24, #0A0B0D 42%, #151820) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.35),
+    16px 22px 0 #05070C,
+    0 36px 64px rgba(4, 16, 46, 0.38) !important;
+}
+html[data-mode="dark"] #login-screen .vault-phone-edge {
+  background: linear-gradient(180deg, #2A2E38, #0A0B0D 40%, #1A1D24);
+  box-shadow: 8px 0 18px rgba(0, 0, 0, 0.28);
+}
 html[data-mode="dark"] #login-screen .vault-coin-btc,
 html[data-mode="dark"] #login-screen .vault-coin-eth {
   color: #FFFFFF;
   background: radial-gradient(circle at 32% 28%, #3A3F4A, #141519 52%, #0A0B0D);
+}
+html[data-mode="dark"] #login-screen .chain-tape {
+  background: #0A0B0D;
+  color: #FFFFFF;
+  border-top-color: #2C2F36;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html[data-mode="dark"] #login-screen .chain-tape-label {
+  background: #0A0B0D;
+  color: #8A919E;
 }
 html[data-mode="dark"] #login-screen .chain-head,
 html[data-mode="dark"] #login-screen .chain-name em,
@@ -1792,7 +1831,7 @@ html[data-mode="dark"] #login-screen .login-top-nav.nav-open .ltn-links {
 #login-screen .desk-calc-figures .desk-place-tall img {
   min-height: 360px;
   height: 360px;
-  object-position: center 46%;
+  object-position: center 28%;
 }
 #login-screen .desk-place-business {
   margin: 0;
@@ -1803,6 +1842,18 @@ html[data-mode="dark"] #login-screen .login-top-nav.nav-open .ltn-links {
   height: 280px;
   object-fit: cover;
   object-position: center 32%;
+}
+#login-screen .desk-place-withdraw img {
+  object-position: center 46%;
+}
+#login-screen .desk-vision-1 img {
+  object-position: 42% center;
+}
+#login-screen .desk-vision-2 img {
+  object-position: 84% center;
+}
+#login-screen .desk-vision-3 img {
+  object-position: center 72%;
 }
 
 #login-screen .ascent-cinema.ad-board {
