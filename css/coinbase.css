@@ -2432,8 +2432,8 @@ html[data-mode="dark"] .legal-modal-body h4 {
   animation: live-pulse 1.8s ease-out infinite;
 }
 @keyframes coin-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  0%, 100% { transform: translate3d(0, 0, 168px); }
+  50% { transform: translate3d(0, -14px, 168px); }
 }
 @keyframes vault-sheen {
   0%, 100% { background-position: 120% 0; }
@@ -2449,6 +2449,31 @@ html[data-mode="dark"] #login-screen .chain-mark {
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
 }
 
+#login-screen .desk-hero-art,
+#login-screen .desk-vault,
+#login-screen .vault-stage {
+  overflow: visible !important;
+}
+#login-screen .vault-coin {
+  z-index: 8;
+}
+#login-screen .vault-coin-btc {
+  top: 92px;
+  right: 2px;
+}
+#login-screen .vault-coin-eth {
+  top: 188px;
+  left: 2px;
+}
+#login-screen .vault-coin-usd {
+  right: 8px;
+  bottom: 64px;
+}
+@media (max-width: 767px) {
+  #login-screen .vault-coin-btc { top: 18px; right: 8px; }
+  #login-screen .vault-coin-eth { top: 210px; left: 36px; }
+  #login-screen .vault-coin-usd { right: 10px; bottom: 36px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .splash-ring,
   .splash-mark,
@@ -2459,4 +2484,5 @@ html[data-mode="dark"] #login-screen .chain-mark {
   #login-screen .vault-shine,
   #login-screen .ad-board .ad-live { animation: none !important; }
   #login-screen .vault-stage { transform: none; transition: none; }
+  #login-screen .vault-coin { transform: translateZ(168px); }
 }
