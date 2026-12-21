@@ -510,7 +510,7 @@
       const chg = row.change == null ? '—' : ((up ? '+' : '') + row.change.toFixed(2) + '%');
       return (
         '<button type="button" class="chain-row" data-begin-earn role="listitem">' +
-          '<span class="chain-mark" data-asset="' + row.id + '">' + row.mark + '</span>' +
+          '<span class="chain-mark"><img src="assets/coins/' + String(row.id).toLowerCase() + '.svg" alt="" width="48" height="48" /></span>' +
           '<span class="chain-name"><strong>' + row.name + '</strong><em>' + row.id + '</em></span>' +
           '<span class="chain-price">' + formatPrice(row.price) + '</span>' +
           '<span class="chain-chg' + (up ? ' is-up' : down ? ' is-down' : '') + '">' + chg + '</span>' +

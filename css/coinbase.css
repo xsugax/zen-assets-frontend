@@ -2339,11 +2339,124 @@ html[data-mode="dark"] .legal-modal-body h4 {
   color: #FFFFFF !important;
 }
 
+#login-screen .login-top-nav.desk-nav {
+  min-height: 76px !important;
+  box-shadow: 0 10px 28px rgba(10, 11, 13, 0.06) !important;
+}
+#login-screen .desk-nav .ltn-register,
+#login-screen .desk-btn-gold,
+#desk-account .desk-btn-gold,
+#login-screen .desk-plan-choose,
+.btn-login,
+.btn-primary.btn-login,
+.register-form .btn-register,
+.btn-register,
+.btn-primary,
+#app .btn-primary {
+  min-height: 52px !important;
+  padding: 14px 24px !important;
+  font-size: 16px !important;
+  box-shadow: 0 12px 24px rgba(0, 82, 255, 0.28) !important;
+}
+#login-screen .desk-plan,
+#login-screen .desk-path li,
+#login-screen .desk-calc-steps li,
+#login-screen .desk-calc-panel,
+#login-screen .desk-faq .faq-list,
+#login-screen .learn-card,
+#login-screen .chain-shell,
+#desk-account .desk-account-intro,
+#desk-account .desk-next,
+#desk-account .desk-metric,
+#desk-account .desk-account-path li,
+#desk-account .desk-holdings-panel,
+#desk-account .desk-open-panel,
+#desk-account .desk-invest {
+  border-width: 2px !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 36px rgba(10, 11, 13, 0.08) !important;
+}
+#login-screen .desk-plan:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 28px 48px rgba(10, 11, 13, 0.14) !important;
+}
+#login-screen .desk-vision-card,
+#login-screen .desk-place {
+  border-width: 2px !important;
+  border-radius: 24px !important;
+  box-shadow: 0 22px 44px rgba(10, 11, 13, 0.12) !important;
+}
+#login-screen .chain-row {
+  grid-template-columns: 56px 1fr minmax(110px, auto) minmax(72px, auto);
+  min-height: 76px;
+  padding: 16px 20px;
+  font-size: 16px;
+}
+#login-screen .chain-mark {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  background: transparent !important;
+  box-shadow: 0 10px 18px rgba(10, 11, 13, 0.16);
+}
+#login-screen .chain-mark img,
+#login-screen .vault-coin img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+#login-screen .chain-price { font-size: 16px; }
+#login-screen .vault-coin {
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  overflow: hidden;
+  animation: coin-float 4.8s ease-in-out infinite;
+}
+#login-screen .vault-coin-btc,
+#login-screen .vault-coin-eth {
+  background: transparent !important;
+  box-shadow: 0 16px 28px rgba(10, 11, 13, 0.22);
+}
+#login-screen .vault-coin-eth { animation-delay: -1.6s; }
+#login-screen .vault-coin-usd { animation-delay: -3.2s; }
+#login-screen .vault-shine {
+  animation: vault-sheen 7s ease-in-out infinite;
+}
+#login-screen .ad-board .ad-live {
+  animation: live-pulse 1.8s ease-out infinite;
+}
+@keyframes coin-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes vault-sheen {
+  0%, 100% { background-position: 120% 0; }
+  50% { background-position: -40% 0; }
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(3, 122, 69, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(3, 122, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(3, 122, 69, 0); }
+}
+html[data-mode="dark"] #login-screen .chain-mark {
+  background: transparent !important;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .splash-ring,
   .splash-mark,
   .boot-mark,
   .boot-progress-bar,
-  #login-screen .chain-tape-run { animation: none !important; }
+  #login-screen .chain-tape-run,
+  #login-screen .vault-coin,
+  #login-screen .vault-shine,
+  #login-screen .ad-board .ad-live { animation: none !important; }
   #login-screen .vault-stage { transform: none; transition: none; }
 }

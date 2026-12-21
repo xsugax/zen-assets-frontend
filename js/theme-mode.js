@@ -8,9 +8,6 @@
       var saved = localStorage.getItem(KEY);
       if (saved === 'dark' || saved === 'light') return saved;
     } catch (e) { /* ignore */ }
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-    } catch (e) { /* ignore */ }
     return 'light';
   }
 
