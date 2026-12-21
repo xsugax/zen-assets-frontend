@@ -235,24 +235,35 @@ const App = (() => {
   }
 
   let _bootFinished = false;
+  function hideOverlay(el) {
+    if (!el) return;
+    el.style.setProperty('display', 'none', 'important');
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+  }
+
   function showApp() {
-    // Always hide the loading screen — even if called multiple times
     const loading = $('loading-screen');
-    if (loading && loading.style.display !== 'none') {
+    if (loading) {
+      loading.classList.add('is-done');
       loading.style.opacity = '0';
       loading.style.pointerEvents = 'none';
       loading.style.animationPlayState = 'paused';
-      setTimeout(() => { loading.style.display = 'none'; }, 600);
+      hideOverlay(loading);
     }
+    const login = $('login-screen');
+    if (login) hideOverlay(login);
     if (_bootFinished) {
-      // Already booted — just make sure login screen is hidden
-      const login = $('login-screen');
-      if (login) { login.style.display = 'none'; login.style.pointerEvents = 'none'; }
+      const appReady = $('app');
+      if (appReady) appReady.classList.add('app-visible');
       return;
     }
     _bootFinished = true;
     const app = $('app');
     if (app) app.classList.add('app-visible');
+    document.body.style.overflow = '';
+    const main = $('main-content');
+    if (main) main.scrollTop = 0;
     startClock();
     try { initData(); } catch(e) { console.error('initData error:', e); }
     initCharts();
@@ -278,7 +289,7 @@ const App = (() => {
       vx: (Math.random() - 0.5) * speed,
       vy: (Math.random() - 0.5) * speed,
       r: Math.random() * (mobile ? 1.2 : 1.5) + 0.5,
-      hue: Math.random() > 0.5 ? '0,212,255' : '212,165,116',
+      hue: Math.random() > 0.5 ? '0,212,255' : '61,126,255',
     }));
     let running = true;
     const draw = () => {
@@ -527,7 +538,7 @@ const App = (() => {
     // Force-hide any stuck overlays/backdrops
     ['#loading-screen', '.fm-claim-overlay', '.chart-loading'].forEach(sel => {
       document.querySelectorAll(sel).forEach(el => {
-        el.style.display = 'none';
+        el.style.setProperty('display', 'none', 'important');
         el.style.opacity = '0';
         el.style.pointerEvents = 'none';
       });
@@ -3038,6 +3049,9 @@ const App = (() => {
 
         if (result.ok && result.needsLoginCode) {
           _showLoginOTPStep(result.email || email, result.userId);
+        } else if (result.needsVerification && result.userId) {
+          if (typeof AuthManager !== 'undefined') AuthManager.switchView('register');
+          setTimeout(() => _showRegisterOTPStep(result.email || email, result.userId, null), 40);
         } else if (result.ok) {
           console.log(`[LOGIN] ✓ Success: ${email}`);
           _dismissLoginScreen();
@@ -3154,7 +3168,7 @@ const App = (() => {
         dx: (Math.random() - 0.5) * 0.4,
         dy: (Math.random() - 0.5) * 0.3,
         a: Math.random() * 0.5 + 0.1,
-        color: Math.random() > 0.6 ? 'rgba(212,165,116,' : 'rgba(0,255,136,'
+        color: Math.random() > 0.6 ? 'rgba(61,126,255,' : 'rgba(0,255,136,'
       });
     }
 
@@ -3180,7 +3194,7 @@ const App = (() => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = 'rgba(212,165,116,' + (0.06 * (1 - dist / 120)) + ')';
+            ctx.strokeStyle = 'rgba(61,126,255,' + (0.06 * (1 - dist / 120)) + ')';
             ctx.stroke();
           }
         }
@@ -3294,11 +3308,13 @@ const App = (() => {
 
   function _dismissLoginScreen() {
     const loginScreen = $('login-screen');
+    document.body.style.overflow = '';
+    proceedAfterLogin();
     if (loginScreen) {
       loginScreen.style.opacity = '0';
-      loginScreen.style.transition = 'opacity 600ms ease';
-      document.body.style.overflow = 'hidden'; // Lock scroll for app view
-      setTimeout(() => { loginScreen.style.display = 'none'; proceedAfterLogin(); }, 600);
+      loginScreen.style.transition = 'opacity 240ms ease';
+      loginScreen.style.pointerEvents = 'none';
+      setTimeout(() => { hideOverlay(loginScreen); }, 240);
     }
   }
 
@@ -3478,8 +3494,30 @@ const App = (() => {
     window.selectRegTier = (el) => {
       document.querySelectorAll('.tier-opt').forEach(o => o.classList.remove('selected'));
       el.classList.add('selected');
-      el.querySelector('input[type="radio"]').checked = true;
+      const radio = el.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
     };
+
+    const planSelect = $('reg-plan');
+    const syncPlanEngine = () => {
+      const engine = $('reg-plan-engine');
+      const opt = planSelect && planSelect.selectedOptions ? planSelect.selectedOptions[0] : null;
+      const tier = opt && opt.dataset.tier ? opt.dataset.tier : 'bronze';
+      if (engine) engine.textContent = opt ? opt.textContent : 'Choose a plan';
+    };
+    if (planSelect) {
+      planSelect.addEventListener('change', syncPlanEngine);
+      syncPlanEngine();
+    }
+    document.querySelectorAll('#login-screen .plan-tile[data-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (typeof AuthManager !== 'undefined') AuthManager.switchView('register');
+        if (planSelect) {
+          planSelect.value = btn.getAttribute('data-plan');
+          syncPlanEngine();
+        }
+      });
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3490,8 +3528,11 @@ const App = (() => {
       const email    = ($('reg-email').value || '').trim().toLowerCase();
       const password = $('reg-password').value;
       const pin      = ($('reg-pin') || {}).value || '';
+      const planPick = $('reg-plan');
+      const planOpt  = planPick && planPick.selectedOptions ? planPick.selectedOptions[0] : null;
+      const planId   = planPick ? planPick.value : '';
       const tierRadio = document.querySelector('input[name="reg-tier"]:checked');
-      const tier     = tierRadio ? tierRadio.value : 'gold';
+      const tier     = (planOpt && planOpt.dataset.tier) || (tierRadio ? tierRadio.value : 'gold');
 
       if (typeof UserAuth === 'undefined') {
         errBox.textContent = 'Registration system unavailable. Please refresh the page.';
@@ -3504,13 +3545,14 @@ const App = (() => {
       const origHTML = btn ? btn.innerHTML : '';
       if (btn) { btn.innerHTML = '<i class="fa fa-circle-notch fa-spin"></i> Creating account...'; btn.disabled = true; }
 
-      const result = await UserAuth.register({ fullName, email, password, tier, pin });
-      if (result.ok) {
-        // Account created and logged in - skip OTP, go directly to dashboard
+      const result = await UserAuth.register({ fullName, email, password, tier, pin, planId });
+      if (result.needsVerification && result.userId) {
+        _showRegisterOTPStep(result.email || email, result.userId, null);
+      } else if (result.ok && result.user) {
         _dismissRegisterScreen();
         _showRegistrationSuccess(fullName);
       } else {
-        errBox.textContent = result.error;
+        errBox.textContent = result.error || 'Could not create the account.';
         errBox.classList.add('visible');
       }
       if (btn) { btn.innerHTML = origHTML; btn.disabled = false; }
@@ -3532,24 +3574,17 @@ const App = (() => {
     const regBadges = document.querySelector('#register-overlay .register-trust-badges');
     if (regHeader) regHeader.style.display = 'none';
     if (regBadges) regBadges.style.display = 'none';
+    const otpDesc = document.querySelector('#register-otp-step .otp-desc');
+    if (otpDesc) {
+      otpDesc.innerHTML = 'Enter the 6-digit code we sent to <strong id="reg-otp-email"></strong>. It expires in 15 minutes.';
+    }
     const emailLabel = $('reg-otp-email');
     if (emailLabel) emailLabel.textContent = email;
 
-    const otpDesc = document.querySelector('#register-otp-step .otp-desc');
-    if (otpDesc) {
-      otpDesc.innerHTML = devCode
-        ? 'Enter the 6-digit code shown below to activate your account.'
-        : `Enter the 6-digit code we sent to <strong id="reg-otp-email"></strong> to activate your account.`;
-    }
-
     const devCodeLabel = $('reg-otp-dev-code');
     if (devCodeLabel) {
-      if (devCode) {
-        devCodeLabel.textContent = `Your verification code: ${devCode}`;
-        devCodeLabel.style.display = 'block';
-      } else {
-        devCodeLabel.style.display = 'none';
-      }
+      devCodeLabel.textContent = '';
+      devCodeLabel.style.display = 'none';
     }
 
     const resendBtnElement = $('reg-otp-resend');
@@ -3616,12 +3651,12 @@ const App = (() => {
     const resendEl = $(resendId);
     if (resendEl) { resendEl.style.pointerEvents = 'none'; resendEl.style.opacity = '0.4'; }
 
-    let seconds = 5;
-    if (timerEl) timerEl.textContent = ` (${seconds}s)`;
+    let seconds = 60;
+    if (timerEl) timerEl.textContent = `Resend code in ${seconds}s`;
 
     const interval = setInterval(() => {
       seconds--;
-      if (timerEl) timerEl.textContent = seconds > 0 ? ` (${seconds}s)` : '';
+      if (timerEl) timerEl.textContent = seconds > 0 ? `Resend code in ${seconds}s` : '';
       if (seconds <= 0) {
         clearInterval(interval);
         if (resendEl) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = '1'; }
@@ -3637,7 +3672,7 @@ const App = (() => {
   function _showRegistrationSuccess(name) {
     const firstName = (name || 'Investor').split(' ')[0];
     const toast = document.createElement('div');
-    toast.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:200000;padding:18px 24px;background:linear-gradient(135deg,var(--gold,#d4a574),#c89858);color:#0a0e16;font-size:15px;font-weight:700;text-align:center;animation:slideDown .4s ease;box-shadow:0 4px 20px rgba(212,165,116,0.4);';
+    toast.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:200000;padding:18px 24px;background:linear-gradient(135deg,#3d7eff,#245fd6);color:#ffffff;font-size:15px;font-weight:700;text-align:center;animation:slideDown .4s ease;box-shadow:0 4px 20px rgba(61,126,255,0.4);';
     toast.innerHTML = `<i class="fa fa-circle-check" style="margin-right:8px"></i>Welcome ${firstName}. Your allocation is ready.`;
     document.body.appendChild(toast);
     setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.5s'; setTimeout(() => toast.remove(), 500); }, 5000);
@@ -3661,6 +3696,14 @@ const App = (() => {
       if (typeof AuthManager !== 'undefined') {
         AuthManager.switchView('register');
         setTimeout(() => {
+          const sel = document.getElementById('reg-plan');
+          if (sel) {
+            const match = Array.from(sel.options).find((opt) => opt.dataset.tier === tier);
+            if (match) {
+              sel.value = match.value;
+              sel.dispatchEvent(new Event('change'));
+            }
+          }
           const opt = document.querySelector(`.tier-opt[data-tier="${tier}"]`);
           if (opt && typeof selectRegTier === 'function') selectRegTier(opt);
         }, 200);
@@ -3766,7 +3809,8 @@ const App = (() => {
     _bootFinished = false;
     const loadingScreen = $('loading-screen');
     if (loadingScreen) {
-      loadingScreen.style.display = 'flex';
+      loadingScreen.classList.remove('is-done');
+      loadingScreen.style.setProperty('display', 'flex', 'important');
       loadingScreen.style.opacity = '1';
       loadingScreen.style.pointerEvents = 'auto';
       loadingScreen.classList.add('boot-mobile-live');
@@ -3781,10 +3825,7 @@ const App = (() => {
     setTimeout(() => {
       showApp(); // showApp now re-entrant — hides loading & login if still visible
       const login = $('login-screen');
-      if (login && login.style.display !== 'none') {
-        login.style.display = 'none';
-        login.style.pointerEvents = 'none';
-      }
+      if (login) hideOverlay(login);
     }, safetyMs);
 
     // After boot completes, sync user state
@@ -3951,7 +3992,9 @@ const App = (() => {
     if (method.startsWith('crypto_') && !address) return showToast('Payout address is required', 'error');
     const result = await UserAuth.requestWithdrawal(amount, method, address);
     if (!result.ok) return showToast(result.error || 'Withdrawal failed', 'error');
-    showToast('Withdrawal submitted — pending admin approval', 'success', 6000);
+    showToast(result.emailSent === false
+      ? 'Withdrawal is on the desk. The confirmation email did not send.'
+      : 'Withdrawal submitted. A confirmation is in your email.', 'success', 6000);
     closeWithdrawModal();
     if (typeof InvestmentReturns !== 'undefined' && InvestmentReturns.forceBalanceSync) {
       await InvestmentReturns.forceBalanceSync();
@@ -4053,7 +4096,9 @@ const App = (() => {
     const m = map[method.toLowerCase().replace(/[^a-z]/g, '')] || 'crypto_usdt';
     const result = await UserAuth.requestDeposit(amount, m, ref);
     if (!result.ok) return showToast(result.error || 'Could not submit deposit request', 'error');
-    showToast('Deposit reported — pending admin verification', 'success', 6000);
+    showToast(result.emailSent === false
+      ? 'Deposit is on the desk. The confirmation email did not send.'
+      : 'Deposit reported. A confirmation is in your email.', 'success', 6000);
   }
 
   // ── Admin Panel (moved to standalone admin.html) ───────

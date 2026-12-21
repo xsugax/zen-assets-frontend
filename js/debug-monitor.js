@@ -73,7 +73,7 @@ const DebugMonitor = (() => {
     panel.innerHTML = `
       <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
         <div style="font-weight: bold; color: #5fb38e; margin-bottom: 8px;">📊 DATA FLOW MONITOR</div>
-        <div id="monitor-ticks" style="margin: 4px 0; color: #d4a574;">Ticks: <span style="color: #5fb38e;">0</span></div>
+        <div id="monitor-ticks" style="margin: 4px 0; color: #3d7eff;">Ticks: <span style="color: #5fb38e;">0</span></div>
         <div id="monitor-last-tick" style="margin: 4px 0; color: #8b98ad;">Last Tick: Never</div>
         <div id="monitor-ws-status" style="margin: 4px 0; color: #8b98ad;">WebSocket: <span style="color: #d65d5d;">●</span> Closed</div>
         <div id="monitor-chart-status" style="margin: 4px 0; color: #8b98ad;">Charts: <span style="color: #d65d5d;">●</span> Updated 0 times</div>

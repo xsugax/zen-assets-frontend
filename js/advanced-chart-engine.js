@@ -45,15 +45,15 @@ const AdvancedChartEngine = (() => {
       ma20:  '#f0a500',
       ma50:  '#3c8fbf',
       ma200: '#8b98ad',
-      ema:   '#e6b887',
+      ema:   '#8eb4ff',
       bb:    'rgba(139,152,173,0.3)',
-      rsi:   '#d4a574',
+      rsi:   '#3d7eff',
       macd:  { line: '#2ebd85', signal: '#f6465d', hist: '#8b98ad' },
     },
     levels: {
       support:    'rgba(46,189,133,0.55)',
       resistance: 'rgba(246,70,93,0.55)',
-      fibonacci:  'rgba(212,165,116,0.3)',
+      fibonacci:  'rgba(61,126,255,0.3)',
     },
   };
 

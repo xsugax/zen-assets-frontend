@@ -3,9 +3,10 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
- <meta name="theme-color" content="#0a0e16" />
+ <meta name="theme-color" content="#ffffff" />
+ <script src="js/theme-mode.js?v=160"></script>
  <meta name="apple-mobile-web-app-capable" content="yes" />
- <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+ <meta name="apple-mobile-web-app-status-bar-style" content="default" />
  <meta name="mobile-web-app-capable" content="yes" />
  <meta name="format-detection" content="telephone=no" />
  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -15,13 +16,13 @@
  <title>Zen Assets | AI Investment &amp; Automated Crypto Trading Platform</title>
 
  <!-- Favicon -->
- <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
- <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
- <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
- <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
- <link rel="shortcut icon" href="/favicon-48x48.png" />
- <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
- <link rel="manifest" href="/site.webmanifest" />
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=149" />
+ <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=149" />
+ <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=149" />
+ <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=149" />
+ <link rel="shortcut icon" href="/favicon-48x48.png?v=149" />
+ <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=149" />
+ <link rel="manifest" href="/site.webmanifest?v=149" />
 
  <!-- --- SEO + Google Search ------------------------------- -->
  <meta name="description" content="Zen Assets — AI-powered investment platform with automated crypto and stock trading. Real-time portfolio management, compound growth engine, tiered investment plans from Bronze to Diamond. Start with as little as $2,000." />
@@ -205,13 +206,13 @@
  </script>
 
  <!-- Security Module (must load early) -->
- <script src="js/security.js?v=100" defer></script>
+ <script src="js/security.js?v=101" defer></script>
 
  <!-- Google Fonts -->
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
  <!-- Preload critical CSS -->
  <link rel="preload" href="css/main.css?v=108" as="style" />
@@ -226,18 +227,23 @@
  <!-- TradingView Lightweight Charts (deferred) -->
  <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js?v=100" defer></script>
 
- <link rel="stylesheet" href="css/animations.css?v=103" />
- <link rel="stylesheet" href="css/main.css?v=108" />
- <link rel="stylesheet" href="css/responsive-utilities.css?v=100" />
- <link rel="stylesheet" href="css/zen-feel.css?v=125" />
- <link rel="stylesheet" href="css/advanced-charts.css?v=100" />
- <link rel="stylesheet" href="css/auto-trader.css?v=100" />
- <link rel="stylesheet" href="css/investment-returns.css?v=100" />
+ <link rel="stylesheet" href="css/animations.css?v=113" />
+ <link rel="stylesheet" href="css/main.css?v=113" />
+ <link rel="stylesheet" href="css/responsive-utilities.css?v=113" />
+ <link rel="stylesheet" href="css/zen-feel.css?v=136" />
+ <link rel="stylesheet" href="css/private-desk.css?v=160" />
+ <link rel="stylesheet" href="css/advanced-charts.css?v=113" />
+ <link rel="stylesheet" href="css/auto-trader.css?v=114" />
+ <link rel="stylesheet" href="css/investment-returns.css?v=113" />
  <link rel="stylesheet" href="css/gamification.css?v=100" />
- <link rel="stylesheet" href="css/admin.css?v=101" />
- <link rel="stylesheet" href="css/mobile.css?v=108" />
+ <link rel="stylesheet" href="css/admin.css?v=113" />
+ <link rel="stylesheet" href="css/mobile.css?v=149" />
  <link rel="stylesheet" href="css/desktop.css?v=100" />
- <link rel="stylesheet" href="css/smartsupp.css?v=102" />
+ <link rel="stylesheet" href="css/smartsupp.css?v=113" />
+ <link rel="stylesheet" href="css/app-shell.css?v=149" />
+ <link rel="stylesheet" href="css/alive-desk.css?v=149" />
+  <link rel="stylesheet" href="css/coinbase.css?v=180" />
+ <script src="js/lang-detect.js?v=149"></script>
  <script type="text/javascript">
  var _smartsupp = _smartsupp || {};
  _smartsupp.key = 'f72cc578302b94a10463c6570ec97c8bb07d6a62';
@@ -279,12 +285,9 @@
 <div id="zen-splash">
  <div class="splash-z-wrap">
  <div class="splash-ring"></div>
- <div class="splash-ring-inner"></div>
- <span class="splash-z">Z</span>
+ <img class="splash-mark" src="/favicon.svg?v=149" alt="" width="56" height="56" />
  </div>
  <div class="splash-brand">ZEN ASSETS</div>
- <div class="splash-sub">AUTONOMOUS CAPITAL INTELLIGENCE</div>
- <div class="splash-dots"><span></span><span></span><span></span></div>
 </div>
 <script>
 (function(){
@@ -292,8 +295,8 @@
  if (!sp) return;
  setTimeout(function(){
  sp.classList.add('splash-out');
- setTimeout(function(){ sp.remove(); }, 800);
- }, 2400);
+ setTimeout(function(){ sp.remove(); }, 400);
+ }, 1400);
 })();
 </script>
 
@@ -304,241 +307,155 @@
 <div id="login-screen" class="login-screen" role="main">
  <div class="login-ambient"></div>
  
- <!-- Floating Particle Canvas -->
- <canvas id="login-particles" class="login-particles"></canvas>
-
  <!-- --- LOGIN SCREEN TOP NAV --- -->
- <nav class="login-top-nav" aria-label="Primary">
+ <nav class="login-top-nav desk-nav" aria-label="Primary">
  <div class="ltn-brand">
  <div class="brand-pill">
- <div class="brand-hex"><span>Z</span></div>
+ <div class="brand-hex"><img src="/favicon.svg?v=149" alt="" width="32" height="32" /><span id="desk-mark" hidden>Z</span></div>
  <div class="brand-text">
- <span class="brand-main">ZEN ASSETS</span>
- <span class="brand-tagline">OMNIVEST AI</span>
+ <span class="brand-main" id="desk-name">ZEN ASSETS</span>
  </div>
  </div>
- <div class="ltn-live-pill"><span class="live-dot"></span> ACTIVE</div>
  </div>
  <div class="ltn-links" id="ltn-links">
- <a href="#lp-activity">Markets</a>
- <a href="#lp-ascent">Plans</a>
- <a href="#lp-how">How it works</a>
- <a href="#faq-section">FAQ</a>
+ <a href="#ascent-cinema">How it works</a>
+ <a href="#desk-chain">Markets</a>
+ <a href="#desk-market">Investments</a>
+ <a href="#desk-wallet">Wallet</a>
+ <a href="#desk-calc">Calculator</a>
+ <a href="#lp-faq">Questions</a>
  </div>
  <div class="ltn-actions">
+ <div class="zen-lang" data-lang-chip>
+ <span data-lang-code>EN</span>
+ <span data-lang-name>English</span>
+ </div>
+ <button type="button" class="zen-theme" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+ <span data-theme-label>Dark</span>
+ </button>
  <button type="button" class="ltn-menu-btn" id="ltn-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ltn-links">
  <i class="fa fa-bars"></i>
  </button>
  <button class="ltn-btn ltn-signin" id="ltn-signin-btn" onclick="AuthManager.switchView('login')">
- <i class="fa fa-sign-in-alt"></i>
- <span>Sign In</span>
+ <span>Sign in</span>
  </button>
  <button class="ltn-btn ltn-register" id="ltn-register-btn" onclick="AuthManager.switchView('register')">
- <i class="fa fa-user-plus"></i>
- <span>Open Account</span>
+ <span>Create account</span>
  </button>
  </div>
  </nav>
- 
- <!-- Market Ticker -->
- <div class="fomo-banner">
- <div class="fomo-scroll">
- <span class="fomo-item"><i class="fa fa-chart-line"></i> BTC/USD <strong>$97,241</strong> <span class="fomo-green">+2.34%</span></span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-chart-line"></i> ETH/USD <strong>$3,847</strong> <span class="fomo-green">+1.82%</span></span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-chart-line"></i> NVDA <strong>$142.80</strong> <span class="fomo-red">-0.42%</span></span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-chart-line"></i> AAPL <strong>$217.64</strong> <span class="fomo-green">+0.77%</span></span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-chart-line"></i> SOL/USD <strong>$189.30</strong> <span class="fomo-green">+3.12%</span></span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-chart-line"></i> BNB/USD <strong>$684</strong> <span class="fomo-green">+0.94%</span></span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-signal"></i> Deployment Engine &#8212; <strong>96.4%</strong> Accuracy &#8212; 2,341 Corridor Executions</span>
- <span class="fomo-sep">&#9670;</span>
- <span class="fomo-item"><i class="fa fa-shield-halved"></i> Sovereign-Grade Infrastructure &#8212; Multi-Corridor Active</span>
- </div>
- </div>
 
  <div class="login-container">
- <div class="login-brand-section">
+ <div class="login-brand-section desk-home">
+ <p class="desk-demo" id="desk-demo" hidden>Demo workspace. Sample rules only. Not a live offer.</p>
 
- <section class="lp-section lp-hero" id="lp-hero">
- <div class="lp-mandate">
- <p class="lp-mandate-kicker">The mandate</p>
- <h2 class="lp-mandate-title">You already know the year.<br>You are choosing the size.</h2>
- <p class="lp-mandate-body">A desk does not open an account to discover what capital might earn. It sizes the mandate against a ceiling that is already published. The line under this plate is that ceiling on Gold. The same rate builds the day, the week, and the year. Capital left with a traditional institution earns 0.01% to 12%. The node you open is the entire difference. Accept the ceiling, and the only decision left is the account.</p>
+ <section class="desk-hero" id="lp-hero">
+ <div class="desk-hero-copy">
+ <p class="desk-kicker" id="desk-kicker">Private account</p>
+ <h1 id="desk-headline">Put Your Financial Goals in Motion.</h1>
+ <p id="desk-support">Pay, track the duration, and earn the plan return from one account.</p>
+ <div class="desk-hero-actions">
+ <a class="desk-btn desk-btn-gold" id="desk-cta-primary" href="#desk-market">Explore investments</a>
+ <button type="button" class="desk-btn desk-btn-quiet" id="desk-cta-secondary" onclick="AuthManager.switchView('register')">Create account</button>
  </div>
- <div class="lp-hero-desk">
- <div class="lp-hero-copy">
- <p class="lp-kicker">One rule</p>
- <h1 class="lvp-title">$100,000 <span class="lvp-glow">&times; 175% &divide; 365 = $479</span></h1>
- <p class="lvp-hook">That is one day on Gold. The book under these buttons is that day, the week, and the year. They are one rate. The node is what changes the size.</p>
- <div class="lp-hero-ctas">
- <button type="button" class="ltn-btn ltn-register" onclick="AuthManager.switchView('register')">
- <i class="fa fa-user-plus"></i>
- <span>Open Account</span>
+ </div>
+ <div class="desk-hero-art">
+ <button type="button" class="desk-vault desk-begin desk-vault-3d" data-begin-earn aria-label="Begin to earn">
+ <div class="vault-stage">
+ <div class="vault-floor" aria-hidden="true"></div>
+ <div class="vault-glow" aria-hidden="true"></div>
+ <div class="vault-back" aria-hidden="true"></div>
+ <div class="vault-mid" aria-hidden="true"></div>
+ <div class="desk-vault-slab vault-phone">
+ <div class="vault-phone-edge" aria-hidden="true"></div>
+ <div class="vault-shine" aria-hidden="true"></div>
+ <div class="vault-screen">
+ <div class="vault-phone-bar">
+ <span class="vault-brand"><i></i>ZEN ASSETS</span>
+ <em>USD</em>
+ </div>
+ <div class="vault-balance">
+ <span>Private account</span>
+ <strong>Begin to earn</strong>
+ </div>
+ <ol class="vault-path">
+ <li><b>01</b><span>Pay</span><em>Choose a plan and an amount.</em></li>
+ <li><b>02</b><span>Track</span><em>See status, dates, and time remaining.</em></li>
+ <li><b>03</b><span>Earn</span><em>The plan return is shown with the duration.</em></li>
+ <li><b>04</b><span>Withdraw</span><em>Eligible funds leave after review.</em></li>
+ </ol>
+ <div class="vault-cta">Begin to earn</div>
+ </div>
+ </div>
+ <span class="vault-coin vault-coin-btc" aria-hidden="true"><b>₿</b><em>BTC</em></span>
+ <span class="vault-coin vault-coin-eth" aria-hidden="true"><b>Ξ</b><em>ETH</em></span>
+ <span class="vault-coin vault-coin-usd" aria-hidden="true"><b>$</b><em>USD</em></span>
+ </div>
  </button>
- <button type="button" class="ltn-btn ltn-signin" onclick="AuthManager.switchView('login')">
- <i class="fa fa-sign-in-alt"></i>
- <span>Sign In</span>
- </button>
- </div>
- <div class="hero-book" aria-label="Gold ceiling from one day to one year">
- <div class="hero-book-cell">
- <span>Today</span>
- <strong data-hero-count="479">+$479</strong>
- <em>year &divide; 365</em>
- </div>
- <div class="hero-book-cell">
- <span>This week</span>
- <strong data-hero-count="3365">+$3,365</strong>
- <em>year &divide; 52</em>
- </div>
- <div class="hero-book-cell is-year">
- <span>This year</span>
- <strong data-hero-count="175000">+$175,000</strong>
- <em>ends at $275,000</em>
- </div>
- </div>
- </div>
- <div class="lp-hero-aside">
- <div class="login-live-counter">
- <div class="llc-item">
- <div class="llc-value zen-counter" id="llc-aum" data-count-to="12.4" data-count-prefix="$" data-count-suffix="B" data-count-decimals="1">$0.0B</div>
- <div class="llc-label">Capital Under Deployment</div>
- </div>
- <div class="llc-divider"></div>
- <div class="llc-item">
- <div class="llc-value llc-green zen-counter" id="llc-profit" data-count-to="96.4" data-count-suffix="%" data-count-decimals="1">0.0%</div>
- <div class="llc-label">Deployment Accuracy (12mo)</div>
- </div>
- <div class="llc-divider"></div>
- <div class="llc-item">
- <div class="llc-value llc-gold zen-counter" id="llc-users" data-count-to="42800" data-count-suffix="+" data-count-decimals="0" data-count-comma="true">0+</div>
- <div class="llc-label">Active Allocation Nodes</div>
- </div>
- </div>
- <div class="lvp-comparison">
- <div class="comparison-block losing">
- <div class="cb-icon"><i class="fa fa-building-columns"></i></div>
- <div class="cb-content">
- <div class="cb-label">Traditional Financial Institutions</div>
- <div class="cb-rate">0.01% &#8211; 12% Annual Yield</div>
- <div class="cb-reality">$100K &#8594; <strong>$100,010 &#8211; $112,000</strong>/yr</div>
- </div>
- </div>
- <div class="comparison-block winning">
- <div class="cb-icon"><i class="fa fa-microchip"></i></div>
- <div class="cb-content">
- <div class="cb-label">ZEN Deployment Infrastructure</div>
- <div class="cb-rate">55% &#8211; 400% Annual Yield*</div>
- <div class="cb-reality">$100K &#8594; <strong>$155,000 &#8211; $500,000</strong>/yr</div>
- </div>
- </div>
- </div>
- <div class="lvp-disclaimer">*Historical corridor deployment yields. Autonomous multi-vector compounding. Past performance does not guarantee future results.</div>
- </div>
  </div>
  </section>
 
- <section class="lp-section" id="lp-how">
- <div class="scroll-section-label"><span><i class="fa fa-diagram-project"></i> How it works</span></div>
- <div class="lp-how-grid">
- <div class="lp-how-step">
- <div class="lp-how-num">01</div>
- <h3>Open an allocation node</h3>
- <p>Create an account, choose your node, and fund the position. The same gold glass dashboard you see after sign-in is the operating console.</p>
- </div>
- <div class="lp-how-step">
- <div class="lp-how-num">02</div>
- <h3>Engine deploys across corridors</h3>
- <p>Proprietary infrastructure allocates across five sovereign corridors and 120+ instruments in real time &mdash; no quarterly calls, no manual rebalancing.</p>
- </div>
- <div class="lp-how-step">
- <div class="lp-how-num">03</div>
- <h3>Compound or extract</h3>
- <p>Yields compound autonomously. Reallocate between corridors or withdraw at any time. No lockups, no intermediaries, no waiting periods.</p>
- </div>
- </div>
- </section>
-
- <section class="lp-section lp-proof" id="lp-proof">
- <div class="scroll-section-label"><span><i class="fa fa-quote-left"></i> Participant statements</span></div>
- <div class="login-testimonials">
- <div class="lt-header"><i class="fa fa-quote-left"></i> Allocation Participant Statements</div>
- <div class="lt-carousel" id="lt-carousel">
- <div class="lt-card active">
- <div class="lt-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
- <div class="lt-quote">"I redirected $340K from a traditional fund 11 months ago. The deployment system returned $814K. No human intermediary, no quarterly calls &#8212; the capital simply moved through corridors I didn't know existed. My advisor at Goldman still doesn't understand what I'm looking at."</div>
- <div class="lt-author">
- <div class="lt-avatar">MK</div>
- <div><div class="lt-name">Michael K. &#8212; New York, USA</div><div class="lt-tier"><i class="fa fa-trophy"></i> Node III &#8212; 11 Months Active</div></div>
- </div>
- </div>
- <div class="lt-card">
- <div class="lt-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
- <div class="lt-quote">"Started with &#163;15,000 to test the Edinburgh corridor. Within 6 months it tripled. I've moved my entire ISA. The system operates on a logic layer that conventional platforms simply don't access. Nothing in the City comes close to this infrastructure."</div>
- <div class="lt-author">
- <div class="lt-avatar">ST</div>
- <div><div class="lt-name">Sarah T. &#8212; Edinburgh, Scotland</div><div class="lt-tier"><i class="fa fa-award"></i> Node II &#8212; 9 Months Active</div></div>
- </div>
- </div>
- <div class="lt-card">
- <div class="lt-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
- <div class="lt-quote">"I ran quantitative desks in Hong Kong and Shanghai for 12 years. The multi-corridor deployment architecture here is a structural edge I haven't seen at any institution. My Node V allocation returned 287% in 14 months. This operates beyond conventional markets."</div>
- <div class="lt-author">
- <div class="lt-avatar">JW</div>
- <div><div class="lt-name">James W. &#8212; Hong Kong / Shanghai</div><div class="lt-tier"><i class="fa fa-crown"></i> Node V &#8212; 14 Months Active</div></div>
- </div>
- </div>
- <div class="lt-card">
- <div class="lt-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
- <div class="lt-quote">"Deployed &#165;30M through the Shanghai corridor. After 8 months: &#165;78M. I've already extracted &#165;20M &#8212; processed in under 24 hours. The system doesn't pause, doesn't sleep. It simply allocates with precision I've never witnessed in 20 years of institutional finance."</div>
- <div class="lt-author">
- <div class="lt-avatar">YT</div>
- <div><div class="lt-name">Yuki T. &#8212; Tokyo / Shanghai Corridor</div><div class="lt-tier"><i class="fa fa-gem"></i> Node IV &#8212; 8 Months Active</div></div>
- </div>
- </div>
- <div class="lt-card">
- <div class="lt-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
- <div class="lt-quote">"I was skeptical &#8212; the deployment yields looked impossible. So I tested with the minimum allocation ($2K). In 4 months it became $3,280. That's when I moved serious capital. My Node III position now compounds at $1,400/day. This is beyond anything Morgan Stanley ever offered me."</div>
- <div class="lt-author">
- <div class="lt-avatar">DR</div>
- <div><div class="lt-name">David R. &#8212; London, UK</div><div class="lt-tier"><i class="fa fa-trophy"></i> Node III &#8212; 7 Months Active</div></div>
- </div>
- </div>
- </div>
- <div class="lt-dots">
- <span class="lt-dot active" onclick="switchTestimonial(0)"></span>
- <span class="lt-dot" onclick="switchTestimonial(1)"></span>
- <span class="lt-dot" onclick="switchTestimonial(2)"></span>
- <span class="lt-dot" onclick="switchTestimonial(3)"></span>
- <span class="lt-dot" onclick="switchTestimonial(4)"></span>
- </div>
- </div>
- </section>
-
- <section class="lp-section lp-ascent" id="lp-ascent">
- <div class="scroll-section-label"><span><i class="fa fa-layer-group"></i> Allocation plans</span></div>
- <header class="ascent-head">
- <p class="lp-kicker">Time horizon analysis</p>
- <h2 class="ascent-title">What each plan can earn</h2>
- <p class="ascent-lead">One rule runs every plan. Earned equals your allocation times the top of that plan&#8217;s published range, times the share of the year you choose. Two weeks is 14/365. One month is one twelfth. Daily and weekly use that same rate, so the pace and the horizon cannot disagree.</p>
+ <section class="desk-section desk-chain" id="desk-chain">
+ <header class="desk-section-head">
+ <p class="desk-kicker">Markets</p>
+ <h2>Live prices</h2>
  </header>
- <div class="ascent-horizons" role="tablist" aria-label="Time horizon">
- <button type="button" class="ascent-h" role="tab" data-horizon="2w" aria-selected="false">2 weeks</button>
- <button type="button" class="ascent-h" role="tab" data-horizon="1m" aria-selected="false">1 month</button>
- <button type="button" class="ascent-h" role="tab" data-horizon="2m" aria-selected="false">2 months</button>
- <button type="button" class="ascent-h" role="tab" data-horizon="3m" aria-selected="false">3 months</button>
- <button type="button" class="ascent-h" role="tab" data-horizon="6m" aria-selected="false">6 months</button>
- <button type="button" class="ascent-h is-active" role="tab" data-horizon="1y" aria-selected="true">1 year</button>
+ <p class="desk-plan-note">Currency is USD.</p>
+ <div class="chain-shell">
+ <div class="chain-tabs" role="tablist" aria-label="Live prices">
+ <button type="button" class="is-active" data-chain-tab="tradable" role="tab" aria-selected="true">Tradable</button>
+ <button type="button" data-chain-tab="gainers" role="tab" aria-selected="false">Top gainers</button>
  </div>
+ <div class="chain-head" aria-hidden="true"><span>Asset</span><span>Price</span><span>24h</span></div>
+ <div class="chain-list" id="chain-list" role="list"></div>
+ <div class="chain-tape" aria-live="polite">
+ <span class="chain-tape-label">Chain of trades</span>
+ <div class="chain-tape-track" id="chain-tape"></div>
+ </div>
+ </div>
+ </section>
 
- <div class="ascent-cinema" id="ascent-cinema">
+ <section class="desk-section desk-vision" id="desk-vision">
+ <header class="desk-section-head">
+ <button type="button" class="desk-kicker desk-begin" data-begin-earn>Begin to earn</button>
+ <h2>Pay, track, earn, withdraw</h2>
+ </header>
+ <div class="desk-vision-grid">
+ <figure class="desk-vision-card desk-vision-1">
+ <img src="assets/invest/pay.jpg?v=142" alt="Signing documents to open an investment" />
+ <figcaption>
+ <b>01</b>
+ <strong>Pay</strong>
+ <span>Choose a plan and an amount.</span>
+ </figcaption>
+ </figure>
+ <figure class="desk-vision-card desk-vision-2">
+ <img src="assets/invest/track.jpg" alt="Laptop used to track an open investment" />
+ <figcaption>
+ <b>02</b>
+ <strong>Track</strong>
+ <span>See status, dates, and time remaining.</span>
+ </figcaption>
+ </figure>
+ <figure class="desk-vision-card desk-vision-3">
+ <img src="assets/invest/earn.jpg?v=142" alt="Handshake after an investment agreement" />
+ <figcaption>
+ <b>03</b>
+ <strong>Earn</strong>
+ <span>The plan return is shown with the duration.</span>
+ </figcaption>
+ </figure>
+ </div>
+ </section>
+
+ <section class="desk-section" id="lp-ascent">
+ <header class="desk-section-head">
+ <button type="button" class="desk-kicker desk-begin" data-begin-earn>Begin to earn</button>
+ <h2>Pay, track, earn, withdraw</h2>
+ </header>
+ <div class="ascent-cinema ad-board" id="ascent-cinema">
  <div class="ascent-cinema-top">
- <p class="ascent-cinema-kicker">Allocations</p>
+ <p class="ascent-cinema-kicker">The account path</p>
  <p class="ascent-cinema-count"><span data-ad-index>01</span> / 03</p>
  </div>
  <div class="ascent-cinema-progress" aria-hidden="true"><span data-ad-bar></span></div>
@@ -547,14 +464,14 @@
  <article class="ad-slide" data-ad-slide="0">
  <div class="ad-frame">
  <ol class="ad-rail">
- <li data-step="0"><b>1</b><span>Choose Crypto</span></li>
- <li data-step="1"><b>2</b><span>Copy the address</span></li>
- <li data-step="2"><b>3</b><span>Send from your wallet</span></li>
- <li data-step="3"><b>4</b><span>Report the transfer</span></li>
+ <li data-step="0"><b>01</b><span>Choose a plan</span></li>
+ <li data-step="1"><b>02</b><span>Enter the amount</span></li>
+ <li data-step="2"><b>03</b><span>Pay</span></li>
+ <li data-step="3"><b>04</b><span>Wait for confirmation</span></li>
  </ol>
  <div class="ad-stage">
- <header class="ad-desk-bar"><span class="ad-live">Live</span><span>Fund your wallet</span></header>
- <p class="ad-now" data-fund-now>Step 1. Choose Crypto. These are the addresses inside the desk.</p>
+ <header class="ad-desk-bar"><span class="ad-live">Live</span><span>Pay</span><span class="ad-node">Pending until confirmed</span></header>
+ <p class="ad-now" data-fund-now>Step 1. Choose a plan and the duration that belongs to it.</p>
  <div class="ad-wallets">
  <div class="ad-wallet" data-net="btc"><span>BTC</span><code>bc1qg06kxe6x03xwahatkncm6k86hxwpquwaed78dd</code></div>
  <div class="ad-wallet" data-net="eth"><span>ETH</span><code>0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a</code></div>
@@ -569,230 +486,234 @@
  <article class="ad-slide" data-ad-slide="1">
  <div class="ad-frame">
  <ol class="ad-rail">
- <li data-step="0"><b>1</b><span>Time runs left to right</span></li>
- <li data-step="1"><b>2</b><span>Green closed higher</span></li>
- <li data-step="2"><b>3</b><span>Gold mark is the entry</span></li>
- <li data-step="3"><b>4</b><span>The card is the open position</span></li>
+ <li data-step="0"><b>01</b><span>Payment confirmed</span></li>
+ <li data-step="1"><b>02</b><span>Investment becomes Active</span></li>
+ <li data-step="2"><b>03</b><span>Days remaining count down</span></li>
+ <li data-step="3"><b>04</b><span>Maturity date is set</span></li>
  </ol>
  <div class="ad-stage ad-chart-shell">
- <header class="ad-desk-bar"><span class="ad-live">Live</span><span>BTC/USD</span><span>5 minutes</span></header>
- <canvas id="ascent-ad-chart" width="960" height="280" aria-label="BTC/USD candlestick replay"></canvas>
- <div class="ad-position"><span>Open position</span><span>BTC/USD</span><span class="ad-side">BUY / LONG</span><strong data-ad-pnl>+$0</strong></div>
+ <header class="ad-desk-bar"><span class="ad-live">Live</span><span>Track the duration</span><span class="ad-node" data-ad-status>Pending</span></header>
+ <p class="ad-now" data-track-now>Step 1. After confirmation, the investment becomes Active.</p>
+ <canvas id="ascent-ad-chart" width="960" height="280" aria-label="Investment duration from payment to maturity"></canvas>
+ <div class="ad-position"><span>Starter</span><span>2 months</span><strong data-ad-days>60 days remaining</strong></div>
  </div>
  </div>
  </article>
  <article class="ad-slide" data-ad-slide="2">
  <div class="ad-frame">
- <ol class="ad-rail ad-formula">
- <li data-step="0"><b>$100,000</b><span>You allocate</span></li>
- <li data-step="1"><b>&times; 175%</b><span>Gold ceiling</span></li>
- <li data-step="2"><b>&divide; 365</b><span>One day of that year</span></li>
- <li data-step="3"><b data-ad-credit>+$0</b><span>Credited today</span></li>
+ <ol class="ad-rail">
+ <li data-step="0"><b>01</b><span>Capital paid</span></li>
+ <li data-step="1"><b>02</b><span>Target profit</span></li>
+ <li data-step="2"><b>03</b><span>Fees shown separately</span></li>
+ <li data-step="3"><b>04</b><span>Withdraw after review</span></li>
  </ol>
  <div class="ad-stage">
- <header class="ad-desk-bar"><span class="ad-live">Live</span><span>How profit is generated</span><span class="ad-node">Gold node</span></header>
- <div class="ad-corridors">
- <div class="ad-row"><span>New York</span><em data-ad-tick>Deploying</em></div>
- <div class="ad-row"><span>London</span><em data-ad-tick>Deploying</em></div>
- <div class="ad-row"><span>Hong Kong</span><em data-ad-tick>Deploying</em></div>
+ <header class="ad-desk-bar"><span class="ad-live">Live</span><span>Earn the plan return</span></header>
+ <p class="ad-now" data-earn-now>Capital is the amount paid.</p>
+ <div class="ad-earn-grid">
+ <div data-earn-figure="0"><span>Capital</span><strong>Amount paid</strong></div>
+ <div data-earn-figure="1"><span>Target profit</span><strong>$50,000</strong></div>
+ <div data-earn-figure="2"><span>Fees</span><strong>Shown separately</strong></div>
+ <div data-earn-figure="3"><span>Withdraw</span><strong>After review</strong></div>
  </div>
- <p class="ad-now">Read it top to bottom. $100,000 times 175% is the year. Divide that year by 365 and today is $479. The week on the Gold card is that same year divided by 52.</p>
  </div>
  </div>
  </article>
  </div>
  </div>
- <div class="ascent-cinema-nav" role="tablist" aria-label="Allocation ads">
- <button type="button" class="is-active" data-ad="0" role="tab" aria-selected="true">01 Fund your wallet</button>
- <button type="button" data-ad="1" role="tab" aria-selected="false">02 Watch the trades on charts</button>
- <button type="button" data-ad="2" role="tab" aria-selected="false">03 How profit is generated</button>
+ <div class="ascent-cinema-nav" role="tablist" aria-label="Begin to earn">
+ <button type="button" class="is-active" data-ad="0" role="tab" aria-selected="true">01 Pay</button>
+ <button type="button" data-ad="1" role="tab" aria-selected="false">02 Track the duration</button>
+ <button type="button" data-ad="2" role="tab" aria-selected="false">03 Earn and withdraw</button>
  </div>
  </div>
+ </section>
 
- <div class="node-scale">
- <div class="node-scale-copy">
- <p class="lp-kicker">Why you step up</p>
- <h3>1,000 &times; 5.128 = 5,128</h3>
- <p>Diamond allocates 1,000 times Bronze&#8217;s $2,000. Its ceiling is 400% instead of 78%, and 400 &divide; 78 is 5.128. One thousand times that rate is 5,128 times Bronze&#8217;s year: $1,560 becomes $8,000,000 earned, and the position ends at $10,000,000.</p>
+ <section class="desk-section" id="desk-market">
+ <header class="desk-section-head">
+ <p class="desk-kicker">Investments</p>
+ <h2>Five plans</h2>
+ </header>
+ <p class="desk-plan-note" id="desk-plan-note">Each plan states the duration and the return you earn. Currency is USD.</p>
+ <figure class="desk-place desk-place-wide">
+ <img src="assets/invest/plans.jpg" alt="Financial district towers above the investment plans" />
+ <figcaption>
+ <strong>Choose a plan</strong>
+ <span>Choose a plan and an amount.</span>
+ </figcaption>
+ </figure>
+ <div class="desk-plan-grid" id="desk-featured"></div>
+ </section>
+
+ <section class="desk-section desk-wallet" id="desk-wallet">
+ <header class="desk-section-head">
+ <p class="desk-kicker">Wallet</p>
+ <h2>Wallet show</h2>
+ </header>
+ <div class="wallet-show">
+ <div class="wallet-copy">
+ <p>Pay, track the duration, and earn the plan return from one account.</p>
+ <p>After sending crypto, report your transfer so our team can match and credit your wallet (usually within 24 hours).</p>
+ <button type="button" class="desk-btn desk-btn-gold" data-begin-earn>Begin to earn</button>
  </div>
- <ol class="node-scale-book">
- <li>
- <span class="node-scale-name">Bronze</span>
- <span class="node-scale-mult">1&times;</span>
- <span class="node-scale-year">+$1,560</span>
- <span class="node-scale-meta">1&times; capital &middot; 78%</span>
- </li>
- <li>
- <span class="node-scale-name">Silver</span>
- <span class="node-scale-mult">18.4&times;</span>
- <span class="node-scale-year">+$28,750</span>
- <span class="node-scale-meta">12.5&times; capital &middot; 115%</span>
- </li>
- <li class="is-gold">
- <span class="node-scale-name">Gold</span>
- <span class="node-scale-mult">112&times;</span>
- <span class="node-scale-year">+$175,000</span>
- <span class="node-scale-meta">50&times; capital &middot; 175%</span>
- </li>
- <li>
- <span class="node-scale-name">Platinum</span>
- <span class="node-scale-mult">833&times;</span>
- <span class="node-scale-year">+$1,300,000</span>
- <span class="node-scale-meta">250&times; capital &middot; 260%</span>
- </li>
- <li class="is-diamond">
- <span class="node-scale-name">Diamond</span>
- <span class="node-scale-mult">5,128&times;</span>
- <span class="node-scale-year">+$8,000,000</span>
- <span class="node-scale-meta">1,000&times; capital &middot; 400%</span>
- </li>
+ <div class="wallet-device">
+ <div class="wallet-device-edge" aria-hidden="true"></div>
+ <div class="wallet-device-bar"><span>ZEN ASSETS</span><em>USD</em></div>
+ <div class="wallet-device-list" id="wallet-show-list">
+ <div class="wallet-row" data-net="btc"><span>BTC</span><code>bc1qg06kxe6x03xwahatkncm6k86hxwpquwaed78dd</code><button type="button" class="wallet-copy-btn" data-copy="bc1qg06kxe6x03xwahatkncm6k86hxwpquwaed78dd">Copy</button></div>
+ <div class="wallet-row" data-net="eth"><span>ETH</span><code>0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a</code><button type="button" class="wallet-copy-btn" data-copy="0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a">Copy</button></div>
+ <div class="wallet-row" data-net="usdt"><span>USDT</span><code>0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a</code><button type="button" class="wallet-copy-btn" data-copy="0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a">Copy</button></div>
+ <div class="wallet-row" data-net="bnb"><span>BNB</span><code>0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a</code><button type="button" class="wallet-copy-btn" data-copy="0xAf3eEf52F301A8b4ce2cc4f0c3329F153fCA9B7a">Copy</button></div>
+ <div class="wallet-row" data-net="tron"><span>TRON</span><code>TE2PuH6CTHUb9VHe7ZL24yrWKgamneduCx</code><button type="button" class="wallet-copy-btn" data-copy="TE2PuH6CTHUb9VHe7ZL24yrWKgamneduCx">Copy</button></div>
+ <div class="wallet-row" data-net="doge"><span>DOGE</span><code>DQAftqFdsHiJabVZRK1aipkn8GJjXzkF92</code><button type="button" class="wallet-copy-btn" data-copy="DQAftqFdsHiJabVZRK1aipkn8GJjXzkF92">Copy</button></div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <section class="desk-section" id="desk-calc">
+ <header class="desk-section-head">
+ <p class="desk-kicker">Calculator</p>
+ <h2>See the figures before you commit</h2>
+ </header>
+ <div class="desk-calc-instrument">
+ <div class="desk-calc-figures">
+ <figure class="desk-place desk-place-tall">
+ <img src="assets/invest/figures.jpg?v=180" alt="Modern desk with financial charts, calculator, and laptop used to read investment figures" />
+ <figcaption>
+ <strong>See the figures</strong>
+ <span>See the figures before you commit.</span>
+ </figcaption>
+ </figure>
+ <figure class="desk-place desk-place-business">
+ <img src="assets/invest/calc-business.jpg?v=172" alt="Business calculator used with reports and a laptop" />
+ <figcaption>
+ <strong>See the figures before you commit</strong>
+ <span>Capital, duration, target profit, fees, and maturity value.</span>
+ </figcaption>
+ </figure>
+ </div>
+ <div class="desk-calc-main">
+ <ol class="desk-calc-steps">
+ <li><b>01</b><strong>Choose the plan</strong><span>The duration belongs to the plan.</span></li>
+ <li><b>02</b><strong>Enter the amount</strong><span>Capital is the amount you will pay. Currency is USD.</span></li>
+ <li><b>03</b><strong>Read the figures</strong><span>Capital, duration, target profit, fees, and maturity value.</span></li>
+ <li><b>04</b><strong>Custom plans</strong><span>Prestige and Legacy show the custom profit model.</span></li>
  </ol>
- <p class="node-scale-note">Each multiple is that plan&#8217;s ceiling year divided by Bronze&#8217;s $1,560, then rounded. Capital multiples are the minimum divided by $2,000. The copy rail does not add a second rate.</p>
- </div>
-
- <div class="ascent-panel" data-horizon="2w">
- <div class="ascent-ladder">
- <article class="ascent-card bronze"><header class="ascent-card-top"><span class="ascent-name">Bronze</span><span class="ascent-min">$2,000 minimum</span><span class="ascent-apy">55&#8211;78% APY</span><span class="ascent-ceiling">Ceiling 78%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,060</strong></div><div class="ascent-earned">Earned <strong>+$60</strong></div><div class="ascent-pace"><span>Daily +$4</span><span>Weekly +$30</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Scalping</p><p class="ascent-copy-who">SilverDelta</p><div class="ascent-copy-row"><span>Activation</span><strong>$560</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>10% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:18%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$200</strong></p><p class="ascent-copy-note">Baseline share</p></aside></article>
- <article class="ascent-card silver"><header class="ascent-card-top"><span class="ascent-name">Silver</span><span class="ascent-min">$25,000 minimum</span><span class="ascent-apy">78&#8211;115% APY</span><span class="ascent-ceiling">Ceiling 115%</span></header><div class="ascent-row"><span>You allocate</span><strong>$25,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$26,103</strong></div><div class="ascent-earned">Earned <strong>+$1,103</strong></div><div class="ascent-pace"><span>Daily +$79</span><span>Weekly +$553</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Mean Reversion</p><p class="ascent-copy-who">QuantEdge</p><div class="ascent-copy-row"><span>Activation</span><strong>$980</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>18% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$4,500</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:33%"></span></div><p class="ascent-copy-sim"><span>ETH/USD</span><span>LONG</span><strong>$4,500</strong></p><p class="ascent-copy-note">1.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card gold"><header class="ascent-card-top"><span class="ascent-name">Gold</span><span class="ascent-min">$100,000 minimum</span><span class="ascent-apy">115&#8211;175% APY</span><span class="ascent-ceiling">Ceiling 175%</span></header><div class="ascent-row"><span>You allocate</span><strong>$100,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$106,712</strong></div><div class="ascent-earned">Earned <strong>+$6,712</strong></div><div class="ascent-pace"><span>Daily +$479</span><span>Weekly +$3,365</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Momentum</p><p class="ascent-copy-who">CryptoWolf</p><div class="ascent-copy-row"><span>Activation</span><strong>$1,680</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>28% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$28,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:51%"></span></div><p class="ascent-copy-sim"><span>NVDA</span><span>BUY</span><strong>$28,000</strong></p><p class="ascent-copy-note">2.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card platinum"><header class="ascent-card-top"><span class="ascent-name">Platinum</span><span class="ascent-min">$500,000 minimum</span><span class="ascent-apy">175&#8211;260% APY</span><span class="ascent-ceiling">Ceiling 260%</span></header><div class="ascent-row"><span>You allocate</span><strong>$500,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$549,863</strong></div><div class="ascent-earned">Earned <strong>+$49,863</strong></div><div class="ascent-pace"><span>Daily +$3,562</span><span>Weekly +$25,000</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Breakout</p><p class="ascent-copy-who">IronAlpha</p><div class="ascent-copy-row"><span>Activation</span><strong>$2,850</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>40% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:73%"></span></div><p class="ascent-copy-sim"><span>TSLA</span><span>BUY</span><strong>$200,000</strong></p><p class="ascent-copy-note">4&times; the Bronze share</p></aside></article>
- <article class="ascent-card diamond"><header class="ascent-card-top"><span class="ascent-name">Diamond</span><span class="ascent-min">$2,000,000 minimum</span><span class="ascent-apy">260&#8211;400% APY</span><span class="ascent-ceiling">Ceiling 400%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,306,849</strong></div><div class="ascent-earned">Earned <strong>+$306,849</strong></div><div class="ascent-pace"><span>Daily +$21,918</span><span>Weekly +$153,846</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Multi-Strategy</p><p class="ascent-copy-who">Blend up to this node</p><div class="ascent-copy-row"><span>Activation</span><strong>$4,200</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>55% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$1,100,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:100%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$1,100,000</strong></p><p class="ascent-copy-note">5.5&times; the Bronze share</p></aside></article>
- </div>
- </div>
-
- <div class="ascent-panel" data-horizon="1m">
- <div class="ascent-ladder">
- <article class="ascent-card bronze"><header class="ascent-card-top"><span class="ascent-name">Bronze</span><span class="ascent-min">$2,000 minimum</span><span class="ascent-apy">55&#8211;78% APY</span><span class="ascent-ceiling">Ceiling 78%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,130</strong></div><div class="ascent-earned">Earned <strong>+$130</strong></div><div class="ascent-pace"><span>Daily +$4</span><span>Weekly +$30</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Scalping</p><p class="ascent-copy-who">SilverDelta</p><div class="ascent-copy-row"><span>Activation</span><strong>$560</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>10% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:18%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$200</strong></p><p class="ascent-copy-note">Baseline share</p></aside></article>
- <article class="ascent-card silver"><header class="ascent-card-top"><span class="ascent-name">Silver</span><span class="ascent-min">$25,000 minimum</span><span class="ascent-apy">78&#8211;115% APY</span><span class="ascent-ceiling">Ceiling 115%</span></header><div class="ascent-row"><span>You allocate</span><strong>$25,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$27,396</strong></div><div class="ascent-earned">Earned <strong>+$2,396</strong></div><div class="ascent-pace"><span>Daily +$79</span><span>Weekly +$553</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Mean Reversion</p><p class="ascent-copy-who">QuantEdge</p><div class="ascent-copy-row"><span>Activation</span><strong>$980</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>18% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$4,500</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:33%"></span></div><p class="ascent-copy-sim"><span>ETH/USD</span><span>LONG</span><strong>$4,500</strong></p><p class="ascent-copy-note">1.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card gold"><header class="ascent-card-top"><span class="ascent-name">Gold</span><span class="ascent-min">$100,000 minimum</span><span class="ascent-apy">115&#8211;175% APY</span><span class="ascent-ceiling">Ceiling 175%</span></header><div class="ascent-row"><span>You allocate</span><strong>$100,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$114,583</strong></div><div class="ascent-earned">Earned <strong>+$14,583</strong></div><div class="ascent-pace"><span>Daily +$479</span><span>Weekly +$3,365</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Momentum</p><p class="ascent-copy-who">CryptoWolf</p><div class="ascent-copy-row"><span>Activation</span><strong>$1,680</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>28% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$28,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:51%"></span></div><p class="ascent-copy-sim"><span>NVDA</span><span>BUY</span><strong>$28,000</strong></p><p class="ascent-copy-note">2.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card platinum"><header class="ascent-card-top"><span class="ascent-name">Platinum</span><span class="ascent-min">$500,000 minimum</span><span class="ascent-apy">175&#8211;260% APY</span><span class="ascent-ceiling">Ceiling 260%</span></header><div class="ascent-row"><span>You allocate</span><strong>$500,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$608,333</strong></div><div class="ascent-earned">Earned <strong>+$108,333</strong></div><div class="ascent-pace"><span>Daily +$3,562</span><span>Weekly +$25,000</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Breakout</p><p class="ascent-copy-who">IronAlpha</p><div class="ascent-copy-row"><span>Activation</span><strong>$2,850</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>40% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:73%"></span></div><p class="ascent-copy-sim"><span>TSLA</span><span>BUY</span><strong>$200,000</strong></p><p class="ascent-copy-note">4&times; the Bronze share</p></aside></article>
- <article class="ascent-card diamond"><header class="ascent-card-top"><span class="ascent-name">Diamond</span><span class="ascent-min">$2,000,000 minimum</span><span class="ascent-apy">260&#8211;400% APY</span><span class="ascent-ceiling">Ceiling 400%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,666,667</strong></div><div class="ascent-earned">Earned <strong>+$666,667</strong></div><div class="ascent-pace"><span>Daily +$21,918</span><span>Weekly +$153,846</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Multi-Strategy</p><p class="ascent-copy-who">Blend up to this node</p><div class="ascent-copy-row"><span>Activation</span><strong>$4,200</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>55% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$1,100,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:100%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$1,100,000</strong></p><p class="ascent-copy-note">5.5&times; the Bronze share</p></aside></article>
+ <div class="desk-calc-panel">
+ <form class="desk-calc" id="desk-calc-form">
+ <label>Plan
+ <select id="desk-calc-plan" required></select>
+ </label>
+ <label>Amount
+ <input id="desk-calc-amount" type="number" min="1" step="0.01" required />
+ </label>
+ <button type="submit" class="desk-btn desk-btn-gold">Calculate</button>
+ </form>
+ <div class="desk-quote" id="desk-quote" hidden>
+ <div><span>Capital</span><strong id="q-capital"></strong></div>
+ <div><span>Duration</span><strong id="q-duration"></strong></div>
+ <div><span>Target profit</span><strong id="q-profit"></strong></div>
+ <div><span>Fees</span><strong id="q-fees"></strong></div>
+ <div><span>Maturity value</span><strong id="q-maturity"></strong></div>
+ <p id="q-note"></p>
  </div>
  </div>
-
- <div class="ascent-panel" data-horizon="2m">
- <div class="ascent-ladder">
- <article class="ascent-card bronze"><header class="ascent-card-top"><span class="ascent-name">Bronze</span><span class="ascent-min">$2,000 minimum</span><span class="ascent-apy">55&#8211;78% APY</span><span class="ascent-ceiling">Ceiling 78%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,260</strong></div><div class="ascent-earned">Earned <strong>+$260</strong></div><div class="ascent-pace"><span>Daily +$4</span><span>Weekly +$30</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Scalping</p><p class="ascent-copy-who">SilverDelta</p><div class="ascent-copy-row"><span>Activation</span><strong>$560</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>10% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:18%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$200</strong></p><p class="ascent-copy-note">Baseline share</p></aside></article>
- <article class="ascent-card silver"><header class="ascent-card-top"><span class="ascent-name">Silver</span><span class="ascent-min">$25,000 minimum</span><span class="ascent-apy">78&#8211;115% APY</span><span class="ascent-ceiling">Ceiling 115%</span></header><div class="ascent-row"><span>You allocate</span><strong>$25,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$29,792</strong></div><div class="ascent-earned">Earned <strong>+$4,792</strong></div><div class="ascent-pace"><span>Daily +$79</span><span>Weekly +$553</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Mean Reversion</p><p class="ascent-copy-who">QuantEdge</p><div class="ascent-copy-row"><span>Activation</span><strong>$980</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>18% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$4,500</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:33%"></span></div><p class="ascent-copy-sim"><span>ETH/USD</span><span>LONG</span><strong>$4,500</strong></p><p class="ascent-copy-note">1.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card gold"><header class="ascent-card-top"><span class="ascent-name">Gold</span><span class="ascent-min">$100,000 minimum</span><span class="ascent-apy">115&#8211;175% APY</span><span class="ascent-ceiling">Ceiling 175%</span></header><div class="ascent-row"><span>You allocate</span><strong>$100,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$129,167</strong></div><div class="ascent-earned">Earned <strong>+$29,167</strong></div><div class="ascent-pace"><span>Daily +$479</span><span>Weekly +$3,365</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Momentum</p><p class="ascent-copy-who">CryptoWolf</p><div class="ascent-copy-row"><span>Activation</span><strong>$1,680</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>28% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$28,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:51%"></span></div><p class="ascent-copy-sim"><span>NVDA</span><span>BUY</span><strong>$28,000</strong></p><p class="ascent-copy-note">2.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card platinum"><header class="ascent-card-top"><span class="ascent-name">Platinum</span><span class="ascent-min">$500,000 minimum</span><span class="ascent-apy">175&#8211;260% APY</span><span class="ascent-ceiling">Ceiling 260%</span></header><div class="ascent-row"><span>You allocate</span><strong>$500,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$716,667</strong></div><div class="ascent-earned">Earned <strong>+$216,667</strong></div><div class="ascent-pace"><span>Daily +$3,562</span><span>Weekly +$25,000</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Breakout</p><p class="ascent-copy-who">IronAlpha</p><div class="ascent-copy-row"><span>Activation</span><strong>$2,850</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>40% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:73%"></span></div><p class="ascent-copy-sim"><span>TSLA</span><span>BUY</span><strong>$200,000</strong></p><p class="ascent-copy-note">4&times; the Bronze share</p></aside></article>
- <article class="ascent-card diamond"><header class="ascent-card-top"><span class="ascent-name">Diamond</span><span class="ascent-min">$2,000,000 minimum</span><span class="ascent-apy">260&#8211;400% APY</span><span class="ascent-ceiling">Ceiling 400%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$3,333,333</strong></div><div class="ascent-earned">Earned <strong>+$1,333,333</strong></div><div class="ascent-pace"><span>Daily +$21,918</span><span>Weekly +$153,846</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Multi-Strategy</p><p class="ascent-copy-who">Blend up to this node</p><div class="ascent-copy-row"><span>Activation</span><strong>$4,200</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>55% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$1,100,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:100%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$1,100,000</strong></p><p class="ascent-copy-note">5.5&times; the Bronze share</p></aside></article>
- </div>
- </div>
-
- <div class="ascent-panel" data-horizon="3m">
- <div class="ascent-ladder">
- <article class="ascent-card bronze"><header class="ascent-card-top"><span class="ascent-name">Bronze</span><span class="ascent-min">$2,000 minimum</span><span class="ascent-apy">55&#8211;78% APY</span><span class="ascent-ceiling">Ceiling 78%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,390</strong></div><div class="ascent-earned">Earned <strong>+$390</strong></div><div class="ascent-pace"><span>Daily +$4</span><span>Weekly +$30</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Scalping</p><p class="ascent-copy-who">SilverDelta</p><div class="ascent-copy-row"><span>Activation</span><strong>$560</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>10% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:18%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$200</strong></p><p class="ascent-copy-note">Baseline share</p></aside></article>
- <article class="ascent-card silver"><header class="ascent-card-top"><span class="ascent-name">Silver</span><span class="ascent-min">$25,000 minimum</span><span class="ascent-apy">78&#8211;115% APY</span><span class="ascent-ceiling">Ceiling 115%</span></header><div class="ascent-row"><span>You allocate</span><strong>$25,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$32,188</strong></div><div class="ascent-earned">Earned <strong>+$7,188</strong></div><div class="ascent-pace"><span>Daily +$79</span><span>Weekly +$553</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Mean Reversion</p><p class="ascent-copy-who">QuantEdge</p><div class="ascent-copy-row"><span>Activation</span><strong>$980</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>18% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$4,500</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:33%"></span></div><p class="ascent-copy-sim"><span>ETH/USD</span><span>LONG</span><strong>$4,500</strong></p><p class="ascent-copy-note">1.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card gold"><header class="ascent-card-top"><span class="ascent-name">Gold</span><span class="ascent-min">$100,000 minimum</span><span class="ascent-apy">115&#8211;175% APY</span><span class="ascent-ceiling">Ceiling 175%</span></header><div class="ascent-row"><span>You allocate</span><strong>$100,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$143,750</strong></div><div class="ascent-earned">Earned <strong>+$43,750</strong></div><div class="ascent-pace"><span>Daily +$479</span><span>Weekly +$3,365</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Momentum</p><p class="ascent-copy-who">CryptoWolf</p><div class="ascent-copy-row"><span>Activation</span><strong>$1,680</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>28% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$28,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:51%"></span></div><p class="ascent-copy-sim"><span>NVDA</span><span>BUY</span><strong>$28,000</strong></p><p class="ascent-copy-note">2.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card platinum"><header class="ascent-card-top"><span class="ascent-name">Platinum</span><span class="ascent-min">$500,000 minimum</span><span class="ascent-apy">175&#8211;260% APY</span><span class="ascent-ceiling">Ceiling 260%</span></header><div class="ascent-row"><span>You allocate</span><strong>$500,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$825,000</strong></div><div class="ascent-earned">Earned <strong>+$325,000</strong></div><div class="ascent-pace"><span>Daily +$3,562</span><span>Weekly +$25,000</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Breakout</p><p class="ascent-copy-who">IronAlpha</p><div class="ascent-copy-row"><span>Activation</span><strong>$2,850</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>40% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:73%"></span></div><p class="ascent-copy-sim"><span>TSLA</span><span>BUY</span><strong>$200,000</strong></p><p class="ascent-copy-note">4&times; the Bronze share</p></aside></article>
- <article class="ascent-card diamond"><header class="ascent-card-top"><span class="ascent-name">Diamond</span><span class="ascent-min">$2,000,000 minimum</span><span class="ascent-apy">260&#8211;400% APY</span><span class="ascent-ceiling">Ceiling 400%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$4,000,000</strong></div><div class="ascent-earned">Earned <strong>+$2,000,000</strong></div><div class="ascent-pace"><span>Daily +$21,918</span><span>Weekly +$153,846</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Multi-Strategy</p><p class="ascent-copy-who">Blend up to this node</p><div class="ascent-copy-row"><span>Activation</span><strong>$4,200</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>55% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$1,100,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:100%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$1,100,000</strong></p><p class="ascent-copy-note">5.5&times; the Bronze share</p></aside></article>
- </div>
- </div>
-
- <div class="ascent-panel" data-horizon="6m">
- <div class="ascent-ladder">
- <article class="ascent-card bronze"><header class="ascent-card-top"><span class="ascent-name">Bronze</span><span class="ascent-min">$2,000 minimum</span><span class="ascent-apy">55&#8211;78% APY</span><span class="ascent-ceiling">Ceiling 78%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$2,780</strong></div><div class="ascent-earned">Earned <strong>+$780</strong></div><div class="ascent-pace"><span>Daily +$4</span><span>Weekly +$30</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Scalping</p><p class="ascent-copy-who">SilverDelta</p><div class="ascent-copy-row"><span>Activation</span><strong>$560</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>10% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:18%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$200</strong></p><p class="ascent-copy-note">Baseline share</p></aside></article>
- <article class="ascent-card silver"><header class="ascent-card-top"><span class="ascent-name">Silver</span><span class="ascent-min">$25,000 minimum</span><span class="ascent-apy">78&#8211;115% APY</span><span class="ascent-ceiling">Ceiling 115%</span></header><div class="ascent-row"><span>You allocate</span><strong>$25,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$39,375</strong></div><div class="ascent-earned">Earned <strong>+$14,375</strong></div><div class="ascent-pace"><span>Daily +$79</span><span>Weekly +$553</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Mean Reversion</p><p class="ascent-copy-who">QuantEdge</p><div class="ascent-copy-row"><span>Activation</span><strong>$980</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>18% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$4,500</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:33%"></span></div><p class="ascent-copy-sim"><span>ETH/USD</span><span>LONG</span><strong>$4,500</strong></p><p class="ascent-copy-note">1.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card gold"><header class="ascent-card-top"><span class="ascent-name">Gold</span><span class="ascent-min">$100,000 minimum</span><span class="ascent-apy">115&#8211;175% APY</span><span class="ascent-ceiling">Ceiling 175%</span></header><div class="ascent-row"><span>You allocate</span><strong>$100,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$187,500</strong></div><div class="ascent-earned">Earned <strong>+$87,500</strong></div><div class="ascent-pace"><span>Daily +$479</span><span>Weekly +$3,365</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Momentum</p><p class="ascent-copy-who">CryptoWolf</p><div class="ascent-copy-row"><span>Activation</span><strong>$1,680</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>28% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$28,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:51%"></span></div><p class="ascent-copy-sim"><span>NVDA</span><span>BUY</span><strong>$28,000</strong></p><p class="ascent-copy-note">2.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card platinum"><header class="ascent-card-top"><span class="ascent-name">Platinum</span><span class="ascent-min">$500,000 minimum</span><span class="ascent-apy">175&#8211;260% APY</span><span class="ascent-ceiling">Ceiling 260%</span></header><div class="ascent-row"><span>You allocate</span><strong>$500,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$1,150,000</strong></div><div class="ascent-earned">Earned <strong>+$650,000</strong></div><div class="ascent-pace"><span>Daily +$3,562</span><span>Weekly +$25,000</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Breakout</p><p class="ascent-copy-who">IronAlpha</p><div class="ascent-copy-row"><span>Activation</span><strong>$2,850</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>40% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:73%"></span></div><p class="ascent-copy-sim"><span>TSLA</span><span>BUY</span><strong>$200,000</strong></p><p class="ascent-copy-note">4&times; the Bronze share</p></aside></article>
- <article class="ascent-card diamond"><header class="ascent-card-top"><span class="ascent-name">Diamond</span><span class="ascent-min">$2,000,000 minimum</span><span class="ascent-apy">260&#8211;400% APY</span><span class="ascent-ceiling">Ceiling 400%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$6,000,000</strong></div><div class="ascent-earned">Earned <strong>+$4,000,000</strong></div><div class="ascent-pace"><span>Daily +$21,918</span><span>Weekly +$153,846</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Multi-Strategy</p><p class="ascent-copy-who">Blend up to this node</p><div class="ascent-copy-row"><span>Activation</span><strong>$4,200</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>55% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$1,100,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:100%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$1,100,000</strong></p><p class="ascent-copy-note">5.5&times; the Bronze share</p></aside></article>
- </div>
- </div>
-
- <div class="ascent-panel is-active" data-horizon="1y">
- <div class="ascent-ladder">
- <article class="ascent-card bronze"><header class="ascent-card-top"><span class="ascent-name">Bronze</span><span class="ascent-min">$2,000 minimum</span><span class="ascent-apy">55&#8211;78% APY</span><span class="ascent-ceiling">Ceiling 78%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$3,560</strong></div><div class="ascent-earned">Earned <strong>+$1,560</strong></div><div class="ascent-pace"><span>Daily +$4</span><span>Weekly +$30</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Scalping</p><p class="ascent-copy-who">SilverDelta</p><div class="ascent-copy-row"><span>Activation</span><strong>$560</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>10% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:18%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$200</strong></p><p class="ascent-copy-note">Baseline share</p></aside></article>
- <article class="ascent-card silver"><header class="ascent-card-top"><span class="ascent-name">Silver</span><span class="ascent-min">$25,000 minimum</span><span class="ascent-apy">78&#8211;115% APY</span><span class="ascent-ceiling">Ceiling 115%</span></header><div class="ascent-row"><span>You allocate</span><strong>$25,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$53,750</strong></div><div class="ascent-earned">Earned <strong>+$28,750</strong></div><div class="ascent-pace"><span>Daily +$79</span><span>Weekly +$553</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Mean Reversion</p><p class="ascent-copy-who">QuantEdge</p><div class="ascent-copy-row"><span>Activation</span><strong>$980</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>18% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$4,500</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:33%"></span></div><p class="ascent-copy-sim"><span>ETH/USD</span><span>LONG</span><strong>$4,500</strong></p><p class="ascent-copy-note">1.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card gold"><header class="ascent-card-top"><span class="ascent-name">Gold</span><span class="ascent-min">$100,000 minimum</span><span class="ascent-apy">115&#8211;175% APY</span><span class="ascent-ceiling">Ceiling 175%</span></header><div class="ascent-row"><span>You allocate</span><strong>$100,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$275,000</strong></div><div class="ascent-earned">Earned <strong>+$175,000</strong></div><div class="ascent-pace"><span>Daily +$479</span><span>Weekly +$3,365</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Momentum</p><p class="ascent-copy-who">CryptoWolf</p><div class="ascent-copy-row"><span>Activation</span><strong>$1,680</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>28% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$28,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:51%"></span></div><p class="ascent-copy-sim"><span>NVDA</span><span>BUY</span><strong>$28,000</strong></p><p class="ascent-copy-note">2.8&times; the Bronze share</p></aside></article>
- <article class="ascent-card platinum"><header class="ascent-card-top"><span class="ascent-name">Platinum</span><span class="ascent-min">$500,000 minimum</span><span class="ascent-apy">175&#8211;260% APY</span><span class="ascent-ceiling">Ceiling 260%</span></header><div class="ascent-row"><span>You allocate</span><strong>$500,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$1,800,000</strong></div><div class="ascent-earned">Earned <strong>+$1,300,000</strong></div><div class="ascent-pace"><span>Daily +$3,562</span><span>Weekly +$25,000</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Breakout</p><p class="ascent-copy-who">IronAlpha</p><div class="ascent-copy-row"><span>Activation</span><strong>$2,850</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>40% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$200,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:73%"></span></div><p class="ascent-copy-sim"><span>TSLA</span><span>BUY</span><strong>$200,000</strong></p><p class="ascent-copy-note">4&times; the Bronze share</p></aside></article>
- <article class="ascent-card diamond"><header class="ascent-card-top"><span class="ascent-name">Diamond</span><span class="ascent-min">$2,000,000 minimum</span><span class="ascent-apy">260&#8211;400% APY</span><span class="ascent-ceiling">Ceiling 400%</span></header><div class="ascent-row"><span>You allocate</span><strong>$2,000,000</strong></div><div class="ascent-row expect"><span>You can expect</span><strong>$10,000,000</strong></div><div class="ascent-earned">Earned <strong>+$8,000,000</strong></div><div class="ascent-pace"><span>Daily +$21,918</span><span>Weekly +$153,846</span></div><aside class="ascent-copy"><p class="ascent-copy-kicker">Copy trade</p><p class="ascent-copy-mode">Multi-Strategy</p><p class="ascent-copy-who">Blend up to this node</p><div class="ascent-copy-row"><span>Activation</span><strong>$4,200</strong></div><div class="ascent-copy-row"><span>Deploys</span><strong>55% of the node</strong></div><div class="ascent-copy-row"><span>Each position</span><strong>$1,100,000</strong></div><div class="ascent-copy-meter" aria-hidden="true"><span style="width:100%"></span></div><p class="ascent-copy-sim"><span>BTC/USD</span><span>LONG</span><strong>$1,100,000</strong></p><p class="ascent-copy-note">5.5&times; the Bronze share</p></aside></article>
- </div>
- </div>
-
- <p class="ascent-copy-legend">Copy trade sits on the right of every plan. The node sets two things: which strategy opens, and what share of that plan each copied position uses. Bronze deploys 10%. Silver 18%. Gold 28%. Platinum 40%. Diamond 55%. Aggressive Elite is $6,000 and opens from Platinum upward. The figures on the left stay the plan ceiling. The copy rail does not add a second rate.</p>
- <p class="ascent-note">Illustrated at the ceiling of each published range: Bronze 78%, Silver 115%, Gold 175%, Platinum 260%, Diamond 400%. A bank on $100,000 returns at most about $12,000 in a year. Gold&#8217;s ceiling on the same sum earns $175,000 and ends at $275,000. Past performance does not guarantee future results.</p>
- <div class="ascent-why">
- <article>
- <h3>One rule</h3>
- <p>Earned is allocation times the ceiling, times time. No second formula, no bonus stacked on top. A shorter horizon is simply a smaller slice of the same year.</p>
- </article>
- <article>
- <h3>You see it early</h3>
- <p>Gold&#8217;s ceiling on $100,000 is about $479 a day and $3,365 a week. Those credits are the same rate as the one-year figure, so the desk cannot quote a pace that the year does not support.</p>
- </article>
- <article>
- <h3>The step is why you open</h3>
- <p>$2,000 at 78% is the door: $3,560 in a year. Diamond is the same door at a larger size: 1,000 times the capital, 5.128 times the rate, 5,128 times the year. You open the node you can fund.</p>
- </article>
- </div>
- <div class="ascent-cta">
- <button type="button" class="ltn-btn ltn-register" onclick="AuthManager.switchView('register')"><i class="fa fa-user-plus"></i><span>Open Account</span></button>
- </div>
- </section>
-
- <section class="lp-section lp-activity" id="lp-activity">
- <div class="scroll-section-label"><span><i class="fa fa-bolt"></i> Live markets</span></div>
- <!-- AI Trade Feed -->
- <div class="ai-trade-feed">
- <div class="atf-header">
- <span class="atf-dot"></span>
- <span class="atf-title">Deployment Engine &#8212; Live Corridor Executions</span>
- <span class="atf-count" id="atf-count">2,341 executions today</span>
- </div>
- <div class="atf-list" id="atf-list">
- <div class="atf-row win"><span class="atf-sym">BTC/USD</span><span class="atf-dir up"><i class="fa fa-arrow-up"></i> LONG</span><span class="atf-pl">+$34,218</span><span class="atf-time">2s ago</span></div>
- <div class="atf-row win"><span class="atf-sym">ETH/USD</span><span class="atf-dir up"><i class="fa fa-arrow-up"></i> LONG</span><span class="atf-pl">+$18,947</span><span class="atf-time">8s ago</span></div>
- <div class="atf-row win"><span class="atf-sym">NY-CORR</span><span class="atf-dir up"><i class="fa fa-arrow-up"></i> DEPLOY</span><span class="atf-pl">+$8,614</span><span class="atf-time">15s ago</span></div>
- <div class="atf-row win"><span class="atf-sym">NVDA</span><span class="atf-dir up"><i class="fa fa-arrow-up"></i> BUY</span><span class="atf-pl">+$12,891</span><span class="atf-time">31s ago</span></div>
- <div class="atf-row loss"><span class="atf-sym">SOL/USD</span><span class="atf-dir dn"><i class="fa fa-arrow-down"></i> SHORT</span><span class="atf-pl">-$1,247</span><span class="atf-time">52s ago</span></div>
- <div class="atf-row win"><span class="atf-sym">LDN-CORR</span><span class="atf-dir up"><i class="fa fa-arrow-up"></i> DEPLOY</span><span class="atf-pl">+$6,340</span><span class="atf-time">1m ago</span></div>
- <div class="atf-row win"><span class="atf-sym">TSLA</span><span class="atf-dir up"><i class="fa fa-arrow-up"></i> BUY</span><span class="atf-pl">+$15,782</span><span class="atf-time">1m ago</span></div>
- </div>
- <div class="atf-footer">
- <span class="atf-win-rate"><i class="fa fa-bullseye"></i> 96.4% deployment accuracy &#8212; <strong id="atf-daily-profit">$8.4M</strong> yield today</span>
  </div>
  </div>
  </section>
 
- <!-- --- FAQ SECTION --- -->
- <section class="lp-section lp-faq" id="lp-faq">
- <div class="scroll-section-label"><span><i class="fa fa-question-circle"></i> Frequently Asked Questions</span></div>
- <div class="faq-section" id="faq-section">
- <h4 class="faq-header"><i class="fa fa-circle-question"></i> Intelligence Briefing</h4>
+ <section class="desk-section desk-path">
+ <header class="desk-section-head">
+ <p class="desk-kicker">One account</p>
+ <h2>Pay, track, earn, withdraw</h2>
+ </header>
+ <ol>
+ <li><b>01</b><strong>Pay</strong><span>Choose a plan and an amount.</span></li>
+ <li><b>02</b><strong>Track</strong><span>See status, dates, and time remaining.</span></li>
+ <li><b>03</b><strong>Earn</strong><span>The plan return is shown with the duration.</span></li>
+ <li><b>04</b><strong>Withdraw</strong><span>Eligible funds leave after review.</span></li>
+ </ol>
+ </section>
+
+ <section class="desk-section desk-learn" id="desk-learn">
+ <header class="desk-section-head">
+ <p class="desk-kicker">Learn</p>
+ <h2>Read more</h2>
+ </header>
+ <div class="learn-grid">
+ <article class="learn-card">
+ <p class="learn-index">01</p>
+ <h3>What do I earn?</h3>
+ <p>Starter earns a target profit of $50,000 in 2 months. Growth earns $200,000 in 4 months. Elite earns $560,000 in 6 months. Prestige and Legacy use a custom profit model.</p>
+ <button type="button" class="learn-more" data-learn-more>Read more</button>
+ </article>
+ <article class="learn-card">
+ <p class="learn-index">02</p>
+ <h3>When does an investment start?</h3>
+ <p>An investment stays pending until the desk confirms the funds. A payment notice from the browser does not activate it.</p>
+ <button type="button" class="learn-more" data-learn-more>Read more</button>
+ </article>
+ <article class="learn-card">
+ <p class="learn-index">03</p>
+ <h3>When can I withdraw?</h3>
+ <p>Eligible funds can be requested from the account. Withdrawals are reviewed before they are released, and each request is recorded.</p>
+ <button type="button" class="learn-more" data-learn-more>Read more</button>
+ </article>
+ </div>
+ </section>
+
+ <section class="desk-section desk-faq" id="lp-faq">
+ <header class="desk-section-head">
+ <p class="desk-kicker">Questions</p>
+ <h2>Questions</h2>
+ </header>
  <div class="faq-list">
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> What is ZEN ASSETS and how does it work?</summary>
- <div class="faq-answer">ZEN ASSETS is an autonomous capital intelligence system operating across <strong>five sovereign financial corridors</strong> &#8212; New York, London, Edinburgh, Shanghai, and Hong Kong. Our deployment infrastructure generates base yield continuously through multi-vector strategies, while the quantitative engine executes thousands of optimized positions daily across crypto, equities, and yield protocols. Returns range from 55&#8211;400% APY depending on your allocation node. Initialize a position, select your node, fund it, and the deployment infrastructure operates autonomously on your behalf.</div>
- </details>
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> How are these returns possible when banks offer less than 5%?</summary>
- <div class="faq-answer">Banks lend your capital at 6&#8211;12% and return 0.01&#8211;4.5% to you. Brokerages charge fees on trades you execute yourself. ZEN operates fundamentally differently: our sovereign corridor infrastructure generates continuous baseline yield independent of market direction. The autonomous engine then compounds that yield through quantitative deployment and multi-vector strategies across 120+ instruments simultaneously. This triple-layer architecture (corridor yield + quantitative alpha + yield infrastructure) is why our returns structurally exceed any single strategy.</div>
- </details>
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> What is the minimum allocation?</summary>
- <div class="faq-answer">The minimum allocation depends on your chosen node: Node I (Bronze) starts at $2,000, Node II (Silver) at $25,000, Node III (Gold) at $100,000, Node IV (Platinum) at $500,000, and Node V (Diamond) at $2,000,000. Even the minimum Node I deployment of $2,000 benefits from full sovereign corridor infrastructure. Many participants begin at lower nodes and advance as deployment results compound.</div>
- </details>
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> Is my money safe?</summary>
- <div class="faq-answer">Your security is our top priority. We use 256-bit SSL encryption, bcrypt password hashing, an emailed sign-in code when this device is not kept signed in, rate-limiting to prevent brute force attacks, and SOC-2 compliant infrastructure. All investments are held in segregated accounts.</div>
- </details>
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> How do I fund my account?</summary>
- <div class="faq-answer">After registration, you can fund your account via cryptocurrency deposits. Your account balance starts at $0 and is only credited once funds are received and confirmed. All deposit details and wallet addresses are available in your dashboard after login.</div>
- </details>
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> Can I withdraw my funds anytime?</summary>
- <div class="faq-answer">Yes. ZEN ASSETS operates with zero lockup periods. You can request a withdrawal at any time through your dashboard. Withdrawals are processed within 1-3 business days after approval. You will receive email confirmations at each step.</div>
- </details>
- <details class="faq-item">
- <summary class="faq-question"><i class="fa fa-chevron-right faq-arrow"></i> How do I contact support?</summary>
- <div class="faq-answer">You can reach our support team via the live chat widget (click "Chat with Manager" on this page), or email us at thezenassets@gmail.com. Gold tier and above members receive dedicated account managers with priority response times.</div>
- </details>
- </div>
+ <div class="faq-item"><button class="faq-question" type="button">What do I earn?<i class="fa fa-chevron-down"></i></button><div class="faq-answer">Starter earns a target profit of $50,000 in 2 months. Growth earns $200,000 in 4 months. Elite earns $560,000 in 6 months. Prestige and Legacy use a custom profit model.</div></div>
+ <div class="faq-item"><button class="faq-question" type="button">When does an investment start?<i class="fa fa-chevron-down"></i></button><div class="faq-answer">An investment stays pending until the desk confirms the funds. A payment notice from the browser does not activate it.</div></div>
+ <div class="faq-item"><button class="faq-question" type="button">When can I withdraw?<i class="fa fa-chevron-down"></i></button><div class="faq-answer">Eligible funds can be requested from the account. Withdrawals are reviewed before they are released, and each request is recorded.</div></div>
  </div>
  </section>
-
+ <footer class="desk-foot" id="site-footer">
+ <div class="desk-foot-grid">
+ <div>
+ <strong>ZEN ASSETS</strong>
+ <p>Pay, track the duration, earn the plan return, and withdraw after review.</p>
+ </div>
+ <div>
+ <span>Account</span>
+ <a href="#ascent-cinema">How it works</a>
+ <a href="#desk-chain">Markets</a>
+ <a href="#desk-market">Investments</a>
+ <a href="#desk-wallet">Wallet</a>
+ <a href="#desk-calc">Calculator</a>
+ <a href="#lp-faq">Questions</a>
+ <a href="#desk-learn">Read more</a>
+ </div>
+ <div>
+ <span>Support</span>
+ <p>thezenassets@gmail.com</p>
+ </div>
+ <div>
+ <span>Legal</span>
+ <a href="#" onclick="showLegalModal('privacy'); return false;">Privacy Policy</a>
+ <a href="#" onclick="showLegalModal('terms'); return false;">Terms of Service</a>
+ <a href="#" onclick="showLegalModal('risk'); return false;">Risk Disclosure</a>
+ </div>
+ </div>
+ <figure class="desk-place desk-place-wide desk-place-withdraw">
+ <img src="assets/invest/withdraw.jpg?v=143" alt="Modern bank lobby used for withdrawals after review" />
+ <figcaption>
+ <strong>Withdraw</strong>
+ <span>Eligible funds leave after review.</span>
+ </figcaption>
+ </figure>
+ <div class="desk-foot-protect">
+ <p><b>FDIC</b> Eligible cash deposits insured up to $250,000 per depositor, per insured bank, per ownership category.</p>
+ <p><b>SIPC</b> Eligible brokerage assets protected up to $500,000, including up to $250,000 for cash claims.</p>
+ </div>
+ <p class="desk-foot-copy">© 2026 ZEN ASSETS. Currency is USD.</p>
+ </footer>
  </div>
  </div><!-- /.login-container -->
 
@@ -802,72 +723,43 @@
  <button class="auth-modal-close" onclick="AuthManager.closeAllModals()" title="Close" aria-label="Close">
  <i class="fa fa-times"></i>
  </button>
- <!-- Back to landing -->
- <button class="auth-back-btn" onclick="AuthManager.closeAllModals()" title="Back to platform">
- <i class="fa fa-arrow-left"></i> Back to Platform
- </button>
+ <div class="auth-brand">
+ <div class="auth-mark"><img src="/favicon.svg?v=149" alt="" width="32" height="32" /></div>
+ <span>ZEN ASSETS</span>
+ </div>
  <div class="auth-nav-tabs">
  <button class="auth-tab active" data-auth-view="login" onclick="AuthManager.switchView('login')">
- <i class="fa fa-sign-in-alt"></i>
- <span>Sign In</span>
+ <span>Sign in</span>
  </button>
  <button class="auth-tab" data-auth-view="register" onclick="AuthManager.switchView('register')">
- <i class="fa fa-user-plus"></i>
- <span>Open Account</span>
+ <span>Create account</span>
  </button>
  </div>
- <div class="auth-tabs-divider"></div>
 
- <!-- Platform Status -->
- <div class="live-stats-ticker">
- <div class="lst-item lst-pulse">
- <i class="fa fa-signal"></i>
- <span>Corridors <strong>Active</strong> &#8212; Deployment Engine Online</span>
- </div>
- <div class="lst-item">
- <i class="fa fa-chart-line"></i>
- <span>96.4% Deployment Accuracy</span>
- </div>
- </div>
-
- <!-- Trust Badges -->
- <div class="trust-badges">
- <div class="tb-item"><i class="fa fa-shield-halved"></i> 256-bit SSL</div>
- <div class="tb-item"><i class="fa fa-lock"></i> SOC-2</div>
- <div class="tb-item"><i class="fa fa-certificate"></i> SEC Filed</div>
- </div>
-
- <h2 class="login-title">Access Your <span class="login-title-glow">Allocation</span></h2>
- <p class="login-subtitle-enhanced">Enter your deployment node or initialize a new allocation position.</p>
- <div class="login-stat-bar">
- <div class="lsb-stat"><strong class="zen-counter" data-count-to="12.4" data-count-prefix="$" data-count-suffix="B" data-count-decimals="1">$0.0B</strong> Capital Deployed</div>
- <div class="lsb-separator">|</div>
- <div class="lsb-stat"><strong class="zen-counter" data-count-to="96.4" data-count-suffix="%" data-count-decimals="1">0.0%</strong> Deployment Accuracy</div>
- <div class="lsb-separator">|</div>
- <div class="lsb-stat"><strong class="zen-counter" data-count-to="42800" data-count-suffix="+" data-count-decimals="0" data-count-comma="true">0+</strong> Active Nodes</div>
- </div>
+ <h2 class="login-title">Sign in</h2>
+ <p class="login-subtitle-enhanced">Enter your email and password. If this device is not kept signed in, we email a code before the session opens.</p>
  
  <div class="login-mode-tabs">
- <button type="button" class="login-tab active" id="tab-password" onclick="switchLoginMode('password')"><i class="fa fa-lock"></i> Password</button>
- <button type="button" class="login-tab" id="tab-pin" onclick="switchLoginMode('pin')"><i class="fa fa-th"></i> Quick PIN</button>
+ <button type="button" class="login-tab active" id="tab-password" onclick="switchLoginMode('password')">Password</button>
+ <button type="button" class="login-tab" id="tab-pin" onclick="switchLoginMode('pin')">Quick PIN</button>
  </div>
  <form id="login-form" class="login-form" aria-label="Sign in to your account">
  <div id="login-error" class="login-error" role="alert" aria-live="polite"></div>
  <div class="form-group">
- <label for="login-email"><i class="fa fa-envelope"></i> Email Address</label>
- <input type="email" id="login-email" class="form-input" placeholder="your.name@institution.com" required autocomplete="email" aria-required="true" />
+ <label for="login-email">Email</label>
+ <input type="email" id="login-email" class="form-input" placeholder="you@email.com" required autocomplete="email" aria-required="true" />
  </div>
  <div class="form-group" id="login-password-group">
- <label for="login-password"><i class="fa fa-lock"></i> Password</label>
+ <label for="login-password">Password</label>
  <div class="password-input-wrap">
- <input type="password" id="login-password" class="form-input" placeholder="Enter your secure password" required autocomplete="current-password" />
+ <input type="password" id="login-password" class="form-input" placeholder="Password" required autocomplete="current-password" />
  <button type="button" class="password-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Toggle password visibility">
  <i class="fa fa-eye"></i>
  </button>
  </div>
  </div>
  <div class="form-group" id="login-pin-group" style="display:none">
- <label for="login-pin"><i class="fa fa-th"></i> 4-Digit PIN</label>
+ <label for="login-pin">4-digit PIN</label>
  <input type="tel" id="login-pin" class="form-input" placeholder="Enter your PIN" maxlength="4" pattern="\d{4}" inputmode="numeric" />
  </div>
  <div class="form-options">
@@ -877,11 +769,9 @@
  </label>
  <a href="#" class="link-text" onclick="showForgotPassword();return false;">Forgot password?</a>
  </div>
- <button type="submit" class="btn btn-primary btn-full btn-login btn-login-pulse">
- <span>Sign In</span>
- <i class="fa fa-arrow-right"></i>
+ <button type="submit" class="btn btn-primary btn-full btn-login">
+ <span>Sign in</span>
  </button>
- <div class="login-btn-sub">Leave this off for this visit only. We email a sign-in code before the session opens.</div>
  </form>
 
  <div id="login-otp-step" style="display:none">
@@ -908,49 +798,7 @@
  <a href="#" class="otp-back-link" id="login-otp-back"><i class="fa fa-arrow-left"></i> Back to login</a>
  </div>
 
- <div class="login-divider"><span>or</span></div>
-
- <div class="login-alt-actions">
- <button class="btn btn-ghost btn-full" onclick="showSSOInfo()"><i class="fa fa-building"></i> Enterprise SSO Login</button>
- </div>
-
- <!-- Platform Advantages -->
- <div class="login-benefits">
- <div class="lb-title"><i class="fa fa-shield-halved"></i> Infrastructure Advantages</div>
- <div class="lb-grid">
- <div class="lb-item">
- <i class="fa fa-robot"></i>
- <div>
- <div class="lb-label">Sovereign Corridor Engine</div>
- <div class="lb-desc">96.4% deployment accuracy across 120+ instruments, 5 corridors active 24/7</div>
- </div>
- </div>
- <div class="lb-item">
- <i class="fa fa-bolt"></i>
- <div>
- <div class="lb-label">Autonomous Compounding</div>
- <div class="lb-desc">Yields compound in real-time with live deployment tracking</div>
- </div>
- </div>
- <div class="lb-item">
- <i class="fa fa-shield-halved"></i>
- <div>
- <div class="lb-label">Full Capital Sovereignty</div>
- <div class="lb-desc">Manage corridors, reallocate, or withdraw. No lockup periods.</div>
- </div>
- </div>
- <div class="lb-item">
- <i class="fa fa-chart-line"></i>
- <div>
- <div class="lb-label">Operational Transparency</div>
- <div class="lb-desc">Real-time P&#38;L, every execution visible, auditable performance</div>
- </div>
- </div>
- </div>
- </div>
-
  <div class="login-footer">
- <p class="login-disclaimer">Platform available to qualified participants. All deployments carry risk. Historical yields do not guarantee future performance.</p>
  <div class="login-legal-links">
  <a href="#" onclick="showLegalModal('privacy'); return false;">Privacy Policy</a>
  <span class="legal-sep">&middot;</span>
@@ -969,9 +817,12 @@
  <i class="fa fa-times"></i>
  </button>
  <div id="forgot-step-request">
+ <div class="auth-brand">
+ <div class="auth-mark"><img src="/favicon.svg?v=149" alt="" width="32" height="32" /></div>
+ <span>ZEN ASSETS</span>
+ </div>
  <div class="register-header">
- <div class="logo-icon">Z</div>
- <h2>Reset Your Password</h2>
+ <h2>Reset password</h2>
  <p>Enter your email and we will send a reset code</p>
  </div>
  <div id="forgot-error" class="register-error" role="alert"></div>
@@ -980,9 +831,7 @@
  <label for="forgot-email">Email Address</label>
  <input type="email" id="forgot-email" class="form-input" required autocomplete="email" placeholder="you@example.com" />
  </div>
- <button type="submit" class="btn-register" id="btn-forgot-send">
- <i class="fa fa-envelope"></i> Send Reset Code
- </button>
+ <button type="submit" class="btn-register" id="btn-forgot-send">Send reset code</button>
  </form>
  </div>
  <div id="forgot-step-reset" style="display:none">
@@ -1001,9 +850,7 @@
  <label for="forgot-new-password">New Password</label>
  <input type="password" id="forgot-new-password" class="form-input" required minlength="8" autocomplete="new-password" placeholder="Min 8 characters" />
  </div>
- <button type="submit" class="btn-register" id="btn-forgot-reset">
- <i class="fa fa-check"></i> Update Password
- </button>
+ <button type="submit" class="btn-register" id="btn-forgot-reset">Update password</button>
  </form>
  </div>
  </div>
@@ -1015,18 +862,35 @@
  <button class="auth-modal-close" onclick="AuthManager.closeAllModals()" title="Close" aria-label="Close">
  <i class="fa fa-times"></i>
  </button>
- <div class="register-header">
- <div class="logo-icon">Z</div>
- <h2>Initialize Your Allocation Position</h2>
- <p>Select your node and begin sovereign corridor deployment</p>
+ <div class="auth-brand">
+ <div class="auth-mark"><img src="/favicon.svg?v=149" alt="" width="32" height="32" /></div>
+ <span>ZEN ASSETS</span>
  </div>
- <div class="register-trust-badges">
- <span><i class="fa fa-shield-halved"></i> Bank-Grade Security</span>
- <span><i class="fa fa-lock"></i> 256-bit Encrypted</span>
- <span><i class="fa fa-user-shield"></i> GDPR Compliant</span>
+ <div class="auth-nav-tabs">
+ <button class="auth-tab" data-auth-view="login" onclick="AuthManager.switchView('login')">
+ <span>Sign in</span>
+ </button>
+ <button class="auth-tab active" data-auth-view="register" onclick="AuthManager.switchView('register')">
+ <span>Create account</span>
+ </button>
+ </div>
+ <div class="register-header">
+ <h2>Create account</h2>
+ <p>Choose a plan. A code is emailed before the account opens.</p>
  </div>
  <div id="register-error" class="register-error" role="alert" aria-live="polite"></div>
  <form id="register-form" class="register-form" aria-label="Create a new account">
+ <div class="tier-selector plan-pick">
+ <label for="reg-plan">Choose your plan</label>
+ <select id="reg-plan" class="form-input" required>
+ <option value="starter-gold" data-tier="gold" selected>Starter — 2 months</option>
+ <option value="gold-growth" data-tier="gold">Growth — 4 months</option>
+ <option value="gold-elite" data-tier="gold">Elite — 6 months</option>
+ <option value="gold-prestige" data-tier="gold">Prestige — 8 months</option>
+ <option value="gold-legacy" data-tier="gold">Legacy — 12 months</option>
+ </select>
+ <p class="plan-pick-engine" id="reg-plan-engine">Starter — 2 months</p>
+ </div>
  <div class="form-group">
  <label for="reg-name">Full Name</label>
  <input type="text" id="reg-name" class="form-input" placeholder="John Doe" required autocomplete="name" aria-required="true" />
@@ -1039,7 +903,7 @@
  <div class="form-group">
  <label for="reg-password">Password</label>
  <div class="password-input-wrap">
- <input type="password" id="reg-password" class="form-input" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password" />
+ <input type="password" id="reg-password" class="form-input" placeholder="Min 8 characters" required minlength="8" autocomplete="new-password" />
  <button type="button" class="password-toggle" onclick="togglePasswordVisibility('reg-password', this)" aria-label="Toggle password visibility">
  <i class="fa fa-eye"></i>
  </button>
@@ -1050,44 +914,9 @@
  </div>
  </div>
  <div class="form-group">
- <label for="reg-pin"><i class="fa fa-th"></i> Quick Login PIN</label>
+ <label for="reg-pin">Quick login PIN</label>
  <input type="tel" id="reg-pin" class="form-input" placeholder="4-digit PIN" maxlength="4" pattern="\d{4}" inputmode="numeric" required aria-describedby="reg-pin-hint" />
  <small id="reg-pin-hint" style="color:#64748b;font-size:11px;margin-top:4px;display:block">Set a 4-digit PIN for quick sign-in next time</small>
- </div>
- <div class="tier-selector">
- <label>Choose Your Allocation Node</label>
- <div class="tier-options">
- <div class="tier-opt" data-tier="bronze" onclick="selectRegTier(this)">
- <input type="radio" name="reg-tier" value="bronze" />
- <div class="tier-icon"><i class="fa fa-medal"></i></div>
- <div class="tier-name">Bronze</div>
- <div class="tier-apy">55&#8211;78% APY</div>
- </div>
- <div class="tier-opt" data-tier="silver" onclick="selectRegTier(this)">
- <input type="radio" name="reg-tier" value="silver" />
- <div class="tier-icon"><i class="fa fa-award"></i></div>
- <div class="tier-name">Silver</div>
- <div class="tier-apy">78&#8211;115% APY</div>
- </div>
- <div class="tier-opt selected" data-tier="gold" onclick="selectRegTier(this)">
- <input type="radio" name="reg-tier" value="gold" checked />
- <div class="tier-icon"><i class="fa fa-trophy"></i></div>
- <div class="tier-name">Gold</div>
- <div class="tier-apy">115&#8211;175% APY</div>
- </div>
- <div class="tier-opt" data-tier="platinum" onclick="selectRegTier(this)">
- <input type="radio" name="reg-tier" value="platinum" />
- <div class="tier-icon"><i class="fa fa-gem"></i></div>
- <div class="tier-name">Platinum</div>
- <div class="tier-apy">175&#8211;260% APY</div>
- </div>
- <div class="tier-opt" data-tier="diamond" onclick="selectRegTier(this)">
- <input type="radio" name="reg-tier" value="diamond" />
- <div class="tier-icon"><i class="fa fa-crown"></i></div>
- <div class="tier-name">Diamond</div>
- <div class="tier-apy">260&#8211;400% APY</div>
- </div>
- </div>
  </div>
  <div class="form-group terms-group">
  <label class="checkbox-label">
@@ -1095,9 +924,7 @@
  <span>I agree to the <a href="#" onclick="showLegalModal('terms'); return false;" class="link-text">Terms of Service</a> and <a href="#" onclick="showLegalModal('privacy'); return false;" class="link-text">Privacy Policy</a></span>
  </label>
  </div>
- <button type="submit" class="btn-register" id="btn-register-submit">
- <i class="fa fa-rocket"></i> Create Account
- </button>
+ <button type="submit" class="btn-register" id="btn-register-submit">Create account</button>
  </form>
 
  <div id="register-otp-step" style="display:none">
@@ -1112,9 +939,7 @@
  <label for="register-otp-code">Verification Code</label>
  <input type="text" id="register-otp-code" class="form-input otp-input" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" required />
  </div>
- <button type="submit" class="btn-register">
- <i class="fa fa-check"></i> Verify &amp; Activate Account
- </button>
+ <button type="submit" class="btn-register">Verify and activate account</button>
  </form>
  <div class="otp-resend">
  <span id="reg-otp-timer">Resend code in 60s</span>
@@ -1124,172 +949,11 @@
  </div>
 
  <div class="register-login-link">
- Already have an account? <a href="#" id="back-to-login-link" onclick="AuthManager.switchView('login'); return false;">Sign In</a>
+ Already have an account? <a href="#" id="back-to-login-link" onclick="AuthManager.switchView('login'); return false;">Sign in</a>
  </div>
  </div>
  </div>
 
- <!-- Goals Quick Preview -->
- <div class="goals-preview-strip">
- <div class="gps-item">
- <i class="fa fa-house"></i>
- <span><strong>Early Retirement:</strong> Replace your salary with autonomous corridor-deployed income</span>
- </div>
- <div class="gps-divider"></div>
- <div class="gps-item">
- <i class="fa fa-graduation-cap"></i>
- <span><strong>Legacy Architecture:</strong> Generational wealth that compounds through sovereign corridors</span>
- </div>
- <div class="gps-divider"></div>
- <div class="gps-item">
- <i class="fa fa-plane-departure"></i>
- <span><strong>Capital Sovereignty:</strong> Location-independent wealth &#8212; deployment operates autonomously 24/7</span>
- </div>
- <div class="gps-divider"></div>
- <div class="gps-item">
- <i class="fa fa-chart-line"></i>
- <span><strong>Exponential Deployment:</strong> Turn $100K into multi-millions &#8212; the infrastructure is operational</span>
- </div>
- </div>
-
- <!-- ------------------- PROFESSIONAL BROKER FOOTER ------------------- -->
- <footer class="site-footer" id="site-footer">
- <div class="sf-inner">
-
- <!-- Mission Statement -->
- <div class="sf-mission">
- <div class="sf-mission-icon"><i class="fa fa-shield-halved"></i></div>
- <div class="sf-mission-content">
- <h3>Our Mission</h3>
- <p>ZEN ASSETS exists to democratize institutional-grade capital deployment. We believe every individual deserves access to the same autonomous infrastructure, sovereign corridor networks, and quantitative intelligence previously reserved for sovereign wealth funds and ultra-high-net-worth institutions. Our platform operates 24/7 across five global financial corridors, compounding wealth with precision, transparency, and full capital sovereignty.</p>
- </div>
- </div>
-
- <!-- Top row: Brand + Newsletter -->
- <div class="sf-top">
- <div class="sf-brand">
- <div class="sf-logo"><span class="sf-logo-icon">Z</span> ZEN ASSETS</div>
- <p class="sf-tagline">Autonomous Capital Deployment &amp; Institutional-Grade Intelligence Platform</p>
- <div class="sf-social">
- <a href="#" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
- <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
- <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
- <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
- <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
- <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
- </div>
- </div>
- <div class="sf-newsletter">
- <h4>Stay Informed</h4>
- <p>Corridor intelligence, platform updates &amp; exclusive allocation insights &mdash; delivered weekly.</p>
- <form class="sf-nl-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed!'; this.querySelector('input').value='';">
- <input type="email" placeholder="your@email.com" required />
- <button type="submit">Subscribe</button>
- </form>
- </div>
- </div>
-
- <!-- Navigation Columns -->
- <div class="sf-columns">
- <div class="sf-col">
- <h5>Platform</h5>
- <ul>
- <li><a href="#">Deployment Engine</a></li>
- <li><a href="#">Auto Trader</a></li>
- <li><a href="#">Corridor Analytics</a></li>
- <li><a href="#">Smart Allocation</a></li>
- <li><a href="#">Wealth Dashboard</a></li>
- <li><a href="#">Market Intelligence</a></li>
- </ul>
- </div>
- <div class="sf-col">
- <h5>Allocation Nodes</h5>
- <ul>
- <li><a href="#">Node I &mdash; Bronze ($2K)</a></li>
- <li><a href="#">Node II &mdash; Silver ($25K)</a></li>
- <li><a href="#">Node III &mdash; Gold ($100K)</a></li>
- <li><a href="#">Node IV &mdash; Platinum ($500K)</a></li>
- <li><a href="#">Node V &mdash; Diamond ($2M)</a></li>
- <li><a href="#">Institutional &mdash; Custom</a></li>
- </ul>
- </div>
- <div class="sf-col">
- <h5>Company</h5>
- <ul>
- <li><a href="#">About ZEN ASSETS</a></li>
- <li><a href="#">Leadership</a></li>
- <li><a href="#">Careers</a></li>
- <li><a href="#">Press &amp; Media</a></li>
- <li><a href="#">Partner Program</a></li>
- <li><a href="#">Contact Us</a></li>
- </ul>
- </div>
- <div class="sf-col">
- <h5>Support</h5>
- <ul>
- <li><a href="#">Help Center</a></li>
- <li><a href="#">API Documentation</a></li>
- <li><a href="#">Deployment Academy</a></li>
- <li><a href="#">Corridor Research</a></li>
- <li><a href="#">Security Practices</a></li>
- <li><a href="#">System Status</a></li>
- </ul>
- </div>
- <div class="sf-col">
- <h5>Legal</h5>
- <ul>
- <li><a href="#" onclick="showLegalModal('terms'); return false;">Terms of Service</a></li>
- <li><a href="#" onclick="showLegalModal('privacy'); return false;">Privacy Policy</a></li>
- <li><a href="#" onclick="showLegalModal('risk'); return false;">Risk Disclosure</a></li>
- <li><a href="#">AML / KYC Policy</a></li>
- <li><a href="#">Cookie Policy</a></li>
- <li><a href="#">Regulatory Filings</a></li>
- </ul>
- </div>
- </div>
-
- <!-- Trust & Compliance Badges -->
- <div class="sf-badges">
- <div class="sf-badge"><i class="fa fa-shield-halved"></i><span>256-bit SSL Encrypted</span></div>
- <div class="sf-badge"><i class="fa fa-lock"></i><span>SOC-2 Type II</span></div>
- <div class="sf-badge"><i class="fa fa-certificate"></i><span>SEC Registered</span></div>
- <div class="sf-badge"><i class="fa fa-building-columns"></i><span>SIPC Protected</span></div>
- <div class="sf-badge"><i class="fa fa-user-shield"></i><span>GDPR Compliant</span></div>
- <div class="sf-badge"><i class="fa fa-file-contract"></i><span>NFA Member</span></div>
- </div>
-
- <!-- Contact & Support Bar -->
- <div class="sf-contact">
- <div class="sf-contact-item"><i class="fa fa-envelope"></i> thezenassets@gmail.com</div>
- <div class="sf-contact-item"><i class="fa fa-phone"></i> +1 (833) ZEN-TRADE</div>
- <div class="sf-contact-item"><i class="fa fa-headset"></i> 24/7 Live Support</div>
- <div class="sf-contact-item"><i class="fa fa-building"></i> New York &bull; London &bull; Edinburgh &bull; Shanghai &bull; Hong Kong</div>
- </div>
-
- <!-- Bottom Bar -->
- <div class="sf-bottom">
- <div class="sf-copyright">&copy; 2024&ndash;2026 ZEN ASSETS LTD. All rights reserved.</div>
- <div class="sf-bottom-links">
- <a href="#">Sitemap</a>
- <a href="#">Accessibility</a>
- <a href="#">Do Not Sell My Info</a>
- </div>
- <div class="sf-lang">
- <i class="fa fa-globe"></i>
- <select aria-label="Language" onchange="return false;">
- <option>English</option>
- <option>Espa&#241;ol</option>
- <option>Fran&#231;ais</option>
- <option>Deutsch</option>
- <option>&#26085;&#26412;&#35486;</option>
- <option>&#20013;&#25991;</option>
- <option>&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</option>
- </select>
- </div>
- </div>
-
- </div>
- </footer>
 
 </div>
 
@@ -1416,19 +1080,19 @@
  <polygon points="100,30 152,60 152,140 100,170 48,140 48,60" class="hex-inner-anim"/>
  </svg>
  <div class="boot-logo-center">
- <span class="boot-logo-z">Z</span>
+ <img class="boot-mark" src="/favicon.svg?v=149" alt="" width="56" height="56" />
  </div>
  </div>
  <div class="boot-brand">
  <div class="boot-brand-main">ZEN ASSETS</div>
- <div class="boot-brand-sub">OMNIVEST AI - SOVEREIGN DEPLOYMENT PLATFORM</div>
+ <div class="boot-brand-sub">Private account</div>
  </div>
  <div class="boot-progress-wrap">
  <div class="boot-progress-track">
  <div id="loader-fill" class="boot-progress-bar"></div>
  <div class="boot-progress-glow"></div>
  </div>
- <div id="loader-label" class="boot-status">Initializing quantum core...</div>
+ <div id="loader-label" class="boot-status">Opening your account...</div>
  </div>
  <div class="boot-metrics">
  <div class="bm-item"><span class="bm-label">NODES</span><span class="bm-val" id="bm-nodes">0</span></div>
@@ -1456,10 +1120,10 @@
  <i class="fa fa-bars"></i>
  </button>
  <div class="brand-pill">
- <div class="brand-hex"><span>Z</span></div>
+ <div class="brand-hex"><img src="/favicon.svg?v=149" alt="" width="32" height="32" /></div>
  <div class="brand-text">
  <span class="brand-main">ZEN ASSETS</span>
- <span class="brand-tagline">OMNIVEST AI</span>
+ <span class="brand-tagline">Private account</span>
  </div>
  </div>
 
@@ -1504,6 +1168,13 @@
  </div>
 
  <div class="topbar-right">
+ <div class="zen-lang" data-lang-chip>
+ <span data-lang-code>EN</span>
+ <span data-lang-name>English</span>
+ </div>
+ <button type="button" class="zen-theme" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+ <span data-theme-label>Dark</span>
+ </button>
  <div class="hdr-stat" id="exec-stat">
  <i class="fa fa-bolt"></i>
  <span id="exec-speed">0.0ms</span>
@@ -1523,8 +1194,8 @@
  <div class="user-avatar" id="user-avatar-initial">Q</div>
  </div>
  <div class="user-meta">
- <span class="user-name" id="user-display-name">Quantum Trader</span>
- <span class="user-tier" id="user-display-tier">APEX TIER - PRO</span>
+ <span class="user-name" id="user-display-name">Account</span>
+ <span class="user-tier" id="user-display-tier">Private account</span>
  </div>
  <i class="fa fa-chevron-down"></i>
  <!-- Dropdown -->
@@ -1532,7 +1203,7 @@
  <div class="ud-item" onclick="App.navigate && App.navigate('dashboard')"><i class="fa fa-th-large"></i> Dashboard</div>
 
  <div class="ud-divider"></div>
- <div class="ud-item" id="ud-tier-info"><i class="fa fa-trophy"></i> <span id="ud-tier-label">Gold Tier</span></div>
+ <div class="ud-item" id="ud-tier-info"><i class="fa fa-trophy"></i> <span id="ud-tier-label">Account</span></div>
  <div class="ud-item" onclick="UserAuth.requestUpgrade && UserAuth.requestUpgrade('platinum')"><i class="fa fa-arrow-up"></i> Request Upgrade</div>
  <div class="ud-divider"></div>
  <div class="ud-item danger" id="ud-logout"><i class="fa fa-sign-out-alt"></i> Log Out</div>
@@ -1649,14 +1320,57 @@
 
  <!-- DASHBOARD -->
  <section id="section-dashboard" class="content-section active">
+ <div class="desk-account" id="desk-account">
+ <header class="desk-account-top">
+ <div class="desk-account-intro">
+ <p class="desk-kicker">Your account</p>
+ <h2>Invest, track, and withdraw</h2>
+ <p class="desk-account-lead">Pay, track the duration, and earn the plan return from one account.</p>
+ </div>
+ <aside class="desk-next" id="desk-next">
+ <span class="desk-next-kicker">Next</span>
+ <strong id="desk-next-title">Choose a plan and an amount.</strong>
+ <p id="desk-next-copy">No investments yet. Open one below. It stays pending until funding is confirmed.</p>
+ <button type="button" class="desk-btn desk-btn-gold" id="desk-next-action">Open investment</button>
+ </aside>
+ </header>
+ <div class="desk-metrics" id="desk-metrics"></div>
+ <ol class="desk-account-path">
+ <li data-step="pay"><b>01</b><strong>Pay</strong><span>Choose a plan and an amount.</span></li>
+ <li data-step="track"><b>02</b><strong>Track</strong><span>See status, dates, and time remaining.</span></li>
+ <li data-step="earn"><b>03</b><strong>Earn</strong><span>The plan return is shown with the duration.</span></li>
+ <li data-step="withdraw"><b>04</b><strong>Withdraw</strong><span>Eligible funds leave after review.</span></li>
+ </ol>
+ <div class="desk-account-grid">
+ <section class="desk-holdings-panel">
+ <header class="desk-panel-head">
+ <p class="desk-kicker">Track</p>
+ <h3>Your investments</h3>
+ </header>
+ <div class="desk-invest-cards" id="desk-invest-cards"><p class="desk-empty">No investments yet. Open one below. It stays pending until funding is confirmed.</p></div>
+ </section>
+ <section class="desk-open-panel">
+ <header class="desk-panel-head">
+ <p class="desk-kicker">Pay</p>
+ <h3>Open investment</h3>
+ </header>
+ <form class="desk-calc" id="desk-open-form">
+ <label>Plan <select id="desk-open-plan"></select></label>
+ <label>Amount <input id="desk-open-amount" type="number" min="1" step="0.01" /></label>
+ <button type="submit" class="desk-btn desk-btn-gold">Open investment</button>
+ </form>
+ <p class="desk-account-note" id="desk-account-note"></p>
+ </section>
+ </div>
+ </div>
  <div class="section-header">
  <div class="sh-left">
- <h1 class="sh-title"><i class="fa fa-th-large"></i> Command Dashboard</h1>
- <div class="sh-breadcrumb">ZEN ASSETS - Dashboard</div>
+ <h1 class="sh-title"><i class="fa fa-th-large"></i> Account activity</h1>
+ <div class="sh-breadcrumb">ZEN ASSETS - Account</div>
  </div>
  <div class="sh-right">
  <div class="status-pill green"><span class="sp-dot"></span>All Systems Nominal</div>
- <div id="dash-market-regime" class="regime-badge">BULL RUN</div>
+ <div id="dash-market-regime" class="regime-badge" hidden>Account</div>
  </div>
  </div>
 
@@ -3375,7 +3089,7 @@
  </div>
  <div class="ff-support">
  <i class="fa fa-headset"></i>
- <span>Need help? Contact <a href="mailto:thezenassets@gmail.com" style="color:#d4a574">thezenassets@gmail.com</a> or <a href="#" onclick="openSmartsuppChat(); return false;" style="color:#d4a574">start live chat now</a></span>
+ <span>Need help? Contact <a href="mailto:thezenassets@gmail.com" style="color:#8eb4ff">thezenassets@gmail.com</a> or <a href="#" onclick="openSmartsuppChat(); return false;" style="color:#8eb4ff">start live chat now</a></span>
  </div>
  </div>
  </div>
@@ -3787,28 +3501,30 @@
 <!-- Cross-Device Auth System (NEW) -->
 <script src="js/device-manager.js?v=101"></script>
 <script src="js/token-manager.js?v=101"></script>
-<script src="js/session-timeout.js?v=101"></script>
+<script src="js/session-timeout.js?v=113"></script>
 <!-- Core Authentication -->
-<script src="js/user-auth.js?v=107"></script>
+<script src="js/plan-catalog.js?v=103"></script>
+<script src="js/user-auth.js?v=113"></script>
 <script src="js/zen-copy.js?v=101"></script>
 <script src="js/api-proxy.js?v=100"></script>
 <script src="js/resilience-engine.js?v=100"></script>
 <script src="js/real-data-adapter.js?v=108"></script>
 <script src="js/ai-engine.js?v=100"></script>
-<script src="js/chart-engine.js?v=100"></script>
-<script src="js/advanced-chart-engine.js?v=101"></script>
-<script src="js/chart-validation.js?v=100"></script>
+<script src="js/chart-engine.js?v=113"></script>
+<script src="js/advanced-chart-engine.js?v=113"></script>
+<script src="js/chart-validation.js?v=113"></script>
 <script src="js/chart-data-indicator.js?v=101"></script>
 <script src="js/copy-trade-config.js?v=110"></script>
 <script src="js/trading.js?v=109"></script>
 <script src="js/smart-exit-engine.js?v=100"></script>
-<script src="js/auto-trader.js?v=101"></script>
+<script src="js/auto-trader.js?v=113"></script>
 <script src="js/portfolio.js?v=108"></script>
-<script src="js/investment-returns.js?v=100"></script>
+<script src="js/investment-returns.js?v=113"></script>
 <script src="js/gamification.js?v=100"></script>
 <script src="js/plugins.js?v=100"></script>
-<script src="js/app.js?v=110"></script>
-<script src="js/ascent-ads.js?v=105"></script>
+<script src="js/app.js?v=149"></script>
+<script src="js/private-desk.js?v=171"></script>
+<script src="js/ascent-ads.js?v=110"></script>
 
 <!-- Performance Timeline Selector & Referral Interactivity -->
 <script>
@@ -4007,11 +3723,11 @@
  },
  terms: {
  title: 'Terms of Service',
- body: '<p><strong>Last Updated:</strong> March 2025</p><p>By creating an account on ZEN ASSETS, you agree to the following terms:</p><h4>Eligibility</h4><p>You must be at least 18 years old and legally permitted to invest in your jurisdiction.</p><h4>Account Responsibility</h4><ul><li>You are responsible for maintaining the security of your account credentials</li><li>You must provide accurate information during registration</li><li>You agree to verify your email address via OTP code</li></ul><h4>Investment Terms</h4><ul><li>All balances start at $0 until explicitly funded</li><li>Returns are variable and not guaranteed. Past performance does not indicate future results</li><li>Minimum investment thresholds apply per tier</li><li>Withdrawals are processed according to platform policies</li></ul><h4>Prohibited Activities</h4><ul><li>Creating multiple accounts</li><li>Automated scraping or abuse of platform resources</li><li>Money laundering or fraudulent activities</li></ul><h4>Limitation of Liability</h4><p>ZEN ASSETS is not liable for investment losses. All investments carry inherent risk.</p>'
+ body: '<p><strong>Last Updated:</strong> March 2025</p><p>By creating an account on ZEN ASSETS, you agree to the following terms:</p><h4>Eligibility</h4><p>You must be at least 18 years old and legally permitted to invest in your jurisdiction.</p><h4>Account Responsibility</h4><ul><li>You are responsible for maintaining the security of your account credentials</li><li>You must provide accurate information during registration</li><li>You agree to verify your email address via OTP code</li></ul><h4>Investment Terms</h4><ul><li>All balances start at $0 until explicitly funded</li><li>Each plan states its duration and the return the account earns</li><li>Minimum investment thresholds apply per tier</li><li>Withdrawals are processed according to platform policies</li></ul><h4>Prohibited Activities</h4><ul><li>Creating multiple accounts</li><li>Automated scraping or abuse of platform resources</li><li>Money laundering or fraudulent activities</li></ul><h4>Limitation of Liability</h4><p>ZEN ASSETS is not liable for investment losses. All investments carry inherent risk.</p>'
  },
  risk: {
  title: 'Risk Disclosure',
- body: '<p><strong>Important:</strong> Please read this carefully before investing.</p><h4>Investment Risk</h4><p>All investments carry risk, including the potential loss of principal. The returns displayed on this platform are based on historical performance and algorithmic backtesting. <strong>Past performance does not guarantee future results.</strong></p><h4>Market Volatility</h4><p>Cryptocurrency and stock markets are highly volatile. Your portfolio value may fluctuate significantly in short time periods.</p><h4>No Guaranteed Returns</h4><p>APY ranges shown for each tier are targets based on historical data, not guarantees. Actual returns may be higher or lower.</p><h4>Regulatory Risk</h4><p>Changes in regulations in various jurisdictions may impact the availability of services or the value of investments.</p><h4>Recommendation</h4><p>Only invest what you can afford to lose. Consider consulting a licensed financial advisor before making investment decisions.</p>'
+ body: '<p><strong>Account path</strong></p><p>You pay, the desk confirms the funds, the investment runs for the plan duration, and the plan return is credited for withdrawal after review.</p><h4>Plans</h4><p>Starter, 2 months, target profit $50,000. Growth, 4 months, target profit $200,000. Elite, 6 months, target profit $560,000. Prestige, 8 months, custom profit model. Legacy, 12 months, custom profit model. Currency is USD.</p><h4>Withdrawals</h4><p>Eligible funds can be requested from the account. Withdrawals are reviewed before they are released.</p>'
  }
  };
 
@@ -4063,7 +3779,7 @@
  }
 
  var strengthLabels = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Excellent'];
- var strengthColors = ['', '#d65d5d', '#d48954', '#d4a574', '#5fb38e', '#00ff88'];
+ var strengthColors = ['', '#d65d5d', '#d48954', '#3d7eff', '#5fb38e', '#3d7eff'];
 
  var regPassword = document.getElementById('reg-password');
  if (regPassword) {

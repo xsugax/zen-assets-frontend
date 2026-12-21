@@ -256,7 +256,7 @@ const SessionTimeout = (() => {
         position: relative;
         z-index: 10000;
         background: linear-gradient(135deg, #0a0e16 0%, #1a2332 100%);
-        border: 1px solid rgba(212, 165, 116, 0.2);
+        border: 1px solid rgba(61,126,255, 0.2);
         border-radius: 12px;
         padding: 32px;
         max-width: 420px;
@@ -285,7 +285,7 @@ const SessionTimeout = (() => {
 
       .stm-icon {
         font-size: 28px;
-        color: #d4a574;
+        color: #3d7eff;
       }
 
       .stm-header h3 {
@@ -302,7 +302,7 @@ const SessionTimeout = (() => {
       }
 
       .stm-body strong {
-        color: #d4a574;
+        color: #3d7eff;
         font-weight: 600;
       }
 
@@ -322,24 +322,24 @@ const SessionTimeout = (() => {
       }
 
       .stm-actions .btn-primary {
-        background: linear-gradient(135deg, #d4a574 0%, #c9984a 100%);
+        background: linear-gradient(135deg, #3d7eff 0%, #245fd6 100%);
         color: #0a0e16;
         font-weight: 600;
       }
 
       .stm-actions .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(212, 165, 116, 0.3);
+        box-shadow: 0 8px 16px rgba(61,126,255, 0.3);
       }
 
       .stm-actions .btn-secondary {
-        background: rgba(212, 165, 116, 0.1);
-        color: #d4a574;
-        border: 1px solid rgba(212, 165, 116, 0.3);
+        background: rgba(61,126,255, 0.1);
+        color: #3d7eff;
+        border: 1px solid rgba(61,126,255, 0.3);
       }
 
       .stm-actions .btn-secondary:hover {
-        background: rgba(212, 165, 116, 0.2);
+        background: rgba(61,126,255, 0.2);
       }
 
       .stm-expired .stm-icon {

@@ -8,12 +8,10 @@
   var bar = root.querySelector('[data-ad-bar]');
   var indexEl = root.querySelector('[data-ad-index]');
   var buttons = root.querySelectorAll('.ascent-cinema-nav [data-ad]');
-  var creditEl = root.querySelector('[data-ad-credit]');
-  var pnlEl = root.querySelector('[data-ad-pnl]');
-  var ticks = root.querySelectorAll('[data-ad-tick]');
-  var steps = root.querySelectorAll('[data-step]');
   var wallets = root.querySelectorAll('.ad-wallet');
   var canvas = document.getElementById('ascent-ad-chart');
+  var daysEl = root.querySelector('[data-ad-days]');
+  var statusEl = root.querySelector('[data-ad-status]');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var index = 0;
@@ -23,8 +21,6 @@
   var progress = 0;
   var stepClock = 0;
   var lastNow = 0;
-  var chartShown = 8;
-  var creditPhase = 0;
   var pinnedStep = null;
   var pinnedSlide = null;
 
@@ -32,22 +28,26 @@
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
   });
 
-  var candles = [];
-  var price = 64200;
-  var i;
-  for (i = 0; i < 28; i++) {
-    var drift = (i > 16 ? 180 : 90) + Math.sin(i * 0.8) * 70;
-    var open = price;
-    var close = price + drift * (i % 6 === 3 ? -0.55 : 1);
-    candles.push({
-      o: open,
-      c: close,
-      h: Math.max(open, close) + 40 + (i % 3) * 18,
-      l: Math.min(open, close) - 36 - (i % 4) * 12
-    });
-    price = close;
-  }
-  var buyAt = 16;
+  var payLines = [
+    'Step 1. Choose a plan and the duration that belongs to it.',
+    'Step 2. Enter the amount you will pay.',
+    'Step 3. Pay to the address for the network you chose.',
+    'Step 4. Report the payment. The investment stays pending until the desk confirms the funds.'
+  ];
+
+  var trackLines = [
+    'Step 1. After confirmation, the investment becomes Active.',
+    'Step 2. The start date and the maturity date are set from the plan duration.',
+    'Step 3. Days remaining count down while the investment is open.',
+    'Step 4. At maturity the plan return is ready for withdrawal review.'
+  ];
+
+  var earnLines = [
+    'Capital is the amount paid.',
+    'Starter earns a target profit of $50,000 over 2 months.',
+    'Fees are listed separately from capital and from the return.',
+    'Eligible funds can be requested after maturity. Withdrawals are reviewed before release.'
+  ];
 
   function go(next) {
     index = ((next % 3) + 3) % 3;
@@ -76,7 +76,7 @@
     pinnedSlide = Number(slide.getAttribute('data-ad-slide'));
     pinnedStep = Number(el.getAttribute('data-step'));
     paintRail(pinnedSlide, pinnedStep);
-    if (pinnedSlide === 0) paintFund(pinnedStep);
+    paintCopy(pinnedSlide, pinnedStep);
   }
 
   function releasePin() {
@@ -98,11 +98,30 @@
     if (!root.contains(event.relatedTarget)) releasePin();
   });
 
-  function money(n) {
-    return '+$' + Math.round(n).toLocaleString('en-US');
+  function paintRail(slide, step) {
+    root.querySelectorAll('[data-ad-slide="' + slide + '"] [data-step]').forEach(function (el) {
+      el.classList.toggle('is-on', Number(el.getAttribute('data-step')) === step);
+    });
   }
 
-  function drawChart(now) {
+  function paintCopy(slide, step) {
+    var payNow = root.querySelector('[data-fund-now]');
+    var trackNow = root.querySelector('[data-track-now]');
+    var earnNow = root.querySelector('[data-earn-now]');
+    if (slide === 0 && payNow) payNow.textContent = payLines[step] || payLines[0];
+    if (slide === 1 && trackNow) trackNow.textContent = trackLines[step] || trackLines[0];
+    if (slide === 2 && earnNow) earnNow.textContent = earnLines[step] || earnLines[0];
+    wallets.forEach(function (el) {
+      var net = el.getAttribute('data-net');
+      el.classList.toggle('is-focus', slide === 0 && (step === 1 || step === 2) && net === 'btc');
+    });
+    var figures = root.querySelectorAll('[data-earn-figure]');
+    figures.forEach(function (el) {
+      el.classList.toggle('is-on', Number(el.getAttribute('data-earn-figure')) === step);
+    });
+  }
+
+  function drawTrack(now) {
     if (!canvas) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = canvas.clientWidth || 640;
@@ -119,166 +138,82 @@
     ctx.fillStyle = '#070b10';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-    ctx.lineWidth = 1;
-    var g;
-    for (g = 1; g < 4; g++) {
-      var gy = (h * g) / 4;
+    var phase = reduced ? 1 : ((stepClock % 6400) / 6400);
+    if (pinnedSlide === 1 && pinnedStep !== null) phase = [0.08, 0.28, 0.62, 1][pinnedStep];
+    var left = 36;
+    var right = w - 36;
+    var y = h * 0.52;
+    ctx.strokeStyle = 'rgba(61, 126, 255, 0.22)';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#3d7eff';
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(left + (right - left) * phase, y);
+    ctx.stroke();
+
+    var marks = [
+      { t: 0, label: 'Paid' },
+      { t: 0.18, label: 'Active' },
+      { t: 0.62, label: 'Open' },
+      { t: 1, label: 'Maturity' }
+    ];
+    marks.forEach(function (mark) {
+      var x = left + (right - left) * mark.t;
+      ctx.fillStyle = phase + 0.001 >= mark.t ? '#8eb4ff' : '#3a465c';
       ctx.beginPath();
-      ctx.moveTo(0, gy);
-      ctx.lineTo(w, gy);
-      ctx.stroke();
-    }
-
-    var shown = reduced ? candles.length : chartShown;
-    if (shown < 2) shown = 2;
-    var slice = candles.slice(0, shown);
-    var min = Infinity;
-    var max = -Infinity;
-    slice.forEach(function (c) {
-      if (c.l < min) min = c.l;
-      if (c.h > max) max = c.h;
-    });
-    var pad = 18;
-    var span = (max - min) || 1;
-    function yOf(v) {
-      return pad + (1 - (v - min) / span) * (h - pad * 2);
-    }
-    var gap = w / (candles.length + 1);
-    var body = Math.max(7, gap * 0.62);
-    slice.forEach(function (c, n) {
-      var x = gap * (n + 1);
-      var up = c.c >= c.o;
-      ctx.strokeStyle = up ? '#2ebd85' : '#e25b5b';
-      ctx.fillStyle = ctx.strokeStyle;
-      ctx.beginPath();
-      ctx.moveTo(x, yOf(c.h));
-      ctx.lineTo(x, yOf(c.l));
-      ctx.stroke();
-      var top = yOf(Math.max(c.o, c.c));
-      var bot = yOf(Math.min(c.o, c.c));
-      ctx.fillRect(x - body / 2, top, body, Math.max(8, bot - top));
-      if (n === buyAt && shown > buyAt) {
-        ctx.fillStyle = '#f0d7a4';
-        ctx.beginPath();
-        ctx.moveTo(x, yOf(c.l) + 12);
-        ctx.lineTo(x - 6, yOf(c.l) + 22);
-        ctx.lineTo(x + 6, yOf(c.l) + 22);
-        ctx.closePath();
-        ctx.fill();
-      }
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#c5d0e0';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(mark.label, x, y + 28);
     });
 
-    if (pnlEl) {
-      var gain = shown > buyAt ? Math.min(1284, (shown - buyAt) * 92) : 0;
-      pnlEl.textContent = money(gain);
-    }
+    var days = Math.max(0, Math.round(60 * (1 - phase)));
+    if (daysEl) daysEl.textContent = days + ' days remaining';
+    if (statusEl) statusEl.textContent = phase < 0.18 ? 'Pending' : phase < 1 ? 'Active' : 'Matured';
   }
-
-  function tickCredit() {
-    if (!creditEl) return;
-    var phase = creditPhase;
-    if (pinnedSlide === 2 && pinnedStep !== null) phase = [0.08, 0.28, 0.46, 0.85][pinnedStep];
-    creditEl.textContent = money(479 * Math.min(1, phase / 0.5));
-    var labels = ['Deploying', 'Filled', 'Credited'];
-    var li = Math.min(2, Math.floor(phase * 3));
-    ticks.forEach(function (el, n) {
-      el.textContent = labels[(li + n) % 3];
-    });
-  }
-
-  function paintRail(slide, step) {
-    root.querySelectorAll('[data-ad-slide="' + slide + '"] [data-step]').forEach(function (el) {
-      el.classList.toggle('is-on', Number(el.getAttribute('data-step')) === step);
-    });
-  }
-
-  function paintFund(step) {
-    var nowEl = root.querySelector('[data-fund-now]');
-    wallets.forEach(function (el) {
-      var net = el.getAttribute('data-net');
-      el.classList.toggle('is-focus', (step === 1 || step === 2) && net === 'btc');
-    });
-    if (nowEl) nowEl.textContent = fundLines[step] || fundLines[0];
-  }
-
-  function chartStepNow() {
-    if (pinnedSlide === 1 && pinnedStep !== null) return pinnedStep;
-    if (chartShown <= 8) return 0;
-    if (chartShown <= buyAt) return 1;
-    if (chartShown <= buyAt + 3) return 2;
-    return 3;
-  }
-
-  function formulaStepNow() {
-    if (pinnedSlide === 2 && pinnedStep !== null) return pinnedStep;
-    if (creditPhase < 0.18) return 0;
-    if (creditPhase < 0.36) return 1;
-    if (creditPhase < 0.52) return 2;
-    return 3;
-  }
-
-  var fundLines = [
-    'Step 1. Choose Crypto. These are the addresses inside the desk.',
-    'Step 2. Copy the Bitcoin address. ETH, USDT, and BNB share one Ethereum address.',
-    'Step 3. Send from your own wallet to the address you copied.',
-    'Step 4. Report the transfer. The desk credits you after verification, usually within 24 hours.'
-  ];
 
   function frame(now) {
     if (reduced) {
       if (bar) bar.style.width = '100%';
-      if (creditEl) creditEl.textContent = '+$479';
       paintRail(0, 0);
       paintRail(1, 3);
       paintRail(2, 3);
-      paintFund(0);
-      chartShown = candles.length;
-      drawChart(0);
+      paintCopy(0, 0);
+      paintCopy(1, 3);
+      paintCopy(2, 3);
+      drawTrack(0);
       return;
     }
     if (!paused) {
       if (lastNow) {
         var dt = Math.min(64, now - lastNow);
         stepClock += dt;
-        chartShown = Math.min(candles.length, 8 + Math.floor((stepClock / 80) % (candles.length + 6)));
-        creditPhase = (stepClock % 3400) / 3400;
       }
       lastNow = now;
       progress = Math.min(1, (now - slideStart) / slideMs);
       if (bar) bar.style.width = (progress * 100) + '%';
       if (progress >= 1) go(index + 1);
     }
-    var fundStep = (pinnedSlide === 0 && pinnedStep !== null)
-      ? pinnedStep
-      : Math.floor((stepClock / 1800) % 4);
-    paintRail(0, fundStep);
-    paintFund(fundStep);
-    paintRail(1, chartStepNow());
-    paintRail(2, formulaStepNow());
-    tickCredit();
-    drawChart(now);
+    var autoStep = Math.floor((stepClock / 1800) % 4);
+    var payStep = (pinnedSlide === 0 && pinnedStep !== null) ? pinnedStep : autoStep;
+    var trackStep = (pinnedSlide === 1 && pinnedStep !== null) ? pinnedStep : autoStep;
+    var earnStep = (pinnedSlide === 2 && pinnedStep !== null) ? pinnedStep : autoStep;
+    paintRail(0, payStep);
+    paintRail(1, trackStep);
+    paintRail(2, earnStep);
+    paintCopy(index, index === 0 ? payStep : index === 1 ? trackStep : earnStep);
+    drawTrack(now);
     requestAnimationFrame(frame);
   }
 
   go(0);
   requestAnimationFrame(frame);
-  countHeroBook();
 })();
-
-function countHeroBook() {
-  var nodes = document.querySelectorAll('[data-hero-count]');
-  if (!nodes.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var start = performance.now();
-  function tick(now) {
-    var t = Math.min(1, (now - start) / 1100);
-    var eased = 1 - Math.pow(1 - t, 3);
-    nodes.forEach(function (el) {
-      var target = Number(el.getAttribute('data-hero-count'));
-      el.textContent = '+$' + Math.round(target * eased).toLocaleString('en-US');
-    });
-    if (t < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}

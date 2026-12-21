@@ -36,7 +36,7 @@ const AdminPanel = (() => {
   const TIERS = {
     bronze:   { label: 'Bronze',   color: '#cd7f32', minDeposit: 2000,    apy: '25–38%', maxLev: '5x',  commission: 0.15 },
     silver:   { label: 'Silver',   color: '#c0c0c0', minDeposit: 25000,   apy: '38–52%', maxLev: '10x', commission: 0.12 },
-    gold:     { label: 'Gold',     color: '#d4a574', minDeposit: 100000,  apy: '52–72%', maxLev: '25x', commission: 0.10 },
+    gold:     { label: 'Gold',     color: '#3d7eff', minDeposit: 100000,  apy: '52–72%', maxLev: '25x', commission: 0.10 },
     platinum: { label: 'Platinum', color: '#e5e4e2', minDeposit: 500000,  apy: '72–95%', maxLev: '50x', commission: 0.07 },
     diamond:  { label: 'Diamond',  color: '#b9f2ff', minDeposit: 1000000, apy: '95–125%', maxLev: '100x',commission: 0.05 },
   };
@@ -411,8 +411,9 @@ const AdminPanel = (() => {
       _cache.stats = statsRaw || null;
 
       // Audit log
-      if (auditRaw && auditRaw.ok && Array.isArray(auditRaw.logs)) {
-        _cache.audit = auditRaw.logs.map(_normalizeAuditEntry);
+      const auditRows = auditRaw && (auditRaw.entries || auditRaw.logs);
+      if (auditRaw && auditRaw.ok && Array.isArray(auditRows)) {
+        _cache.audit = auditRows.map(_normalizeAuditEntry);
       }
 
       return true;
@@ -610,9 +611,13 @@ const AdminPanel = (() => {
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Signing in…'; }
 
       try {
-        const result = await UserAuth.login(email, pass);
+        const result = await UserAuth.login(email, pass, true);
         if (!result.ok) {
           if (errEl) { errEl.textContent = result.error || 'Login failed.'; errEl.style.display = 'block'; }
+          return;
+        }
+        if (result.needsLoginCode) {
+          if (errEl) { errEl.textContent = 'A login code was sent. Use the main platform sign-in, then return here.'; errEl.style.display = 'block'; }
           return;
         }
         if (result.user?.role !== 'admin') {
@@ -761,7 +766,51 @@ const AdminPanel = (() => {
       if (currentTab === 'overview')   renderOverview();
       if (currentTab === 'users')      renderUsers();
       if (currentTab === 'financials') renderFinancials();
+      if (currentTab === 'audit')      renderAuditLogs();
     }, interval);
+
+    _startLiveActivity();
+  }
+
+  let liveTimer = null;
+  let _lastAuditHead = '';
+
+  function _paintLiveState(changed) {
+    const pill = $('admin-live-pill');
+    const label = $('admin-live-label');
+    const stamp = $('activity-live-stamp');
+    if (pill) pill.classList.toggle('is-pulse', !!changed);
+    if (label) label.textContent = 'Live';
+    if (stamp) stamp.textContent = 'Live · ' + new Date().toLocaleTimeString();
+    if (changed && pill) {
+      setTimeout(() => pill.classList.remove('is-pulse'), 1200);
+    }
+  }
+
+  async function _pollLiveActivity() {
+    if (!_serverAuthenticated || typeof UserAuth === 'undefined' || !UserAuth.adminGetAuditLog) return;
+    try {
+      const auditRaw = await UserAuth.adminGetAuditLog({ limit: 80 });
+      const rows = auditRaw && (auditRaw.entries || auditRaw.logs);
+      if (!auditRaw || !auditRaw.ok || !Array.isArray(rows)) return;
+      const next = rows.map(_normalizeAuditEntry);
+      const head = next[0] ? (next[0].id + ':' + next[0].timestamp) : '';
+      const changed = !!head && head !== _lastAuditHead;
+      _cache.audit = next;
+      _lastAuditHead = head || _lastAuditHead;
+      _renderRecentActivity();
+      if (currentTab === 'audit') renderAuditLogs();
+      _paintLiveState(changed);
+    } catch (err) {
+      const label = $('admin-live-label');
+      if (label) label.textContent = 'Retrying';
+    }
+  }
+
+  function _startLiveActivity() {
+    if (liveTimer) clearInterval(liveTimer);
+    _pollLiveActivity();
+    liveTimer = setInterval(_pollLiveActivity, 4000);
   }
 
   // ────────────────────────────────────────────────────────
@@ -903,8 +952,8 @@ const AdminPanel = (() => {
         datasets: [{
           label: 'Daily Deposits',
           data,
-          borderColor: '#d4a574',
-          backgroundColor: 'rgba(212,165,116,0.08)',
+          borderColor: '#3d7eff',
+          backgroundColor: 'rgba(61,126,255,0.08)',
           fill: true,
           tension: 0.4,
           pointRadius: 2,

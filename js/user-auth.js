@@ -274,7 +274,7 @@ const UserAuth = (() => {
   const TIERS = {
     bronze:   { label: 'Bronze',   apyRange: '55–78%',   color: '#cd7f32', icon: 'fa-medal'  },
     silver:   { label: 'Silver',   apyRange: '78–115%',  color: '#c0c0c0', icon: 'fa-award'  },
-    gold:     { label: 'Gold',     apyRange: '115–175%', color: '#d4a574', icon: 'fa-trophy' },
+    gold:     { label: 'Gold',     apyRange: '115–175%', color: '#3d7eff', icon: 'fa-trophy' },
     platinum: { label: 'Platinum', apyRange: '175–260%', color: '#e5e4e2', icon: 'fa-gem'    },
     diamond:  { label: 'Diamond',  apyRange: '260–400%', color: '#b9f2ff', icon: 'fa-crown'  },
   };
@@ -386,7 +386,15 @@ const UserAuth = (() => {
               return _api(endpoint, { method, body, auth, _retried: true });
             }
           }
-          return { ok: false, status: resp.status, error: data.error || 'Request failed', code: data.code };
+          return {
+            ok: false,
+            status: resp.status,
+            error: data.error || 'Request failed',
+            code: data.code,
+            userId: data.userId,
+            needsVerification: !!data.needsVerification,
+            email: data.email,
+          };
         }
         return { ok: true, ...data };
       } catch (err) {
@@ -435,7 +443,7 @@ const UserAuth = (() => {
 
     // ── Register ──────────────────────────────────────────
     if (endpoint === '/auth/register' && method === 'POST') {
-      return _localStore.register(body);
+      return { ok: false, error: 'The verification email could not be sent. Please try again in a moment.' };
     }
 
     // ── Login ─────────────────────────────────────────────
@@ -569,7 +577,7 @@ const UserAuth = (() => {
   }
 
   // ── Register (async) ────────────────────────────────────
-  async function register({ fullName, email, password, tier, pin }) {
+  async function register({ fullName, email, password, tier, pin, planId }) {
     const cleanEmail = (email || '').trim().toLowerCase();
     const cleanName = (fullName || '').trim();
     if (!cleanName || !cleanEmail || !password || !tier) {
@@ -590,11 +598,19 @@ const UserAuth = (() => {
     }
     const result = await _api('/auth/register', {
       method: 'POST',
-      body: { fullName: cleanName, email: cleanEmail, password, tier, depositAmount: 0, pin },
+      body: { fullName: cleanName, email: cleanEmail, password, tier, depositAmount: 0, pin, planId: planId || undefined },
       auth: false,
     });
 
-    // Backend now returns token directly (no OTP)
+    if (result.ok && result.needsVerification) {
+      return {
+        ok: true,
+        needsVerification: true,
+        userId: result.userId,
+        email: result.email || cleanEmail,
+      };
+    }
+
     if (result.ok && result.token) {
       const session = {
         userId: result.user.id,
@@ -700,6 +716,16 @@ const UserAuth = (() => {
       return { ok: false, error: 'Too many login attempts. Please wait 15 minutes before trying again.' };
     }
 
+    if (result.needsVerification || result.code === 'EMAIL_NOT_VERIFIED') {
+      return {
+        ok: false,
+        needsVerification: true,
+        userId: result.userId,
+        email: result.email || email,
+        error: result.error || 'Please verify your email before signing in.',
+      };
+    }
+
     if (result.status === 403) {
       return { ok: false, error: result.error || 'Account access restricted. Please contact support.' };
     }
@@ -738,6 +764,16 @@ const UserAuth = (() => {
     if (result.ok && result.needsLoginCode) {
       _pendingRememberMe = rememberMe === true;
       return { ok: true, needsLoginCode: true, userId: result.userId, email: result.email || email };
+    }
+
+    if (result.needsVerification || result.code === 'EMAIL_NOT_VERIFIED') {
+      return {
+        ok: false,
+        needsVerification: true,
+        userId: result.userId,
+        email: result.email || email,
+        error: result.error || 'Please verify your email before signing in.',
+      };
     }
 
     if (result.ok && result.token) {
@@ -1105,16 +1141,7 @@ const UserAuth = (() => {
   }
 
   async function requestWithdrawal(amount, method, address = '', notes = '') {
-    const result = await _api('/wallet/withdraw', { method: 'POST', body: { amount, method, address, notes } });
-    if (result.ok) {
-      const session = getSession();
-      _sendEmail('withdrawal', {
-        email: session?.email || '',
-        fullName: session?.fullName || session?.email || '',
-        amount, status: 'pending', method,
-      });
-    }
-    return result;
+    return _api('/wallet/withdraw', { method: 'POST', body: { amount, method, address, notes } });
   }
 
   async function claimEarnings(amount, pool = 'all') {

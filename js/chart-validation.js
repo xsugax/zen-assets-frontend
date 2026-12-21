@@ -321,7 +321,7 @@ const ChartValidation = (() => {
           .subsection { margin: 12px 0; padding-left: 16px; border-left: 2px solid rgba(95,179,142,0.4); }
           .success { color: #5fb38e; }
           .error { color: #d65d5d; }
-          .warning { color: #d4a574; }
+          .warning { color: #3d7eff; }
           pre { background: #0a0e16; border: 1px solid rgba(95,179,142,0.2); padding: 12px; border-radius: 6px; overflow-x: auto; }
           table { width: 100%; border-collapse: collapse; }
           td, th { text-align: left; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }

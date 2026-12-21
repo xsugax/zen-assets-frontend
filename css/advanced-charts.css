@@ -9,7 +9,7 @@
   color: var(--gold); text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(212,165,116,0.15);
+  border-bottom: 1px solid rgba(61,126,255,0.15);
 }
 
 .mtf-grid {
@@ -20,7 +20,7 @@
 
 .mtf-card {
   background: linear-gradient(135deg, rgba(21,26,36,0.8), rgba(26,32,41,0.6));
-  border: 1px solid rgba(212,165,116,0.12);
+  border: 1px solid rgba(61,126,255,0.12);
   border-radius: 8px;
   padding: 12px;
   transition: all 0.3s;
@@ -30,7 +30,7 @@
 .mtf-card:hover {
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212,165,116,0.15);
+  box-shadow: 0 6px 20px rgba(61,126,255,0.15);
 }
 
 .mtf-tf {
@@ -95,7 +95,7 @@
 /* Smart Exit Monitor Dashboard */
 .smart-exit-dashboard {
   background: linear-gradient(135deg, rgba(21,26,36,0.9), rgba(15,20,30,0.8));
-  border: 1px solid rgba(212,165,116,0.2);
+  border: 1px solid rgba(61,126,255,0.2);
   border-radius: 12px;
   padding: 20px;
   margin-top: 20px;
@@ -107,7 +107,7 @@
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(212,165,116,0.15);
+  border-bottom: 1px solid rgba(61,126,255,0.15);
 }
 
 .sed-icon {
@@ -142,7 +142,7 @@
 
 .sed-stat {
   background: rgba(10,14,22,0.6);
-  border: 1px solid rgba(212,165,116,0.12);
+  border: 1px solid rgba(61,126,255,0.12);
   border-radius: 8px;
   padding: 12px;
 }
@@ -178,7 +178,7 @@
 
 .sed-position {
   background: rgba(26,32,41,0.6);
-  border: 1px solid rgba(212,165,116,0.15);
+  border: 1px solid rgba(61,126,255,0.15);
   border-left: 3px solid var(--gold);
   border-radius: 6px;
   padding: 14px;
@@ -255,7 +255,7 @@
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(212,165,116,0.1);
+  border-top: 1px solid rgba(61,126,255,0.1);
 }
 
 .sed-trailing-indicator {
@@ -280,7 +280,7 @@
 /* Order Book Heatmap */
 .order-book-heatmap {
   background: var(--panel-bg);
-  border: 1px solid rgba(212,165,116,0.12);
+  border: 1px solid rgba(61,126,255,0.12);
   border-radius: 8px;
   overflow: hidden;
   height: 100%;
@@ -289,7 +289,7 @@
 .ob-header {
   padding: 12px 16px;
   background: rgba(10,14,22,0.6);
-  border-bottom: 1px solid rgba(212,165,116,0.15);
+  border-bottom: 1px solid rgba(61,126,255,0.15);
   font-size: 12px;
   font-weight: 700;
   color: var(--gold);
@@ -311,7 +311,7 @@
   width: 80px;
   height: 100%;
   background: rgba(10,14,22,0.8);
-  border-right: 1px solid rgba(212,165,116,0.1);
+  border-right: 1px solid rgba(61,126,255,0.1);
   display: flex;
   flex-direction: column;
 }
@@ -327,12 +327,12 @@
   position: absolute;
   right: 0;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(212,165,116,0.3));
+  background: linear-gradient(90deg, transparent, rgba(61,126,255,0.3));
   transition: all 0.3s;
 }
 
 .vp-bar:hover .vp-bar-fill {
-  background: linear-gradient(90deg, transparent, rgba(212,165,116,0.5));
+  background: linear-gradient(90deg, transparent, rgba(61,126,255,0.5));
 }
 
 /* Fibonacci Retracement Levels */
@@ -340,8 +340,8 @@
   position: absolute;
   width: 100%;
   height: 1px;
-  background: rgba(212,165,116,0.4);
-  border-top: 1px dashed rgba(212,165,116,0.3);
+  background: rgba(61,126,255,0.4);
+  border-top: 1px dashed rgba(61,126,255,0.3);
 }
 
 .fib-level-label {
@@ -379,7 +379,7 @@
   background: linear-gradient(
     108deg,
     transparent 30%,
-    rgba(212,165,116,0.06) 50%,
+    rgba(61,126,255,0.06) 50%,
     transparent 70%
   );
   animation: chart-sweep 2s ease-in-out infinite;
@@ -393,7 +393,7 @@
   position: absolute;
   left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212,165,116,0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(61,126,255,0.35), transparent);
   animation: chart-scanline 2s ease-in-out infinite;
   pointer-events: none;
   z-index: 3;
@@ -413,7 +413,7 @@
 
 .chart-loading-spinner {
   width: 40px; height: 40px;
-  border: 2px solid rgba(212,165,116,0.15);
+  border: 2px solid rgba(61,126,255,0.15);
   border-top-color: var(--gold);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -496,7 +496,7 @@
   width: 32px;
   height: 32px;
   background: rgba(21,26,36,0.9);
-  border: 1px solid rgba(212,165,116,0.2);
+  border: 1px solid rgba(61,126,255,0.2);
   border-radius: 6px;
   color: var(--slate-light);
   cursor: pointer;
@@ -527,7 +527,7 @@
   background: rgba(10,14,22,0.6);
   border-radius: 6px;
   padding: 4px;
-  border: 1px solid rgba(212,165,116,0.12);
+  border: 1px solid rgba(61,126,255,0.12);
 }
 
 .tf-btn {
@@ -544,7 +544,7 @@
 }
 
 .tf-btn:hover {
-  background: rgba(212,165,116,0.1);
+  background: rgba(61,126,255,0.1);
   color: var(--gold);
 }
 

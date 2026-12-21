@@ -118,12 +118,15 @@ const Security = (() => {
   function enforceCSP() {
     const meta = document.createElement('meta');
     meta.httpEquiv = 'Content-Security-Policy';
+    const localApi = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? ' http://localhost:4000 http://127.0.0.1:4000 ws://localhost:4000 ws://127.0.0.1:4000'
+      : '';
     meta.content = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
       "style-src 'self' 'unsafe-inline' https:",
       "img-src 'self' data: https:",
-      "connect-src 'self' https: wss:",
+      "connect-src 'self' https: wss:" + localApi,
       "frame-src 'self' https:",
       "font-src 'self' https: data:"
     ].join('; ');
@@ -133,10 +136,6 @@ const Security = (() => {
   // ── Init security on page load ──────────────────────────────
   function init() {
     enforceCSP();
-    // Clear sensitive data on page unload
-    window.addEventListener('beforeunload', () => {
-      clearToken();
-    });
     console.log('[SECURITY] Initialized');
   }
 

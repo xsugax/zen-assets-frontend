@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZEN ASSETS â€” Admin Command Center</title>
+  <title>ZEN ASSETS — Admin Command Center</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=149" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=149" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=149" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=149" />
+  <meta name="theme-color" content="#ffffff" />
+  <script src="js/theme-mode.js?v=160"></script>
   <meta name="robots" content="noindex, nofollow" />
 
   <!-- Security Module (must load early) -->
@@ -24,9 +29,11 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
   <!-- Admin Styles -->
-  <link rel="stylesheet" href="css/admin-panel.css" />
+  <link rel="stylesheet" href="css/admin-panel.css?v=149" />
+  <link rel="stylesheet" href="css/coinbase.css?v=180" />
+  <script src="js/lang-detect.js?v=149"></script>
 </head>
-<body>
+<body class="admin-body">
 
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
      ADMIN LOGIN GATE
@@ -35,11 +42,14 @@
   <div class="admin-login-ambient"></div>
   <div class="admin-login-container">
     <div class="admin-login-logo">
-      <div class="al-icon">Z</div>
+      <div class="al-icon"><img src="/favicon.svg?v=149" alt="" width="48" height="48" /></div>
       <div class="al-text">
         <div class="al-main">ZEN ASSETS</div>
         <div class="al-sub">Admin Command Center</div>
       </div>
+      <button type="button" class="zen-theme" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+        <span data-theme-label>Dark</span>
+      </button>
     </div>
     <form id="admin-login-form" autocomplete="off">
       <div class="al-form-group">
@@ -49,7 +59,7 @@
       <div class="al-form-group">
         <label>PASSWORD</label>
         <div class="al-pass-wrap">
-          <input type="password" id="admin-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required />
+          <input type="password" id="admin-password" placeholder="Password" required />
           <button type="button" id="al-toggle-pass" class="al-eye"><i class="fa fa-eye"></i></button>
         </div>
       </div>
@@ -73,7 +83,7 @@
   <header class="admin-header">
     <div class="ah-left">
       <div class="ah-logo">
-        <div class="ah-logo-icon">Z</div>
+        <div class="ah-logo-icon"><img src="/favicon.svg?v=149" alt="" width="32" height="32" /></div>
         <div class="ah-logo-text">
           <span class="ah-brand">ZEN ADMIN</span>
           <span class="ah-env">PRODUCTION</span>
@@ -86,6 +96,17 @@
       </div>
     </div>
     <div class="ah-right">
+      <div class="zen-lang" data-lang-chip>
+        <span data-lang-code>EN</span>
+        <span data-lang-name>English</span>
+      </div>
+      <button type="button" class="zen-theme" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+        <span data-theme-label>Dark</span>
+      </button>
+      <div class="ah-live" id="admin-live-pill" title="Activity updates every few seconds">
+        <i></i>
+        <span id="admin-live-label">Live</span>
+      </div>
       <div class="ah-quick-stat" id="qs-users" title="Total Users">
         <i class="fa fa-users"></i>
         <span id="qs-users-val">0</span>
@@ -248,6 +269,7 @@
         <div class="admin-card flex-2">
           <div class="ac-header">
             <span class="ac-title"><i class="fa fa-stream"></i> Recent Activity</span>
+            <span class="ac-live" id="activity-live-stamp">Watching live</span>
             <button class="btn-admin-xs" onclick="AdminPanel.navigateTab('audit')">View All</button>
           </div>
           <div class="ac-body">
@@ -426,6 +448,9 @@
           </table>
         </div>
       </div>
+
+      <div class="admin-card">
+        <div class="ac-header">
           <span class="ac-title"><i class="fa fa-chart-bar"></i> Revenue by Tier</span>
         </div>
         <div class="ac-body chart-body">
@@ -1041,6 +1066,6 @@
 
 <!-- Scripts -->
 <script src="js/user-auth.js"></script>
-<script src="js/admin-panel.js?v=100"></script>
+<script src="js/admin-panel.js?v=148"></script>
 </body>
 </html>

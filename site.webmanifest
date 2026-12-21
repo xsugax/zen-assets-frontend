@@ -4,8 +4,8 @@
   "description": "Zen Assets — AI-powered investment platform with automated crypto and stock trading. Compound growth engine and tiered investment plans.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e16",
-  "theme_color": "#0a0e16",
+  "background_color": "#ffffff",
+  "theme_color": "#0052FF",
   "icons": [
     {
       "src": "/favicon.svg",

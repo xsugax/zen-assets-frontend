@@ -36,7 +36,7 @@ const InvestmentReturns = (() => {
   const TIERS = {
     bronze:   { label: 'Bronze',   minAPY: 0.55,  maxAPY: 0.78,  color: '#cd7f32', icon: '🥉' },
     silver:   { label: 'Silver',   minAPY: 0.78,  maxAPY: 1.15,  color: '#c0c0c0', icon: '🥈' },
-    gold:     { label: 'Gold',     minAPY: 1.15,  maxAPY: 1.75,  color: '#d4a574', icon: '🥇' },
+    gold:     { label: 'Gold',     minAPY: 1.15,  maxAPY: 1.75,  color: '#3d7eff', icon: '🥇' },
     platinum: { label: 'Platinum', minAPY: 1.75,  maxAPY: 2.60,  color: '#e5e4e2', icon: '💎' },
     diamond:  { label: 'Diamond',  minAPY: 2.60,  maxAPY: 4.00,  color: '#b9f2ff', icon: '👑' },
   };
@@ -352,7 +352,7 @@ const InvestmentReturns = (() => {
       tier: state.tier,
       tierLabel: tier?.label || 'Gold',
       tierIcon: tier?.icon || '🥇',
-      tierColor: tier?.color || '#d4a574',
+      tierColor: tier?.color || '#3d7eff',
       tierAPY: `${(tier?.minAPY * 100).toFixed(0)}-${(tier?.maxAPY * 100).toFixed(0)}%`,
       walletBalance: state.walletBalance,
       totalUnclaimed,

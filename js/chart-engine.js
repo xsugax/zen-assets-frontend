@@ -10,7 +10,7 @@ const ChartEngine = (() => {
 
   // ── Theme Tokens ─────────────────────────────────────────
   const C = {
-    gold:   '#d4a574', amber: '#c89858', slate: '#64748b',
+    gold:   '#3d7eff', amber: '#245fd6', slate: '#64748b',
     green:  '#5fb38e', red:   '#d65d5d',  teal:  '#4a9ca6',
     bg:     '#151a24', grid:  'rgba(255,255,255,0.03)',
     text:   'rgba(139,152,173,0.6)',
@@ -36,8 +36,8 @@ const ChartEngine = (() => {
   }
   function goldGrad(ctx, h = 200) {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgba(212,165,116,0.18)');
-    g.addColorStop(1, 'rgba(212,165,116,0.01)');
+    g.addColorStop(0, 'rgba(61,126,255,0.18)');
+    g.addColorStop(1, 'rgba(61,126,255,0.01)');
     return g;
   }
   function greenGrad(ctx, h = 200) {
@@ -56,7 +56,7 @@ const ChartEngine = (() => {
   const baseOpts = () => ({
     responsive: true, maintainAspectRatio: false, animation: { duration: 0 },
     interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(21,26,36,0.96)', borderColor: 'rgba(212,165,116,0.2)', borderWidth: 1, padding: 10, titleColor: '#c8d6ef', bodyColor: '#8b98ad', titleFont: { size: 12 }, bodyFont: { size: 11 } } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(21,26,36,0.96)', borderColor: 'rgba(61,126,255,0.2)', borderWidth: 1, padding: 10, titleColor: '#c8d6ef', bodyColor: '#8b98ad', titleFont: { size: 12 }, bodyFont: { size: 11 } } },
     scales: {
       x: { grid: { color: C.grid, drawBorder: false }, ticks: { maxRotation: 0, maxTicksLimit: 7 } },
       y: { grid: { color: C.grid, drawBorder: false }, ticks: { maxTicksLimit: 6 }, position: 'right' },
@@ -363,23 +363,23 @@ const ChartEngine = (() => {
         horzLines: { color: 'rgba(255,255,255,0.04)' },
       },
       rightPriceScale: {
-        borderColor: 'rgba(212,165,116,0.15)',
+        borderColor: 'rgba(61,126,255,0.15)',
         scaleMargins: { top: 0.1, bottom: 0.2 },
       },
       timeScale: {
-        borderColor: 'rgba(212,165,116,0.15)',
+        borderColor: 'rgba(61,126,255,0.15)',
         timeVisible: true,
         secondsVisible: timeframe === '1m',
       },
       crosshair: {
         mode: LightweightCharts.CrosshairMode.Normal,
         vertLine: {
-          color: 'rgba(212,165,116,0.3)',
+          color: 'rgba(61,126,255,0.3)',
           width: 1,
           style: LightweightCharts.LineStyle.Dashed,
         },
         horzLine: {
-          color: 'rgba(212,165,116,0.3)',
+          color: 'rgba(61,126,255,0.3)',
           width: 1,
           style: LightweightCharts.LineStyle.Dashed,
         },
@@ -419,7 +419,7 @@ const ChartEngine = (() => {
 
     // Add volume series with real data
     const volumeSeries = chart.addHistogramSeries({
-      color: 'rgba(212,165,116,0.15)',
+      color: 'rgba(61,126,255,0.15)',
       priceFormat: { type: 'volume' },
       priceScaleId: '',
       scaleMargins: { top: 0.85, bottom: 0 },

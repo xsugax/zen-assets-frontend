@@ -8,7 +8,7 @@
   margin-bottom: 1.25rem;
   padding: 0;
   background: rgba(10, 14, 22, 0.65);
-  border: 1px solid rgba(212, 165, 116, 0.12);
+  border: 1px solid rgba(61,126,255, 0.12);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -19,7 +19,7 @@
   align-items: center;
   padding: 0.75rem 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(212, 165, 116, 0.03);
+  background: rgba(61,126,255, 0.03);
 }
 
 .returns-summary-panel .ch-left {
@@ -35,7 +35,7 @@
   letter-spacing: 0.03em;
 }
 .returns-summary-panel .ch-title i {
-  color: #d4a574;
+  color: #3d7eff;
   margin-right: 0.35rem;
 }
 
@@ -44,10 +44,10 @@
   font-weight: 700;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  background: rgba(212, 165, 116, 0.12);
-  color: #d4a574;
+  background: rgba(61,126,255, 0.12);
+  color: #3d7eff;
   letter-spacing: 0.08em;
-  border: 1px solid rgba(212, 165, 116, 0.2);
+  border: 1px solid rgba(61,126,255, 0.2);
 }
 
 .returns-summary-panel .ch-subtitle {
@@ -76,7 +76,7 @@
 }
 
 .ret-metric:hover {
-  background: rgba(212, 165, 116, 0.04);
+  background: rgba(61,126,255, 0.04);
 }
 
 .ret-label {
@@ -126,7 +126,7 @@
 }
 
 .returns-feed::-webkit-scrollbar-thumb {
-  background: rgba(212, 165, 116, 0.2);
+  background: rgba(61,126,255, 0.2);
   border-radius: 2px;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .ret-feed-item:hover {
-  background: rgba(212, 165, 116, 0.04);
+  background: rgba(61,126,255, 0.04);
 }
 
 .rfi-icon {

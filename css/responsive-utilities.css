@@ -52,7 +52,7 @@ html.bp-desktop {
 
 html.is-touch {
   --touch-target: 44px;
-  --tap-highlight-color: rgba(212, 165, 116, 0.1);
+  --tap-highlight-color: rgba(61,126,255, 0.1);
 }
 
 html.is-desktop {
@@ -342,7 +342,7 @@ html.bp-desktop { font-size: 16px; }
 .form-input-responsive:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+  box-shadow: 0 0 0 3px rgba(61,126,255, 0.1);
 }
 
 /* ─────────────────────────────────────────────────────────
