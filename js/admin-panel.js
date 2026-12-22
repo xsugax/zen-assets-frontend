@@ -326,7 +326,7 @@ const AdminPanel = (() => {
         const resp = await fetch(`${API_BASE}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASS }),
+          body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASS, rememberMe: true }),
           signal: controller.signal,
         });
         clearTimeout(timer);
