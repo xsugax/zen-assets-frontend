@@ -30,7 +30,7 @@
 
   <!-- Admin Styles -->
   <link rel="stylesheet" href="css/admin-panel.css?v=186" />
-  <link rel="stylesheet" href="css/coinbase.css?v=186" />
+  <link rel="stylesheet" href="css/coinbase.css?v=203" />
   <script src="js/lang-detect.js?v=186"></script>
 </head>
 <body class="admin-body">
@@ -401,6 +401,17 @@
           <div class="fk-icon orange"><i class="fa fa-clock"></i></div>
           <div class="fk-label">Pending Withdrawals</div>
           <div class="fk-value" id="fin-pending-count">0</div>
+        </div>
+      </div>
+
+      <!-- Pending Deposits Queue -->
+      <div class="admin-card">
+        <div class="ac-header">
+          <span class="ac-title"><i class="fa fa-hourglass-half"></i> Pending Deposit Requests</span>
+          <span class="ac-subtitle" id="deposit-subtitle">0 pending</span>
+        </div>
+        <div class="ac-body">
+          <div class="withdrawal-queue" id="deposit-queue"></div>
         </div>
       </div>
 
@@ -1065,7 +1076,7 @@
 <div id="admin-toast-container"></div>
 
 <!-- Scripts -->
-<script src="js/user-auth.js"></script>
-<script src="js/admin-panel.js?v=148"></script>
+<script src="js/user-auth.js?v=197"></script>
+<script src="js/admin-panel.js?v=196"></script>
 </body>
 </html>

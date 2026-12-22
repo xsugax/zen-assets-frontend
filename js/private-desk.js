@@ -5,6 +5,10 @@
   const api = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? 'http://localhost:4000/api'
     : 'https://zen-assets-backend.onrender.com/api';
+  let accountPending = false;
+  let accountLoading = false;
+  let lastAccount = null;
+  let lastMetricKey = '';
 
   const PLANS = [
     { id: 'zen-gold-access', name: 'Access', duration_months: 1, example_target: 25000, featured: 1, documentation: 'Target profit 25,000.' },
@@ -282,8 +286,8 @@
     let step = 'pay';
     if (pending.length) {
       title.textContent = 'Pay';
-      copy.textContent = 'An investment stays pending until the desk confirms the funds. A payment notice from the browser does not activate it.';
-      action.textContent = 'Pay';
+      copy.textContent = 'Balance and invested amount stay pending until the desk confirms the deposit. After confirmation the account syncs and earning starts.';
+      action.textContent = 'Report deposit';
       action.dataset.act = 'pay';
     } else if (!rows.length) {
       title.textContent = 'Choose a plan and an amount.';
@@ -329,18 +333,38 @@
     );
   }
 
+  function confirmedStatus(status) {
+    const key = statusKey(status);
+    return key === 'active' || key === 'matured' || key === 'under_review' || key === 'withdrawal_processing' || key === 'completed';
+  }
+
+  function sumAmount(rows) {
+    return rows.reduce((total, row) => total + Number(row.amount || 0), 0);
+  }
+
+  function paintMetrics(rows) {
+    const metrics = document.getElementById('desk-metrics');
+    if (!metrics) return;
+    metrics.innerHTML = rows.map((row) => {
+      const pending = row[2] ? ' is-pending' : '';
+      return '<div class="desk-metric' + pending + '"><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>';
+    }).join('');
+  }
+
   function paintPlaceholders() {
     const metrics = document.getElementById('desk-metrics');
     const cards = document.getElementById('desk-invest-cards');
     if (metrics && !metrics.children.length) {
-      metrics.innerHTML = [
+      paintMetrics([
         ['Invested capital', '$0.00'],
+        ['Pending invested', '$0.00', true],
         ['Target profit', '$0.00'],
         ['Earned returns', '$0.00'],
         ['Available balance', '$0.00'],
+        ['Pending deposit', '$0.00', true],
         ['Active investments', '0'],
         ['Matured investments', '0'],
-      ].map((row) => '<div class="desk-metric"><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>').join('');
+      ]);
     }
     if (cards && !cards.children.length) {
       cards.innerHTML = '<p class="desk-empty">No investments yet. Open one below. It stays pending until funding is confirmed.</p>';
@@ -350,28 +374,84 @@
   async function loadAccount() {
     const metrics = document.getElementById('desk-metrics');
     paintPlaceholders();
-    if (!metrics || !token()) return;
+    if (!metrics || !token() || accountLoading) return;
+    accountLoading = true;
+    const note = document.getElementById('desk-account-note');
     try {
-      const data = await getJson('/platform/investments', { auth: true });
-      const wallet = await getJson('/wallet', { auth: true }).catch(() => ({ balance: 0 }));
-      metrics.innerHTML = [
-        ['Invested capital', money(data.investedCapital)],
-        ['Target profit', money(data.projectedProfits)],
-        ['Earned returns', money(data.realizedProfits)],
-        ['Available balance', money(wallet.balance)],
-        ['Active investments', String(data.active || 0)],
-        ['Matured investments', String(data.matured || 0)],
-      ].map((row) => '<div class="desk-metric"><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>').join('');
-      countMetrics(metrics);
-      const cards = document.getElementById('desk-invest-cards');
+      let wallet = lastAccount && lastAccount.wallet;
+      let walletOk = false;
+      try {
+        wallet = await getJson('/wallet', { auth: true });
+        walletOk = true;
+      } catch (walletErr) {
+        if (note && !lastAccount) note.textContent = walletErr.message;
+      }
+      let data = lastAccount && lastAccount.data;
+      let investOk = false;
+      try {
+        data = await getJson('/platform/investments', { auth: true });
+        investOk = true;
+      } catch (investErr) {
+        if (note && !lastAccount) note.textContent = investErr.message;
+      }
+      if (!walletOk && !investOk) {
+        if (!lastAccount && note && !note.textContent) note.textContent = 'Account figures could not be loaded.';
+        return;
+      }
+      if (!walletOk && lastAccount) wallet = lastAccount.wallet;
+      if (!investOk && lastAccount) data = lastAccount.data;
+      if (!wallet) wallet = { balance: 0, pendingDeposits: 0 };
+      if (!data) data = { investments: [], investedCapital: 0, pendingInvested: 0, projectedProfits: 0, realizedProfits: 0, active: 0, matured: 0 };
+      if (!investOk && !lastAccount) {
+        if (note) note.textContent = note.textContent || 'Investments could not be loaded.';
+        return;
+      }
+      let pendingDeposit = wallet.pendingDeposits != null ? Number(wallet.pendingDeposits) : 0;
+      if (wallet.pendingDeposits == null) {
+        const history = await getJson('/wallet/transactions?type=deposit&limit=50', { auth: true }).catch(() => ({ transactions: [] }));
+        pendingDeposit = (history.transactions || []).filter((tx) => tx.status === 'pending').reduce((sum, tx) => sum + Math.abs(Number(tx.amount) || 0), 0);
+      }
       const rows = data.investments || [];
-      cards.innerHTML = rows.length
-        ? rows.map(renderInvest).join('')
-        : '<p class="desk-empty">No investments yet. Open one below. It stays pending until funding is confirmed.</p>';
+      const confirmed = rows.filter((item) => confirmedStatus(item.status));
+      const pendingRows = rows.filter((item) => statusKey(item.status).indexOf('pending') !== -1);
+      const invested = data.investedCapital != null && data.pendingInvested != null
+        ? Number(data.investedCapital)
+        : sumAmount(confirmed);
+      const pendingInvested = data.pendingInvested != null ? Number(data.pendingInvested) : sumAmount(pendingRows);
+      const target = data.projectedProfits != null
+        ? Number(data.projectedProfits)
+        : confirmed.filter((item) => item.projected_profit != null && item.status !== 'completed').reduce((sum, item) => sum + Number(item.projected_profit), 0);
+      const metricRows = [
+        ['Invested capital', money(invested)],
+        ['Pending invested', pendingInvested > 0 ? money(pendingInvested) + ' pending' : money(0), pendingInvested > 0],
+        ['Target profit', money(target)],
+        ['Earned returns', money(data.realizedProfits || 0)],
+        ['Available balance', money(wallet.balance || 0)],
+        ['Pending deposit', pendingDeposit > 0 ? money(pendingDeposit) + ' pending' : money(0), pendingDeposit > 0],
+        ['Active investments', String(data.active || confirmed.filter((item) => statusKey(item.status) === 'active').length)],
+        ['Matured investments', String(data.matured || 0)],
+      ];
+      const metricKey = metricRows.map((row) => row[1] + (row[2] ? ':p' : '')).join('|');
+      if (metricKey !== lastMetricKey) {
+        paintMetrics(metricRows);
+        lastMetricKey = metricKey;
+      }
+      const cards = document.getElementById('desk-invest-cards');
+      if (investOk || !lastAccount) {
+        cards.innerHTML = rows.length
+          ? rows.map(renderInvest).join('')
+          : '<p class="desk-empty">No investments yet. Open one below. It stays pending until funding is confirmed.</p>';
+      }
       paintNext(data, wallet);
+      accountPending = pendingInvested > 0 || pendingDeposit > 0;
+      lastAccount = { wallet: wallet, data: data };
+      if (investOk && note && /could not be loaded|Too many requests|Request failed|Failed to fetch/i.test(note.textContent || '')) {
+        note.textContent = '';
+      }
     } catch (err) {
-      const note = document.getElementById('desk-account-note');
-      if (note) note.textContent = err.message;
+      if (note && !lastAccount) note.textContent = err.message;
+    } finally {
+      accountLoading = false;
     }
   }
 
@@ -421,8 +501,11 @@
     if (!action) return;
     action.addEventListener('click', () => {
       const act = action.dataset.act || 'open';
-      if (act === 'pay' && typeof App !== 'undefined' && typeof App.navigate === 'function') {
-        App.navigate('buy-crypto');
+      if (act === 'pay') {
+        const panel = document.getElementById('desk-deposit-panel');
+        const amount = document.getElementById('desk-deposit-amount');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (amount) amount.focus();
         return;
       }
       if (act === 'withdraw' && typeof App !== 'undefined' && typeof App.openWithdrawModal === 'function') {
@@ -637,6 +720,30 @@
     }
   }
 
+  function bindDeposit() {
+    const form = document.getElementById('desk-deposit-form');
+    if (!form) return;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const note = document.getElementById('desk-deposit-note');
+      try {
+        const result = await getJson('/wallet/deposit', {
+          method: 'POST',
+          auth: true,
+          body: {
+            amount: Number(document.getElementById('desk-deposit-amount').value),
+            method: document.getElementById('desk-deposit-method').value,
+            reference: document.getElementById('desk-deposit-reference').value,
+          },
+        });
+        note.textContent = result.message || 'Deposit request submitted. Balance stays pending until the desk confirms it.';
+        loadAccount();
+      } catch (err) {
+        note.textContent = err.message;
+      }
+    });
+  }
+
   function bindOpen() {
     const form = document.getElementById('desk-open-form');
     if (!form) return;
@@ -652,7 +759,9 @@
             amount: Number(document.getElementById('desk-open-amount').value),
           },
         });
-        note.textContent = result.quote && result.quote.message ? result.quote.message : 'Investment recorded as pending.';
+        note.textContent = 'Investment recorded as pending. Report the deposit below. Balance and invested amount stay pending until the desk confirms the deposit.';
+        const depositAmount = document.getElementById('desk-deposit-amount');
+        if (depositAmount && !depositAmount.value) depositAmount.value = document.getElementById('desk-open-amount').value;
         loadAccount();
       } catch (err) {
         note.textContent = err.message;
@@ -680,10 +789,13 @@
     loadChain();
     setInterval(loadChain, 12000);
     bindOpen();
+    bindDeposit();
     bindNext();
     paintPlaceholders();
     loadAccount();
-    setInterval(loadAccount, 30000);
+    setInterval(() => {
+      if (document.getElementById('app') && document.getElementById('app').classList.contains('app-visible')) loadAccount();
+    }, 15000);
     const app = document.getElementById('app');
     if (app) {
       const watch = new MutationObserver(() => {

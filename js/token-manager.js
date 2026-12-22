@@ -78,6 +78,7 @@ const TokenManager = (() => {
       store.setItem(STORAGE_TOKEN, accessToken);
       if (refreshToken) {
         store.setItem(STORAGE_REFRESH_TOKEN, refreshToken);
+        store.setItem('zen_refresh', refreshToken);
       }
       const expiryTime = Date.now() + (expiresIn || 7 * 24 * 60 * 60 * 1000);
       store.setItem(STORAGE_TOKEN_EXPIRY, expiryTime.toString());
@@ -93,7 +94,7 @@ const TokenManager = (() => {
   function loadTokens() {
     const store = _getTokenStore();
     const accessToken = store.getItem(STORAGE_TOKEN);
-    const refreshToken = store.getItem(STORAGE_REFRESH_TOKEN);
+    const refreshToken = store.getItem(STORAGE_REFRESH_TOKEN) || store.getItem('zen_refresh');
     const expiry = store.getItem(STORAGE_TOKEN_EXPIRY);
     
     return {
@@ -108,6 +109,7 @@ const TokenManager = (() => {
     [localStorage, sessionStorage].forEach(store => {
       store.removeItem(STORAGE_TOKEN);
       store.removeItem(STORAGE_REFRESH_TOKEN);
+      store.removeItem('zen_refresh');
       store.removeItem(STORAGE_TOKEN_EXPIRY);
     });
     if (_refreshTimer) {

@@ -101,17 +101,21 @@ const UserAuth = (() => {
           key.startsWith('zen_investment_') ||
           key.startsWith('autoTradeHistory_') ||
           key === 'autoTradeHistory' ||
-          key === 'zen_session' ||
-          key === 'zen_token' ||
-          key === 'zen_wallet' ||
-          key === 'zen_remember_me' ||
           key.startsWith('zen_admin_')
         )) {
           keysToRemove.push(key);
         }
       }
       keysToRemove.forEach(k => localStorage.removeItem(k));
-      sessionStorage.clear();
+      const sessionKeys = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        if (key && key !== 'zen_session' && key !== 'zen_token' && key !== 'zen_wallet'
+          && key !== 'zen_refresh' && key !== 'zen_refresh_token' && key !== 'zen_remember_me') {
+          sessionKeys.push(key);
+        }
+      }
+      sessionKeys.forEach(k => sessionStorage.removeItem(k));
       localStorage.setItem('zen_data_version', DATA_VERSION);
     },
 
@@ -294,13 +298,34 @@ const UserAuth = (() => {
   function _loadSession()  { try { return JSON.parse(localStorage.getItem(STORAGE_SESSION) || sessionStorage.getItem(STORAGE_SESSION)) || null; } catch { return null; } }
   function _loadToken()    { return localStorage.getItem(STORAGE_TOKEN) || sessionStorage.getItem(STORAGE_TOKEN) || null; }
   function _loadWallet()   { try { return JSON.parse(localStorage.getItem(STORAGE_WALLET) || sessionStorage.getItem(STORAGE_WALLET)) || null; } catch { return null; } }
-  function _loadRefresh()  { return localStorage.getItem(STORAGE_REFRESH) || sessionStorage.getItem(STORAGE_REFRESH) || null; }
+  function _loadRefresh()  {
+    const store = _getStore();
+    return store.getItem(STORAGE_REFRESH)
+      || store.getItem('zen_refresh_token')
+      || localStorage.getItem(STORAGE_REFRESH)
+      || localStorage.getItem('zen_refresh_token')
+      || sessionStorage.getItem(STORAGE_REFRESH)
+      || sessionStorage.getItem('zen_refresh_token')
+      || null;
+  }
 
   // Write helpers — ALWAYS respect the active store so non-remember sessions stay in sessionStorage
-  function _saveSession(s) { const store = _getStore(); s ? store.setItem(STORAGE_SESSION, JSON.stringify(s)) : store.removeItem(STORAGE_SESSION); }
-  function _saveToken(t)   { const store = _getStore(); t ? store.setItem(STORAGE_TOKEN, t) : store.removeItem(STORAGE_TOKEN); }
-  function _saveWallet(w)  { const store = _getStore(); w ? store.setItem(STORAGE_WALLET, JSON.stringify(w)) : store.removeItem(STORAGE_WALLET); }
-  function _saveRefresh(t) { const store = _getStore(); t ? store.setItem(STORAGE_REFRESH, t) : store.removeItem(STORAGE_REFRESH); }
+  function _writeStore(store, key, value) {
+    try {
+      if (value == null) store.removeItem(key);
+      else store.setItem(key, value);
+    } catch (err) {
+      console.warn('[Auth] Could not write session store:', err && err.message);
+    }
+  }
+  function _saveSession(s) { const store = _getStore(); _writeStore(store, STORAGE_SESSION, s ? JSON.stringify(s) : null); }
+  function _saveToken(t)   { const store = _getStore(); _writeStore(store, STORAGE_TOKEN, t || null); }
+  function _saveWallet(w)  { const store = _getStore(); _writeStore(store, STORAGE_WALLET, w ? JSON.stringify(w) : null); }
+  function _saveRefresh(t) {
+    const store = _getStore();
+    _writeStore(store, STORAGE_REFRESH, t || null);
+    _writeStore(store, 'zen_refresh_token', t || null);
+  }
 
   // ── Persist auth — localStorage (remember-me) or sessionStorage (tab-only) ──
   function _persistAuth(token, session, wallet, remember, refreshToken) {
@@ -310,6 +335,7 @@ const UserAuth = (() => {
       s.removeItem(STORAGE_SESSION);
       s.removeItem(STORAGE_WALLET);
       s.removeItem(STORAGE_REFRESH);
+      s.removeItem('zen_refresh_token');
     });
     // On logout or invalidated auth, clear everything and forget remember-me
     if (!token) {
@@ -321,13 +347,16 @@ const UserAuth = (() => {
     const isAdmin = session && session.role === 'admin';
     const store = (remember || isAdmin) ? localStorage : sessionStorage;
     _activeStore = store;
-    store.setItem(STORAGE_TOKEN, token);
-    if (session) store.setItem(STORAGE_SESSION, JSON.stringify(session));
-    if (wallet) store.setItem(STORAGE_WALLET, JSON.stringify(wallet));
-    if (refreshToken) store.setItem(STORAGE_REFRESH, refreshToken);
+    _writeStore(store, STORAGE_TOKEN, token);
+    if (session) _writeStore(store, STORAGE_SESSION, JSON.stringify(session));
+    if (wallet) _writeStore(store, STORAGE_WALLET, JSON.stringify(wallet));
+    if (refreshToken) {
+      _writeStore(store, STORAGE_REFRESH, refreshToken);
+      _writeStore(store, 'zen_refresh_token', refreshToken);
+    }
     // Set or clear the remember-me flag accordingly
     if (remember || isAdmin) {
-      localStorage.setItem(STORAGE_REMEMBER, '1');
+      _writeStore(localStorage, STORAGE_REMEMBER, '1');
     } else {
       localStorage.removeItem(STORAGE_REMEMBER);
     }
@@ -347,13 +376,17 @@ const UserAuth = (() => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken }),
       });
-      const data = await resp.json();
+      let data = {};
+      try { data = await resp.json(); } catch { data = {}; }
       if (!resp.ok || !data.token) return false;
       _saveToken(data.token);
       if (data.refreshToken) _saveRefresh(data.refreshToken);
+      if (typeof TokenManager !== 'undefined' && TokenManager.storeTokens) {
+        TokenManager.storeTokens(data.token, data.refreshToken || refreshToken, data.expiresIn);
+      }
       return true;
     } catch {
-      return false;
+      return null;
     }
   }
 
@@ -380,10 +413,13 @@ const UserAuth = (() => {
         clearTimeout(timer);
         const data = await resp.json();
         if (!resp.ok) {
-          if (auth && !_retried && resp.status === 401 && data.code === 'TOKEN_EXPIRED') {
+          if (auth && !_retried && resp.status === 401 && (data.code === 'TOKEN_EXPIRED' || data.code === 'SESSION_INVALID')) {
             const refreshed = await refreshAccessToken();
-            if (refreshed) {
+            if (refreshed === true) {
               return _api(endpoint, { method, body, auth, _retried: true });
+            }
+            if (refreshed === null) {
+              return { ok: false, error: 'Could not reach the account server. Please try again.' };
             }
           }
           return {
@@ -407,8 +443,11 @@ const UserAuth = (() => {
       }
     }
 
-    // All API attempts failed — for auth endpoints, try local store as last resort
-    // (better than showing "server unreachable" which blocks the user entirely)
+    // Auth always comes from the database. A local cache must never sign someone in.
+    if (isCriticalAuth || endpoint.startsWith('/auth/')) {
+      return { ok: false, error: 'Could not reach the account server. Please try again.' };
+    }
+
     console.warn(`⚡ All API attempts failed (${endpoint}) — trying local fallback`);
 
     // ── Verify email OTP (local: auto-succeed, no real email in offline mode) ──
@@ -914,9 +953,19 @@ const UserAuth = (() => {
   }
 
   // ── Refresh session from API (async) ─────────────────────
-  async function refreshSession() {
-    if (!_loadToken()) return null;
+  async function refreshSession(retried) {
+    if (!_loadToken() && !_loadRefresh()) return null;
+    if (!_loadToken() && _loadRefresh()) {
+      const restored = await refreshAccessToken();
+      if (restored === null) return { cached: true };
+      if (!restored) return null;
+    }
     const result = await _api('/auth/me');
+    if (!retried && !result.ok && (result.status === 401 || result.code === 'TOKEN_EXPIRED' || result.code === 'SESSION_INVALID')) {
+      const refreshed = await refreshAccessToken();
+      if (refreshed === true) return refreshSession(true);
+      if (refreshed === null) return { cached: true };
+    }
     if (result.ok) {
       const session = {
         userId: result.user.id,
@@ -932,14 +981,12 @@ const UserAuth = (() => {
         CopyTradeConfig.applyFromApiUser(result.user);
       }
       return { user: result.user, wallet: result.wallet };
-    } else {
-      if (result.status === 401) {
-        _saveToken(null);
-        _saveSession(null);
-        _saveWallet(null);
-      }
-      return null;
     }
+    if (!result.status) return { cached: true };
+    if (result.status === 401) {
+      _persistAuth(null);
+    }
+    return null;
   }
 
   // ── Get Wallet (async) ──────────────────────────────────
@@ -1114,6 +1161,20 @@ const UserAuth = (() => {
     if (!isAdmin()) return [];
     const result = await _api('/admin/withdrawals');
     return result.ok ? result.withdrawals : [];
+  }
+
+  async function adminGetDeposits() {
+    if (!isAdmin()) return [];
+    const result = await _api('/admin/deposits');
+    return result.ok ? result.deposits : [];
+  }
+
+  async function adminApproveDeposit(txId) {
+    return _api(`/admin/deposits/${txId}/approve`, { method: 'POST' });
+  }
+
+  async function adminRejectDeposit(txId, reason = '') {
+    return _api(`/admin/deposits/${txId}/reject`, { method: 'POST', body: { reason } });
   }
 
   async function adminApproveWithdrawal(txId) {
@@ -1534,9 +1595,25 @@ const UserAuth = (() => {
       const token = localStorage.getItem(STORAGE_TOKEN);
       const uid = _verifyLocalToken(token);
       if (!uid) {
-        console.warn('[Auth] Remembered token expired — clearing');
-        _persistAuth(null);
-        return; // isLoggedIn() will return false → login screen shows
+        refreshAccessToken().then((ok) => {
+          if (ok === null) {
+            console.warn('[Auth] Account server unreachable — keeping remembered session');
+            return;
+          }
+          if (!ok) {
+            console.warn('[Auth] Remembered session expired — clearing');
+            _persistAuth(null);
+            location.reload();
+            return;
+          }
+          refreshSession().then((result) => {
+            if (!result) {
+              _persistAuth(null);
+              location.reload();
+            }
+          });
+        });
+        return;
       }
       if (typeof DeviceManager !== 'undefined') {
         DeviceManager.updateDeviceLastUsed(DeviceManager.getDeviceId());
@@ -1551,6 +1628,8 @@ const UserAuth = (() => {
           console.warn('[Auth] Remembered session invalid — clearing');
           _persistAuth(null);
           location.reload();
+        } else if (result.cached) {
+          console.warn('[Auth] Account server unreachable — keeping remembered session');
         } else {
           console.log('[Auth] Remembered session validated ✓');
           // Initialize session timeout after successful validation
@@ -1578,6 +1657,8 @@ const UserAuth = (() => {
     localStorage.removeItem(STORAGE_TOKEN);
     localStorage.removeItem(STORAGE_SESSION);
     localStorage.removeItem(STORAGE_WALLET);
+    localStorage.removeItem(STORAGE_REFRESH);
+    localStorage.removeItem('zen_refresh_token');
 
     // Check for a valid tab session in sessionStorage
     const tabToken = sessionStorage.getItem(STORAGE_TOKEN);
@@ -1585,6 +1666,19 @@ const UserAuth = (() => {
     if (tabToken && tabSession) {
       // Validate token hasn't expired
       const uid = _verifyLocalToken(tabToken);
+      if (!uid && (sessionStorage.getItem(STORAGE_REFRESH) || sessionStorage.getItem('zen_refresh_token'))) {
+        _activeStore = sessionStorage;
+        refreshAccessToken().then((ok) => {
+          if (ok === false) {
+            sessionStorage.removeItem(STORAGE_TOKEN);
+            sessionStorage.removeItem(STORAGE_SESSION);
+            sessionStorage.removeItem(STORAGE_WALLET);
+            sessionStorage.removeItem(STORAGE_REFRESH);
+            sessionStorage.removeItem('zen_refresh_token');
+          }
+        });
+        return;
+      }
       if (uid) {
         // Also enforce a 4-hour session timeout for non-remembered sessions
         try {
@@ -1642,6 +1736,7 @@ const UserAuth = (() => {
     adminGetAllUsers, adminGetUser, adminUpdateUser, adminCreateUser, adminDeleteUser,
     adminCreditUser, adminDebitUser,
     adminGetWithdrawals, adminApproveWithdrawal, adminRejectWithdrawal,
+    adminGetDeposits, adminApproveDeposit, adminRejectDeposit,
     adminGetStats, adminGetAuditLog,
     requestUpgrade,
     saveTrade, getTrades, getTradeStats,

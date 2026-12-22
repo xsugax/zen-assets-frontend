@@ -122,6 +122,7 @@ const AdminPanel = (() => {
   const _cache = {
     users:       {},   // normalised user objects keyed by email.toLowerCase()
     withdrawals: [],   // pending withdrawals (normalised)
+    deposits:    [],   // pending deposits (normalised)
     audit:       [],   // audit log entries (normalised)
     stats:       null, // platform stats object
   };
@@ -142,7 +143,9 @@ const AdminPanel = (() => {
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function timeAgo(ts) {
     if (!ts) return 'Never';
-    const diff = (now() - ts) / 1000;
+    const stamp = typeof ts === 'number' ? ts : Date.parse(String(ts).includes('T') ? String(ts) : String(ts).replace(' ', 'T') + 'Z');
+    if (!isFinite(stamp)) return 'Recently';
+    const diff = (now() - stamp) / 1000;
     if (diff < 60)   return 'Just now';
     if (diff < 3600)  return Math.floor(diff / 60) + 'm ago';
     if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
@@ -373,9 +376,10 @@ const AdminPanel = (() => {
         }
       }
 
-      const [usersRaw, withdrawalsRaw, statsRaw, auditRaw] = await Promise.all([
+      const [usersRaw, withdrawalsRaw, depositsRaw, statsRaw, auditRaw] = await Promise.all([
         UserAuth.adminGetAllUsers({ limit: 500 }),
         UserAuth.adminGetWithdrawals(),
+        UserAuth.adminGetDeposits(),
         UserAuth.adminGetStats(),
         UserAuth.adminGetAuditLog({ limit: 500 }),
       ]);
@@ -406,6 +410,8 @@ const AdminPanel = (() => {
       _cache.withdrawals = Array.isArray(withdrawalsRaw)
         ? withdrawalsRaw.map(_normalizeWithdrawal)
         : [];
+
+      _cache.deposits = Array.isArray(depositsRaw) ? depositsRaw : [];
 
       // Stats
       _cache.stats = statsRaw || null;
@@ -1828,6 +1834,30 @@ const AdminPanel = (() => {
     if (finNet) finNet.textContent = fmtMoney(totalDeposits - totalWithdrawn);
     if (finPending) finPending.textContent = pendingW.length;
 
+    const deposits = _cache.deposits || [];
+    const depositSub = $('deposit-subtitle');
+    if (depositSub) depositSub.textContent = `${deposits.length} pending`;
+    const depositQueue = $('deposit-queue');
+    if (depositQueue) {
+      if (!deposits.length) {
+        depositQueue.innerHTML = '<div class="empty-state"><i class="fa fa-check-circle"></i><p>No pending deposit requests</p></div>';
+      } else {
+        depositQueue.innerHTML = deposits.map(d => `
+          <div class="wq-item">
+            <div class="wq-info">
+              <div class="wq-name">${d.full_name || d.email || 'Account'}</div>
+              <div class="wq-meta">${d.method || 'deposit'} · Reported ${timeAgo(d.created_at)} · Pending confirmation</div>
+            </div>
+            <div class="wq-amount">${fmtMoney(Math.abs(d.amount || 0))}</div>
+            <div class="wq-actions">
+              <button class="act-btn green" title="Confirm deposit" onclick="AdminPanel.processDeposit('${d.id}', 'approved')"><i class="fa fa-check"></i></button>
+              <button class="act-btn danger" title="Reject deposit" onclick="AdminPanel.processDeposit('${d.id}', 'denied')"><i class="fa fa-times"></i></button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
     // Pending subtitle
     const pendingSub = $('pending-subtitle');
     if (pendingSub) pendingSub.textContent = `${pendingW.length} pending`;
@@ -1860,6 +1890,20 @@ const AdminPanel = (() => {
 
     // Revenue by Tier Chart
     _renderRevenueTierChart(clients);
+  }
+
+  async function processDeposit(id, newStatus) {
+    const deposits = _cache.deposits || [];
+    const deposit = deposits.find(item => item.id === id);
+    if (!deposit) return;
+    const result = newStatus === 'approved'
+      ? await UserAuth.adminApproveDeposit(id)
+      : await UserAuth.adminRejectDeposit(id, '');
+    if (!result || !result.ok) return toast((result && result.error) || 'Action failed', 'error');
+    _cache.deposits = deposits.filter(item => item.id !== id);
+    toast(newStatus === 'approved' ? 'Deposit confirmed. The account will sync and earning starts.' : 'Deposit rejected', newStatus === 'approved' ? 'success' : 'warning');
+    await _loadApiData();
+    renderFinancials();
   }
 
   async function processWithdrawal(id, newStatus) {
@@ -2692,7 +2736,7 @@ const AdminPanel = (() => {
     toggleTradingPause, toggleProfitPause,
     bulkAction, exportUsers,
     // Financials
-    processWithdrawal, filterLedger,
+    processDeposit, processWithdrawal, filterLedger,
     openBalanceAdjust, executeBalanceAdjust,
     // Risk
     renderRisk,
