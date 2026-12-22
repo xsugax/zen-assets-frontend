@@ -3552,3 +3552,576 @@ html[data-mode="dark"] #forgot-password-overlay .auth-modal-close {
 html[data-mode="dark"] .nav-item .ni-label { color: #C5CAD3 !important; }
 html[data-mode="dark"] .nav-item:hover .ni-label,
 html[data-mode="dark"] .nav-item.active .ni-label { color: #FFFFFF !important; }
+
+/* Color-blind desk, professional Coinbase surfaces, live Begin to earn. */
+#app .up,
+#app .down,
+#app .positive,
+#app .negative,
+#app .mpb-chg.up,
+#app .mpb-chg.down,
+#app .ticker-item.up span,
+#app .ticker-item.down span,
+#app .main-change-hdr.up,
+#app .main-change-hdr.down,
+#app .terminal-live-chg.up,
+#app .terminal-live-chg.down,
+#app .cs-val.up,
+#app .cs-val.down,
+#app .mp-change.up,
+#app .mp-change.down,
+#app .ct-pos-pnl.up,
+#app .ct-pos-pnl.down,
+#app .bch-meta-val.good {
+  color: #0A0B0D !important;
+}
+#app .up,
+#app .mpb-chg.up,
+#app .ticker-item.up span,
+#app .main-change-hdr.up,
+#app .terminal-live-chg.up,
+#app .cs-val.up,
+#app .mp-change.up,
+#app .ct-pos-pnl.up {
+  color: #0052FF !important;
+  font-weight: 700 !important;
+}
+#app .down,
+#app .mpb-chg.down,
+#app .ticker-item.down span,
+#app .main-change-hdr.down,
+#app .terminal-live-chg.down,
+#app .cs-val.down,
+#app .mp-change.down,
+#app .ct-pos-pnl.down {
+  color: #0A0B0D !important;
+  font-weight: 700 !important;
+}
+#app .mpb-chg.up::before,
+#app .main-change-hdr.up::before,
+#app .terminal-live-chg.up::before,
+#app .cs-val.up::before,
+#app td.up::before,
+#app td.down .up::before,
+#app span.mono.up::before,
+#app .mono.up::before {
+  content: "▲ ";
+  font-weight: 700;
+}
+#app .ticker-item.up::before,
+#app .ticker-item.down::before {
+  content: none;
+}
+#app .mpb-chg.down::before,
+#app .main-change-hdr.down::before,
+#app .terminal-live-chg.down::before,
+#app .cs-val.down::before,
+#app td.down::before,
+#app span.mono.down::before,
+#app .mono.down::before {
+  content: "▼ ";
+  font-weight: 700;
+}
+#app .ticker-item.up span::before { content: "▲ "; font-weight: 700; }
+#app .ticker-item.down span::before { content: "▼ "; font-weight: 700; }
+#app span.up::before,
+#app .ac-change.up::before { content: "▲ "; font-weight: 700; }
+#app span.down::before,
+#app .ac-change.down::before { content: "▼ "; font-weight: 700; }
+#app .ticker-item.up::before,
+#app .ticker-item.down::before { content: none; }
+#app .glass-card,
+#app .glass-card td,
+#app .glass-card th,
+#app .glass-card .mono,
+#app .glass-card .asset-name,
+#app table td,
+#app table th {
+  color: #0A0B0D !important;
+}
+#app .glass-card .up,
+#app table .up,
+#app td.up,
+#app .mono.up {
+  color: #0052FF !important;
+}
+#app .ob-asks::before,
+#app .ob-bids::before {
+  display: block;
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #5B616E;
+}
+#app .ob-asks::before { content: "Asks"; }
+#app .ob-bids::before { content: "Bids"; }
+#app .ob-row.ask .ob-price,
+#app .ob-row.bid .ob-price {
+  color: #0A0B0D !important;
+  font-weight: 700;
+}
+#app .ob-row.ask .ob-price::before { content: "Ask "; color: #5B616E; font-weight: 600; }
+#app .ob-row.bid .ob-price::before { content: "Bid "; color: #0052FF; font-weight: 600; }
+#app .ob-row.ask .ob-depth-bar { background: #C5D7FF !important; }
+#app .ob-row.bid .ob-depth-bar { background: #0052FF !important; }
+#app .status-pill,
+#app .status-pill.green,
+#app .status-pill.red {
+  background: #E7F0FF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #C5D7FF !important;
+}
+#app .status-pill .sp-dot {
+  background: #0052FF !important;
+  box-shadow: none !important;
+}
+#app .btn-buy {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+}
+#app .btn-sell {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #0A0B0D !important;
+}
+#app .ai-layer-card,
+#app .bch-card,
+#app .bch-stat,
+#app .port-kpi-item,
+#app .pki-cyan,
+#app .pki-green,
+#app .pki-purple,
+#app .pki-orange,
+#app .pki-red,
+#app .mkt-tab,
+#app .market-info-banner,
+#app .filter-bar,
+#app .bch-filter-bar,
+#app .order-book-card,
+#app .terminal-chart-card,
+#app .order-form-card,
+#app .kpi-card,
+#app .glass-card,
+#app .bch-how-it-works,
+#app .bch-disclaimer {
+  background: #E7F0FF !important;
+  background-image: none !important;
+  border: 1px solid #C5D7FF !important;
+  box-shadow: none !important;
+  color: #0A0B0D !important;
+}
+#app .ai-layer-card,
+#app .bch-card,
+#app .bch-stat,
+#app .port-kpi-item {
+  padding: 22px 20px !important;
+  min-height: 120px;
+  border-radius: 22px !important;
+}
+#app .alc-badge,
+#app .alc-badge.l1,
+#app .alc-badge.l2,
+#app .alc-badge.l3,
+#app .alc-badge.l4,
+#app .bch-card-ribbon,
+#app .bch-card-ribbon.beginner,
+#app .bch-card-ribbon.advanced,
+#app .bch-card-ribbon.security,
+#app .bch-card-ribbon.defi,
+#app .bch-card-ribbon.instant,
+#app .bch-step-num,
+#app .mkt-tab .mkt-badge,
+#app .pos-market-badge,
+#app .pos-market-badge.mkt-PUBLIC,
+#app .pos-market-badge.mkt-PRIVATE,
+#app .pos-market-badge.mkt-LLC {
+  background: #0052FF !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#app .alc-title,
+#app .bch-name,
+#app .bch-stat-val,
+#app .pki-value,
+#app .pki-label,
+#app .mkt-tab,
+#app .mkt-tab .mkt-name,
+#app .terminal-live-price,
+#app .ch-title,
+#app .sh-title,
+#app .indicator-row,
+#app .bch-meta-val,
+#app .bch-hiw-title,
+#app .bch-step-text b {
+  color: #0A0B0D !important;
+}
+#app .alc-subtitle,
+#app .bch-tagline,
+#app .bch-stat-lbl,
+#app .mkt-tab .mkt-desc,
+#app .sh-breadcrumb,
+#app .bch-feat,
+#app .bch-wr-sub {
+  color: #3D4A63 !important;
+}
+#app .mkt-tab.active,
+#app .mkt-tab[data-market="PUBLIC"].active,
+#app .mkt-tab[data-market="PRIVATE"].active,
+#app .mkt-tab[data-market="LLC"].active,
+#app .filter-btn.active,
+#app .bch-filter.active,
+#app .ot-btn.active,
+#app .tf-btn.active {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+  border-color: #8FB4FF !important;
+  box-shadow: none !important;
+}
+#app .mkt-tab.active .mkt-name,
+#app .mkt-tab.active .mkt-desc,
+#app .mkt-tab.active i {
+  color: #FFFFFF !important;
+}
+#app .bch-logo {
+  background: #0052FF !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#app .bch-logo i,
+#app .bch-logo span {
+  color: #FFFFFF !important;
+}
+#app .bch-card-footer,
+#app .bch-feat,
+#app .bch-meta-row,
+#app .bch-wr-addr {
+  background: #F4F8FF !important;
+  background-image: none !important;
+  border-color: #C5D7FF !important;
+}
+#app .attr-bar-fill.up { background: #0052FF !important; }
+#app .attr-bar-fill.down { background: #0A0B0D !important; }
+#app .copy-engine-live .ceg-icon,
+#app .ceg-badge.live,
+#app .llc-green,
+#app .fomo-live {
+  background: #E7F0FF !important;
+  color: #0052FF !important;
+}
+#app .btn-glow,
+#app .btn-primary {
+  background: #0052FF !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html[data-mode="dark"] #app .ai-layer-card,
+html[data-mode="dark"] #app .bch-card,
+html[data-mode="dark"] #app .bch-stat,
+html[data-mode="dark"] #app .port-kpi-item,
+html[data-mode="dark"] #app .pki-cyan,
+html[data-mode="dark"] #app .pki-green,
+html[data-mode="dark"] #app .pki-purple,
+html[data-mode="dark"] #app .pki-orange,
+html[data-mode="dark"] #app .pki-red,
+html[data-mode="dark"] #app .mkt-tab,
+html[data-mode="dark"] #app .market-info-banner,
+html[data-mode="dark"] #app .filter-bar,
+html[data-mode="dark"] #app .bch-filter-bar,
+html[data-mode="dark"] #app .order-book-card,
+html[data-mode="dark"] #app .terminal-chart-card,
+html[data-mode="dark"] #app .order-form-card,
+html[data-mode="dark"] #app .kpi-card,
+html[data-mode="dark"] #app .glass-card,
+html[data-mode="dark"] #app .bch-how-it-works,
+html[data-mode="dark"] #app .bch-disclaimer,
+html[data-mode="dark"] #app .status-pill,
+html[data-mode="dark"] #app .status-pill.green,
+html[data-mode="dark"] #app .status-pill.red {
+  background: #D9E8FF !important;
+  background-image: none !important;
+  border-color: #8FB4FF !important;
+  color: #0A0B0D !important;
+  box-shadow: none !important;
+}
+html[data-mode="dark"] #app .up,
+html[data-mode="dark"] #app .mpb-chg.up,
+html[data-mode="dark"] #app .ticker-item.up span,
+html[data-mode="dark"] #app .main-change-hdr.up,
+html[data-mode="dark"] #app .terminal-live-chg.up,
+html[data-mode="dark"] #app .cs-val.up {
+  color: #0052FF !important;
+}
+html[data-mode="dark"] #app .down,
+html[data-mode="dark"] #app .mpb-chg.down,
+html[data-mode="dark"] #app .ticker-item.down span,
+html[data-mode="dark"] #app .main-change-hdr.down,
+html[data-mode="dark"] #app .terminal-live-chg.down,
+html[data-mode="dark"] #app .cs-val.down,
+html[data-mode="dark"] #app .ob-row.ask .ob-price,
+html[data-mode="dark"] #app .ob-row.bid .ob-price {
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .alc-title,
+html[data-mode="dark"] #app .bch-name,
+html[data-mode="dark"] #app .bch-stat-val,
+html[data-mode="dark"] #app .pki-value,
+html[data-mode="dark"] #app .pki-label,
+html[data-mode="dark"] #app .terminal-live-price,
+html[data-mode="dark"] #app .ch-title,
+html[data-mode="dark"] #app .indicator-row,
+html[data-mode="dark"] #app .bch-meta-val,
+html[data-mode="dark"] #app .bch-hiw-title,
+html[data-mode="dark"] #app .bch-step-text b,
+html[data-mode="dark"] #app .mkt-tab:not(.active),
+html[data-mode="dark"] #app .mkt-tab:not(.active) .mkt-name {
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .sh-title,
+html[data-mode="dark"] #app .brand-main {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .sh-breadcrumb,
+html[data-mode="dark"] #app .alc-subtitle,
+html[data-mode="dark"] #app .bch-tagline,
+html[data-mode="dark"] #app .bch-stat-lbl {
+  color: #3D4A63 !important;
+}
+html[data-mode="dark"] #app .btn-sell {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border-color: #0A0B0D !important;
+}
+html[data-mode="dark"] #market-pulse-bar,
+html[data-mode="dark"] #app .market-pulse-bar {
+  background: #141519 !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #app .mpb-sym,
+html[data-mode="dark"] #app .mpb-price,
+html[data-mode="dark"] #app .ticker-item,
+html[data-mode="dark"] #app .ticker-item b {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .mpb-chg.up,
+html[data-mode="dark"] #app .ticker-item.up span {
+  color: #8FB4FF !important;
+}
+html[data-mode="dark"] #app .mpb-chg.down,
+html[data-mode="dark"] #app .ticker-item.down span {
+  color: #FFFFFF !important;
+}
+
+#login-screen .vault-stage {
+  width: min(100%, 560px) !important;
+  padding: 28px 86px 68px !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+#login-screen .vault-glow {
+  display: block !important;
+  inset: 18% 16% 16%;
+  background: radial-gradient(circle at 50% 40%, rgba(0, 82, 255, 0.28), transparent 70%);
+  filter: blur(28px);
+  transform: none !important;
+  animation: vault-live-glow 4.8s ease-in-out infinite;
+}
+#login-screen .vault-shine {
+  display: block !important;
+  animation: vault-sheen 7s ease-in-out infinite !important;
+}
+#login-screen .vault-brand i {
+  animation: vault-live-dot 1.8s ease-out infinite;
+}
+#login-screen .vault-phone,
+#login-screen .desk-vault-slab {
+  margin: 8px auto 12px !important;
+  width: 100%;
+  max-width: 388px;
+}
+#login-screen .vault-coin {
+  z-index: 8;
+  animation: coin-float-live 4.8s ease-in-out infinite !important;
+}
+#login-screen .vault-coin-btc {
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+#login-screen .vault-coin-eth {
+  top: 46% !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  animation-delay: -1.6s;
+}
+#login-screen .vault-coin-usd {
+  top: auto !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: 0 !important;
+  animation-delay: -3.2s;
+}
+@keyframes coin-float-live {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+@keyframes vault-live-glow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+@keyframes vault-live-dot {
+  0% { box-shadow: inset 0 0 0 5px #0052FF, 0 0 0 0 rgba(0, 82, 255, 0.45); }
+  70% { box-shadow: inset 0 0 0 5px #0052FF, 0 0 0 8px rgba(0, 82, 255, 0); }
+  100% { box-shadow: inset 0 0 0 5px #0052FF, 0 0 0 0 rgba(0, 82, 255, 0); }
+}
+@media (max-width: 979px) {
+  #login-screen .vault-stage {
+    width: min(100%, 520px) !important;
+    padding: 24px 72px 64px !important;
+  }
+}
+@media (max-width: 767px) {
+  #login-screen .vault-stage {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 68px 8px 68px !important;
+  }
+  #login-screen .vault-phone,
+  #login-screen .desk-vault-slab {
+    max-width: none;
+    margin: 0 auto !important;
+  }
+  #login-screen .vault-coin {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  #login-screen .vault-coin-btc {
+    top: 6px !important;
+    left: 8px !important;
+    right: auto !important;
+  }
+  #login-screen .vault-coin-eth {
+    top: 6px !important;
+    right: 8px !important;
+    left: auto !important;
+  }
+  #login-screen .vault-coin-usd {
+    top: auto !important;
+    bottom: 6px !important;
+    left: 50% !important;
+    right: auto !important;
+    margin-left: -26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #login-screen .vault-coin,
+  #login-screen .vault-shine,
+  #login-screen .vault-glow,
+  #login-screen .vault-brand i {
+    animation: none !important;
+  }
+}
+
+/* Light-blue cards keep ink text in both modes. Status stays in words, marks, and signed figures. */
+#app table td b,
+#app table td small,
+#app .market-table td b,
+#app .holdings-table td b,
+#app .sec-val,
+#app .dcl-value,
+#app .kpi-value,
+#app .mib-text,
+#app .market-info-banner b,
+#app .order-form-card label,
+#app .tf-btn:not(.active),
+#app .ot-btn:not(.active),
+#app .filter-btn:not(.active),
+#app .bch-filter:not(.active),
+#desk-account .desk-panel-head h3,
+#desk-account .desk-calc label,
+#desk-account .desk-invest dt,
+#desk-account .desk-account-note,
+#desk-account .desk-empty,
+#desk-account .desk-invest-remain {
+  color: #0A0B0D !important;
+  opacity: 1 !important;
+}
+#app table td small,
+#app .market-table td small {
+  color: #3D4A63 !important;
+}
+html[data-mode="dark"] #desk-account .desk-panel-head h3,
+html[data-mode="dark"] #desk-account .desk-invest h3,
+html[data-mode="dark"] #desk-account .desk-invest-amount,
+html[data-mode="dark"] #desk-account .desk-invest dd,
+html[data-mode="dark"] #desk-account .desk-calc label,
+html[data-mode="dark"] #desk-account .desk-invest dt,
+html[data-mode="dark"] #desk-account .desk-account-note,
+html[data-mode="dark"] #desk-account .desk-empty,
+html[data-mode="dark"] #desk-account .desk-invest-remain,
+html[data-mode="dark"] #app table td b,
+html[data-mode="dark"] #app table td small,
+html[data-mode="dark"] #app .sec-val,
+html[data-mode="dark"] #app .dcl-value,
+html[data-mode="dark"] #app .kpi-value {
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app table td small {
+  color: #3D4A63 !important;
+}
+#app .market-search-input,
+#app .market-search-wrap,
+#app .filter-bar input,
+#app .order-form-card input,
+#app .order-form-card select,
+#desk-account .desk-calc input,
+#desk-account .desk-calc select {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border-color: #C5D7FF !important;
+}
+#app .market-search-wrap {
+  border: 1px solid #C5D7FF !important;
+}
+#app .sig-dir-badge.buy,
+#app .sig-dir-badge.long,
+#app .sec-status,
+#app .sec-status.green {
+  background: #E7F0FF !important;
+  color: #0052FF !important;
+  border-color: #C5D7FF !important;
+}
+#app .sig-dir-badge.sell,
+#app .sig-dir-badge.short {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #0A0B0D !important;
+}
+#app .bch-wr-coin,
+#app .bch-wr-coin.btc {
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .sh-breadcrumb {
+  color: #C5CAD3 !important;
+}
+html:not([data-mode="dark"]) #app .sh-breadcrumb {
+  color: #5B616E !important;
+}
+html[data-mode="dark"] #app .market-search-input,
+html[data-mode="dark"] #app .filter-bar input,
+html[data-mode="dark"] #app .order-form-card input,
+html[data-mode="dark"] #app .order-form-card select,
+html[data-mode="dark"] #app .glass-card input,
+html[data-mode="dark"] #app .glass-card select,
+html[data-mode="dark"] #desk-account .desk-calc input,
+html[data-mode="dark"] #desk-account .desk-calc select {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border-color: #C5D7FF !important;
+}

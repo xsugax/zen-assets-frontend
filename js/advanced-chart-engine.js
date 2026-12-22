@@ -20,21 +20,21 @@ const AdvancedChartEngine = (() => {
   // ── Professional Color Scheme ────────────────────────────
   const THEME = {
     bg: {
-      chart: '#0b0f1a',
-      panel: '#10141e',
-      hover: '#161c28',
+      chart: '#F4F8FF',
+      panel: '#E7F0FF',
+      hover: '#D9E8FF',
     },
     candle: {
-      up:   { body: '#2ebd85', wick: '#2ebd85', border: '#2ebd85' }, // Binance green
-      down: { body: '#f6465d', wick: '#f6465d', border: '#f6465d' }, // Binance red
+      up:   { body: '#0052FF', wick: '#0052FF', border: '#0052FF' },
+      down: { body: '#0A0B0D', wick: '#0A0B0D', border: '#0A0B0D' },
     },
     volume: {
-      up:   'rgba(46,189,133,0.35)',
-      down: 'rgba(246,70,93,0.35)',
+      up:   'rgba(0,82,255,0.35)',
+      down: 'rgba(10,11,13,0.35)',
     },
     grid: {
-      main: 'rgba(255,255,255,0.055)',
-      sub:  'rgba(255,255,255,0.025)',
+      main: 'rgba(10,11,13,0.08)',
+      sub:  'rgba(10,11,13,0.04)',
     },
     text: {
       primary:   '#e8edf5',
@@ -48,11 +48,11 @@ const AdvancedChartEngine = (() => {
       ema:   '#8eb4ff',
       bb:    'rgba(139,152,173,0.3)',
       rsi:   '#3d7eff',
-      macd:  { line: '#2ebd85', signal: '#f6465d', hist: '#8b98ad' },
+      macd:  { line: '#0052FF', signal: '#0A0B0D', hist: '#8b98ad' },
     },
     levels: {
-      support:    'rgba(46,189,133,0.55)',
-      resistance: 'rgba(246,70,93,0.55)',
+      support:    'rgba(0,82,255,0.55)',
+      resistance: 'rgba(10,11,13,0.55)',
       fibonacci:  'rgba(61,126,255,0.3)',
     },
   };
@@ -95,34 +95,34 @@ const AdvancedChartEngine = (() => {
       width:  container.clientWidth  || container.offsetWidth  || 800,
       height: container.clientHeight || container.offsetHeight || 520,
       layout: {
-        background: { color: '#0b0e11' },
-        textColor:  '#848e9c',
+        background: { color: '#F4F8FF' },
+        textColor:  '#5B616E',
         fontSize:   11,
         fontFamily: "'Inter', -apple-system, sans-serif",
       },
       grid: {
         vertLines: { visible: false },
-        horzLines: { color: 'rgba(255,255,255,0.04)', style: LightweightCharts.LineStyle.Solid },
+        horzLines: { color: 'rgba(10,11,13,0.08)', style: LightweightCharts.LineStyle.Solid },
       },
       crosshair: {
         mode: LightweightCharts.CrosshairMode.Normal,
         vertLine: {
-          color:                'rgba(255,255,255,0.25)',
+          color:                'rgba(10,11,13,0.25)',
           width:                1,
           style:                LightweightCharts.LineStyle.Dashed,
-          labelBackgroundColor: '#1e2329',
+          labelBackgroundColor: '#0052FF',
         },
         horzLine: {
-          color:                'rgba(255,255,255,0.25)',
+          color:                'rgba(10,11,13,0.25)',
           width:                1,
           style:                LightweightCharts.LineStyle.Dashed,
-          labelBackgroundColor: '#1e2329',
+          labelBackgroundColor: '#0052FF',
         },
       },
       timeScale: {
         timeVisible:    true,
         secondsVisible: timeframe === '1m',
-        borderColor:    'rgba(255,255,255,0.06)',
+        borderColor:    'rgba(10,11,13,0.12)',
         rightOffset:    5,
         barSpacing:     timeframe === '1m' ? 8 : timeframe === '1d' || timeframe === '1D' ? 14 : 11,
         minBarSpacing:  4,
@@ -130,7 +130,7 @@ const AdvancedChartEngine = (() => {
         fixRightEdge:   true,
       },
       rightPriceScale: {
-        borderColor:  'rgba(255,255,255,0.06)',
+        borderColor:  'rgba(10,11,13,0.12)',
         scaleMargins: { top: 0.05, bottom: 0.18 },
         autoScale:    true,
         alignLabels:  true,
@@ -150,18 +150,18 @@ const AdvancedChartEngine = (() => {
 
     // Candlestick series — Binance-exact colors and style
     const candleSeries = chart.addCandlestickSeries({
-      upColor:          '#2ebd85',
-      downColor:        '#f6465d',
-      borderUpColor:    '#2ebd85',
-      borderDownColor:  '#f6465d',
-      wickUpColor:      '#2ebd85',
-      wickDownColor:    '#f6465d',
+      upColor:          '#0052FF',
+      downColor:        '#0A0B0D',
+      borderUpColor:    '#0052FF',
+      borderDownColor:  '#0A0B0D',
+      wickUpColor:      '#0052FF',
+      wickDownColor:    '#0A0B0D',
       borderVisible:    false,
       wickVisible:      true,
       priceLineVisible: true,
       priceLineWidth:   1,
       priceLineStyle:   LightweightCharts.LineStyle.Solid,
-      priceLineColor:   'rgba(255,255,255,0.25)',
+      priceLineColor:   '#0052FF',
       lastValueVisible: true,
     });
 
@@ -178,7 +178,7 @@ const AdvancedChartEngine = (() => {
 
     // Only MA7 + MA25 visible by default (Binance standard)
     const ma20Series = chart.addLineSeries({
-      color:            'rgba(240,185,11,0.85)',
+      color:            'rgba(0,82,255,0.85)',
       lineWidth:        1,
       title:            'MA7',
       priceLineVisible: false,
@@ -186,7 +186,7 @@ const AdvancedChartEngine = (() => {
     });
 
     const ma50Series = chart.addLineSeries({
-      color:            'rgba(234,57,67,0.80)',
+      color:            'rgba(10,11,13,0.80)',
       lineWidth:        1,
       title:            'MA25',
       priceLineVisible: false,
@@ -981,8 +981,8 @@ const AdvancedChartEngine = (() => {
         ? (isBuy ? 'belowBar' : 'aboveBar')
         : (trade.pnl >= 0 ? 'aboveBar' : 'belowBar'),
       color: isEntry
-        ? (isBuy ? '#2ebd85' : '#f6465d')
-        : (trade.pnl >= 0 ? '#2ebd85' : '#f6465d'),
+        ? (isBuy ? '#0052FF' : '#0A0B0D')
+        : (trade.pnl >= 0 ? '#0052FF' : '#0A0B0D'),
       shape: isEntry
         ? (isBuy ? 'arrowUp' : 'arrowDown')
         : 'circle',

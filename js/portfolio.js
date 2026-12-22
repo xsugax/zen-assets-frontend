@@ -195,13 +195,13 @@ const Portfolio = (() => {
     score = Math.max(0, Math.min(100, Math.round(score)));
 
     let grade, color, label;
-    if      (score >= 92) { grade = 'A+'; color = '#00ff88'; label = 'Exceptional'; }
-    else if (score >= 84) { grade = 'A';  color = '#00ff88'; label = 'Excellent'; }
-    else if (score >= 76) { grade = 'B+'; color = '#00d4ff'; label = 'Very Good'; }
-    else if (score >= 68) { grade = 'B';  color = '#00d4ff'; label = 'Good'; }
-    else if (score >= 55) { grade = 'C+'; color = '#f59e0b'; label = 'Fair'; }
-    else if (score >= 40) { grade = 'C';  color = '#f59e0b'; label = 'Needs Work'; }
-    else                  { grade = 'D';  color = '#ff4757'; label = 'At Risk'; }
+    if      (score >= 92) { grade = 'A+'; color = '#0052FF'; label = 'Exceptional'; }
+    else if (score >= 84) { grade = 'A';  color = '#0052FF'; label = 'Excellent'; }
+    else if (score >= 76) { grade = 'B+'; color = '#3D7EFF'; label = 'Very Good'; }
+    else if (score >= 68) { grade = 'B';  color = '#3D7EFF'; label = 'Good'; }
+    else if (score >= 55) { grade = 'C+'; color = '#0A0B0D'; label = 'Fair'; }
+    else if (score >= 40) { grade = 'C';  color = '#0A0B0D'; label = 'Needs Work'; }
+    else                  { grade = 'D';  color = '#0A0B0D'; label = 'At Risk'; }
 
     return { score, grade, color, label };
   }

@@ -18,43 +18,40 @@ function wrapHtml(title, bodyContent) {
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${_esc(title)}</title>
 </head>
-<body style="margin:0;padding:0;background:#06080e;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#06080e;">
+<body style="margin:0;padding:0;background:#F7F7F7;font-family:Inter,Arial,Helvetica,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F7F7;">
 <tr><td align="center" style="padding:32px 16px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0d1117;border-radius:12px;border:1px solid rgba(212,165,116,0.15);overflow:hidden;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:22px;border:1px solid #C5D7FF;overflow:hidden;">
 
   <!-- Header -->
-  <tr><td style="background:linear-gradient(135deg,#0a0e16 0%,#141c2b 100%);padding:32px 40px;border-bottom:2px solid #d4a574;">
+  <tr><td style="background:linear-gradient(165deg,#071433,#0052FF 46%,#02102C);padding:32px 40px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
     <tr>
       <td>
-        <div style="font-size:24px;font-weight:800;color:#d4a574;letter-spacing:3px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">ZEN ASSETS</div>
-        <div style="font-size:11px;color:#8b95a5;letter-spacing:2px;margin-top:4px;text-transform:uppercase;">Sovereign Capital Intelligence</div>
+        <div style="font-size:22px;font-weight:600;color:#FFFFFF;letter-spacing:0.04em;font-family:Inter,Arial,Helvetica,sans-serif;">ZEN ASSETS</div>
+        <div style="font-size:12px;color:#D6E4FF;letter-spacing:0.04em;margin-top:4px;">Private account</div>
       </td>
       <td align="right" style="vertical-align:middle;">
-        <div style="width:40px;height:40px;background:linear-gradient(135deg,#d4a574,#b8956a);border-radius:50%;text-align:center;line-height:40px;font-size:18px;">&#9830;</div>
+        <div style="width:40px;height:40px;background:#FFFFFF;border-radius:50%;text-align:center;line-height:40px;font-size:16px;color:#0052FF;font-weight:700;">Z</div>
       </td>
     </tr>
     </table>
   </td></tr>
 
   <!-- Body -->
-  <tr><td style="padding:36px 40px;">
+  <tr><td style="padding:36px 40px;color:#0A0B0D;">
     ${bodyContent}
   </td></tr>
 
   <!-- Footer -->
-  <tr><td style="background:#080b12;padding:24px 40px;border-top:1px solid rgba(212,165,116,0.1);">
+  <tr><td style="background:#E7F0FF;padding:24px 40px;border-top:1px solid #C5D7FF;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
     <tr><td>
-      <p style="margin:0 0 8px;font-size:12px;color:#8b95a5;line-height:1.5;">
-        This email was sent by ZEN ASSETS — autonomous capital intelligence platform.
+      <p style="margin:0 0 8px;font-size:12px;color:#5B616E;line-height:1.5;">
+        This notice was sent for one account only. ZEN ASSETS will never ask for your password by email.
       </p>
-      <p style="margin:0 0 8px;font-size:11px;color:#5a6373;line-height:1.5;">
-        Edinburgh &bull; London &bull; New York &bull; Hong Kong &bull; Shanghai
-      </p>
-      <p style="margin:0;font-size:11px;color:#5a6373;">
-        &copy; 2024–2026 ZEN ASSETS. All rights reserved.
+      <p style="margin:0;font-size:12px;color:#0052FF;">
+        zenassets.tech
       </p>
     </td></tr>
     </table>
@@ -69,16 +66,16 @@ function wrapHtml(title, bodyContent) {
 
 // ── Helper: gold stat box ─────────────────────────────────
 function statBox(label, value, color) {
-  const c = color || '#ffffff';
-  return `<td style="padding:12px 16px;background:rgba(212,165,116,0.06);border-radius:8px;border:1px solid rgba(212,165,116,0.1);text-align:center;">
-    <div style="font-size:11px;color:#8b95a5;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">${_esc(label)}</div>
-    <div style="font-size:20px;font-weight:800;color:${c};">${_esc(value)}</div>
+  const c = color || '#0A0B0D';
+  return `<td style="padding:12px 16px;background:#E7F0FF;border-radius:16px;border:1px solid #C5D7FF;text-align:center;">
+    <div style="font-size:11px;color:#5B616E;letter-spacing:0.04em;margin-bottom:4px;">${_esc(label)}</div>
+    <div style="font-size:20px;font-weight:700;color:${c === '#ffffff' || c === '#fff' ? '#0A0B0D' : c};">${_esc(value)}</div>
   </td>`;
 }
 
 // ── Helper: divider ───────────────────────────────────────
 function divider() {
-  return '<tr><td style="padding:16px 0;"><hr style="border:none;border-top:1px solid rgba(212,165,116,0.1);margin:0;"/></td></tr>';
+  return '<tr><td style="padding:16px 0;"><hr style="border:none;border-top:1px solid #C5D7FF;margin:0;"/></td></tr>';
 }
 
 // ── HTML-escape ───────────────────────────────────────────

@@ -11,7 +11,7 @@ const ChartEngine = (() => {
   // ── Theme Tokens ─────────────────────────────────────────
   const C = {
     gold:   '#3d7eff', amber: '#245fd6', slate: '#64748b',
-    green:  '#5fb38e', red:   '#d65d5d',  teal:  '#4a9ca6',
+    green:  '#0052FF', red:   '#0A0B0D',  teal:  '#4a9ca6',
     bg:     '#151a24', grid:  'rgba(255,255,255,0.03)',
     text:   'rgba(139,152,173,0.6)',
   };
@@ -42,8 +42,8 @@ const ChartEngine = (() => {
   }
   function greenGrad(ctx, h = 200) {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgba(95,179,142,0.18)');
-    g.addColorStop(1, 'rgba(95,179,142,0.01)');
+    g.addColorStop(0, 'rgba(0,82,255,0.18)');
+    g.addColorStop(1, 'rgba(0,82,255,0.01)');
     return g;
   }
   function tealGrad(ctx, h = 200) {
@@ -98,8 +98,8 @@ const ChartEngine = (() => {
       data: {
         datasets: [{
           data: [bullPct, bear],
-          backgroundColor: [`rgba(0,255,136,0.75)`, `rgba(255,71,87,0.5)`],
-          borderColor: [`rgba(0,255,136,0.4)`, `rgba(255,71,87,0.25)`],
+          backgroundColor: [`rgba(0,82,255,0.8)`, `rgba(10,11,13,0.45)`],
+          borderColor: [`rgba(0,82,255,0.4)`, `rgba(10,11,13,0.25)`],
           borderWidth: 1,
           hoverOffset: 4,
         }],
@@ -117,7 +117,7 @@ const ChartEngine = (() => {
   function createAllocationChart(canvasId, allocData) {
     destroy(canvasId);
     const ctx = getCtx(canvasId); if (!ctx) return;
-    const COLORS = ['rgba(0,212,255,0.8)', 'rgba(0,255,136,0.75)', 'rgba(139,92,246,0.8)', 'rgba(245,158,11,0.8)', 'rgba(255,71,87,0.7)', 'rgba(236,72,153,0.7)', 'rgba(255,215,0,0.7)'];
+    const COLORS = ['rgba(0,82,255,0.85)', 'rgba(61,126,255,0.8)', 'rgba(10,11,13,0.7)', 'rgba(91,97,110,0.75)', 'rgba(0,62,204,0.8)', 'rgba(143,180,255,0.9)', 'rgba(7,20,51,0.75)'];
     charts[canvasId] = new Chart(ctx, {
       type: 'doughnut',
       data: {
@@ -162,8 +162,8 @@ const ChartEngine = (() => {
         labels,
         datasets: [
           { data: rsiData, borderColor: C.purple, borderWidth: 1.5, fill: false, tension: 0.3, pointRadius: 0 },
-          { data: rsiData.map(() => 70), borderColor: 'rgba(255,71,87,0.3)', borderWidth: 1, fill: false, pointRadius: 0, borderDash: [4,4] },
-          { data: rsiData.map(() => 30), borderColor: 'rgba(0,255,136,0.3)', borderWidth: 1, fill: false, pointRadius: 0, borderDash: [4,4] },
+          { data: rsiData.map(() => 70), borderColor: 'rgba(10,11,13,0.35)', borderWidth: 1, fill: false, pointRadius: 0, borderDash: [4,4] },
+          { data: rsiData.map(() => 30), borderColor: 'rgba(0,82,255,0.35)', borderWidth: 1, fill: false, pointRadius: 0, borderDash: [4,4] },
         ],
       },
       options: opt,
@@ -176,7 +176,7 @@ const ChartEngine = (() => {
     destroy(canvasId);
     const ctx = getCtx(canvasId); if (!ctx) return;
     const labels = macdLine.map((_, i) => '');
-    const BAR_COLORS = histData.map(v => v >= 0 ? 'rgba(0,255,136,0.6)' : 'rgba(255,71,87,0.6)');
+    const BAR_COLORS = histData.map(v => v >= 0 ? 'rgba(0,82,255,0.6)' : 'rgba(10,11,13,0.55)');
     const opt = baseOpts();
     charts[canvasId] = new Chart(ctx, {
       type: 'bar',
@@ -222,7 +222,7 @@ const ChartEngine = (() => {
   function createVolumeChart(canvasId, volData) {
     destroy(canvasId);
     const ctx = getCtx(canvasId); if (!ctx) return;
-    const COLORS = volData.map(v => v.up ? 'rgba(0,255,136,0.6)' : 'rgba(255,71,87,0.6)');
+    const COLORS = volData.map(v => v.up ? 'rgba(0,82,255,0.55)' : 'rgba(10,11,13,0.45)');
     const opt = baseOpts();
     charts[canvasId] = new Chart(ctx, {
       type: 'bar',
@@ -279,7 +279,7 @@ const ChartEngine = (() => {
       labels.forEach((cLbl, c) => {
         const v = matrix[r][c];
         const alpha = Math.abs(v);
-        ctx.fillStyle = v > 0 ? `rgba(0,255,136,${alpha*.8})` : `rgba(255,71,87,${alpha*.8})`;
+        ctx.fillStyle = v > 0 ? `rgba(0,82,255,${alpha*.7})` : `rgba(10,11,13,${alpha*.55})`;
         ctx.fillRect(c * sz, r * sz, sz - 1, sz - 1);
         ctx.fillStyle = '#c8d6ef';
         ctx.font = `bold ${sz * 0.25}px JetBrains Mono`;
@@ -388,12 +388,12 @@ const ChartEngine = (() => {
 
     // Add candlestick series
     const candleSeries = chart.addCandlestickSeries({
-      upColor: '#5fb38e',
-      downColor: '#d65d5d',
-      borderUpColor: '#5fb38e',
-      borderDownColor: '#d65d5d',
-      wickUpColor: '#5fb38e',
-      wickDownColor: '#d65d5d',
+      upColor: '#0052FF',
+      downColor: '#0A0B0D',
+      borderUpColor: '#0052FF',
+      borderDownColor: '#0A0B0D',
+      wickUpColor: '#0052FF',
+      wickDownColor: '#0A0B0D',
       borderVisible: true,
       wickVisible: true,
     });

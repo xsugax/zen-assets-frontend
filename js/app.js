@@ -1197,7 +1197,7 @@ const App = (() => {
       const a = MarketData.getAsset(c.id);
       const pct = a ? a.pct24h : 0;
       const cls = pct >= 0 ? 'up' : 'down';
-      return `<div class="asset-class-card" onclick="App.navigatePublic('markets')"><i class="fa-solid ${c.icon} ${cls}" style="color:${pct>=0?'#00ff88':'#ff4757'}"></i><span class="ac-name">${c.label}</span><span class="ac-change ${cls}">${signPnl(pct)}${pct.toFixed(2)}%</span></div>`;
+      return `<div class="asset-class-card" onclick="App.navigatePublic('markets')"><i class="fa-solid ${c.icon} ${cls}" style="color:${pct>=0?'#0052FF':'#0A0B0D'}"></i><span class="ac-name">${c.label}</span><span class="ac-change ${cls}">${signPnl(pct)}${pct.toFixed(2)}%</span></div>`;
     }).join('');
   }
 
@@ -1287,7 +1287,7 @@ const App = (() => {
     setText('ai-confidence-value', `${Math.round(val)}%`);
     const innerRing = document.querySelector('.ai-orb-ring.inner');
     if (innerRing) {
-      const color = val > 75 ? '#00ff88' : val > 60 ? '#f59e0b' : '#ff4757';
+      const color = val > 75 ? '#0052FF' : val > 60 ? '#3D7EFF' : '#0A0B0D';
       innerRing.style.borderColor = color;
     }
   }
@@ -1323,7 +1323,7 @@ const App = (() => {
     setTimeout(() => {
       assets.forEach(a => {
         const hist = MarketData.getPriceHistory(a.id, 30);
-        ChartEngine.createSparkline(`spark-${a.id}`, hist, a.pct24h >= 0 ? '#00ff88' : '#ff4757');
+        ChartEngine.createSparkline(`spark-${a.id}`, hist, a.pct24h >= 0 ? '#0052FF' : '#0A0B0D');
       });
     }, 80);
 
@@ -1525,7 +1525,7 @@ const App = (() => {
           <td class="mono">$${fmt(h.value, 0)}</td>
           <td class="mono ${pnlCls}">${signPnl(h.pnl)}$${fmt(Math.abs(h.pnl), 0)} (${signPnl(parseFloat(h.pct))}${h.pct}%)</td>
           <td class="mono ${pct24Cls}">${signPnl(h.pct24h)}${h.pct24h.toFixed(2)}%</td>
-          <td><span class="ai-score" style="color:${h.aiScore>75?'#00ff88':h.aiScore>55?'#f59e0b':'#ff4757'}">${h.aiScore}</span></td>
+          <td><span class="ai-score" style="color:${h.aiScore>75?'#0052FF':h.aiScore>55?'#3D7EFF':'#0A0B0D'}">${h.aiScore}</span></td>
           <td><span class="risk-badge ${h.risk}">${h.risk.toUpperCase()}</span></td>
         </tr>`;
       }).join('');
@@ -1542,8 +1542,8 @@ const App = (() => {
     const hmap = $('risk-heatmap'); if (hmap) {
       const cells = Portfolio.riskHeatmap();
       hmap.innerHTML = cells.map(c => {
-        const color = c.risk === 'high' ? '#ff4757' : c.risk === 'med' ? '#f59e0b' : '#00ff88';
-        const bg    = c.risk === 'high' ? 'rgba(255,71,87,.06)' : c.risk === 'med' ? 'rgba(245,158,11,.06)' : 'rgba(0,255,136,.06)';
+        const color = c.risk === 'high' ? '#0A0B0D' : c.risk === 'med' ? '#0052FF' : '#3D7EFF';
+        const bg    = c.risk === 'high' ? 'rgba(10,11,13,.06)' : c.risk === 'med' ? 'rgba(0,82,255,.08)' : 'rgba(61,126,255,.08)';
         return `<div class="risk-cell" style="border-color:${color}40;background:${bg}"><span>${c.sym}</span><span style="color:${color}">${c.risk.toUpperCase()}</span></div>`;
       }).join('');
     }
@@ -1646,11 +1646,11 @@ const App = (() => {
 
     container.innerHTML = positions.map(p => {
       const pnlCls = clsPnl(p.pnl);
-      const sideColor = p.side === 'long' ? 'var(--feel-up, #2ebd85)' : 'var(--feel-down, #7a8fa8)';
+      const sideColor = p.side === 'long' ? '#0052FF' : '#0A0B0D';
       const mktBadge = p.market ? `<span class="pos-market-badge mkt-${p.market}">${p.market}</span>` : '';
       return `<div class="position-row">
         ${mktBadge}<span class="pos-symbol">${p.sym}</span>
-        <span class="sig-dir-badge ${p.side === 'long' ? 'buy' : 'sell'}" style="background:${p.side==='long'?'rgba(0,255,136,.12)':'rgba(255,71,87,.12)'};color:${sideColor}">${p.side.toUpperCase()}</span>
+        <span class="sig-dir-badge ${p.side === 'long' ? 'buy' : 'sell'}" style="background:${p.side==='long'?'#E7F0FF':'#FFFFFF'};color:${sideColor}">${p.side.toUpperCase()}</span>
         <span class="pos-qty">${p.qty}</span>
         <span class="pos-entry">@$${fmtPx(p.entry)}</span>
         <span class="pos-cur">$${fmtPx(p.cur)}</span>
@@ -2103,8 +2103,8 @@ const App = (() => {
     const head = `<tr><th></th>${syms.map(s=>`<th>${s}</th>`).join('')}</tr>`;
     const rows = syms.map((r, ri) => `<tr><th>${r}</th>${syms.map((c, ci) => {
       const v = matrix[ri][ci];
-      const bg = v > 0.5 ? `rgba(0,255,136,${v*.5})` : v < -0.3 ? `rgba(255,71,87,${Math.abs(v)*.5})` : 'rgba(255,255,255,.04)';
-      const color = v >= 0 ? '#00ff88' : '#ff4757';
+      const bg = v > 0.5 ? `rgba(0,82,255,${v*.35})` : v < -0.3 ? `rgba(10,11,13,${Math.abs(v)*.18})` : 'rgba(231,240,255,.8)';
+      const color = v >= 0 ? '#0052FF' : '#0A0B0D';
       return `<td style="background:${bg};color:${v===1?'#fff':color}">${v.toFixed(2)}</td>`;
     }).join('')}</tr>`).join('');
     container.innerHTML = `<table class="corr-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
@@ -2146,7 +2146,7 @@ const App = (() => {
     grid.innerHTML = sigs.length === 0
       ? `<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:#4a6080"><i class="fa fa-satellite-dish" style="font-size:28px;opacity:.3;display:block;margin-bottom:12px"></i>No signals match current filters<br><small style="opacity:.5">Try lowering the confidence threshold or changing the filter</small></div>`
       : sigs.map(s => {
-      const confColor = s.conf > 85 ? '#00ff88' : s.conf > 70 ? '#f59e0b' : '#ff4757';
+      const confColor = s.conf > 85 ? '#0052FF' : s.conf > 70 ? '#3D7EFF' : '#0A0B0D';
       const confPct   = s.conf + '%';
       return `<div class="signal-card ${s.dir}">
         <div class="sc-top">
@@ -2272,7 +2272,7 @@ const App = (() => {
         <td class="mono ${action==='BUY'?'up':'down'}">${amt}</td>
         <td class="mono hash-short" style="font-size:10px;color:#00d4ff">${l.hash}</td>
         <td class="mono" style="font-size:10px;color:#4a6070">${block.toLocaleString()}</td>
-        <td><span class="badge-verified" style="color:#00ff88;font-size:10px">✓ CONF</span></td>
+        <td><span class="badge-verified" style="color:#0052FF;font-size:10px">✓ CONF</span></td>
       </tr>`;
     }).join('');
 
@@ -2431,8 +2431,8 @@ const App = (() => {
         const bearPct = 100 - fg2.value;
         const neutPct = Math.round(50 - Math.abs(fg2.value - 50) * 0.5);
         sentBrkEl.innerHTML =
-          mkBar('Bullish', bullPct, '#2ebd85') +
-          mkBar('Bearish', bearPct, '#f6465d') +
+          mkBar('Bullish', bullPct, '#0052FF') +
+          mkBar('Bearish', bearPct, '#0A0B0D') +
           mkBar('Neutral', neutPct, '#f0a500');
       }
     }
@@ -2467,7 +2467,7 @@ const App = (() => {
         const top = sigs.slice(0, 10);
         alertList.innerHTML = top.length > 0
           ? top.map(s => {
-              const clr  = s.dir === 'buy' ? '#2ebd85' : '#f6465d';
+              const clr  = s.dir === 'buy' ? '#0052FF' : '#0A0B0D';
               const icon = s.dir === 'buy' ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down';
               return `<div class="np-item unread">` +
                 `<div class="np-icon" style="background:${clr}1a;color:${clr}"><i class="fa ${icon}"></i></div>` +
@@ -3168,7 +3168,7 @@ const App = (() => {
         dx: (Math.random() - 0.5) * 0.4,
         dy: (Math.random() - 0.5) * 0.3,
         a: Math.random() * 0.5 + 0.1,
-        color: Math.random() > 0.6 ? 'rgba(61,126,255,' : 'rgba(0,255,136,'
+        color: Math.random() > 0.6 ? 'rgba(61,126,255,' : 'rgba(0,82,255,'
       });
     }
 
