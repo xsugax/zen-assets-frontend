@@ -2486,3 +2486,196 @@ html[data-mode="dark"] #login-screen .chain-mark {
   #login-screen .vault-stage { transform: none; transition: none; }
   #login-screen .vault-coin { transform: translateZ(168px); }
 }
+
+#login-screen .desk-plan-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+}
+#login-screen .desk-plan strong {
+  overflow-wrap: anywhere;
+}
+#login-screen .desk-plan-span {
+  margin: 10px 0 0;
+  color: #5B616E;
+  font-size: 15px;
+  line-height: 1.45;
+}
+#login-screen #desk-calc .desk-calc-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 22px;
+  align-items: stretch;
+  padding: 28px !important;
+  border: 2px solid #DEE1E6 !important;
+  border-radius: 28px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 22px 48px rgba(10, 11, 13, 0.08) !important;
+  overflow: visible !important;
+}
+#login-screen #desk-calc .desk-calc {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px;
+  align-content: start;
+  align-items: stretch;
+  padding: 0 !important;
+}
+#login-screen #desk-calc .desk-calc label,
+#login-screen #desk-calc .desk-calc input,
+#login-screen #desk-calc .desk-calc-times,
+#login-screen #desk-calc .desk-btn {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+#login-screen #desk-calc-amount {
+  min-height: 72px !important;
+  padding: 12px 18px !important;
+  font-size: 32px !important;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+#login-screen .desk-calc-time-label select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+#login-screen .desk-calc-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+}
+#login-screen .desk-time {
+  min-height: 72px;
+  padding: 12px 12px;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  border: 1px solid #DEE1E6;
+  border-radius: 16px;
+  background: #F7F8FA;
+  color: #0A0B0D;
+  text-align: left;
+  cursor: pointer;
+}
+#login-screen .desk-time b {
+  font-size: 15px;
+  font-weight: 700;
+}
+#login-screen .desk-time span {
+  color: #5B616E;
+  font-size: 13px;
+  font-weight: 600;
+}
+#login-screen .desk-time.is-on {
+  background: #0052FF;
+  border-color: #0052FF;
+  color: #FFFFFF;
+  box-shadow: 0 12px 24px rgba(0, 82, 255, 0.28);
+}
+#login-screen .desk-time.is-on span { color: #D6E4FF; }
+#login-screen #desk-calc .desk-quote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+#login-screen #desk-calc .desk-quote div {
+  min-height: 92px;
+  padding: 16px;
+  border: 1px solid #DEE1E6 !important;
+  border-radius: 18px;
+  background: #F7F8FA !important;
+}
+#login-screen #desk-calc .desk-quote strong {
+  display: block;
+  margin-top: 8px;
+  color: #0A0B0D !important;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+#login-screen #desk-calc .desk-quote p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px 16px !important;
+  border-radius: 16px;
+}
+html[data-mode="dark"] #login-screen .desk-plan-span { color: #C5CAD3; }
+html[data-mode="dark"] #login-screen #desk-calc .desk-calc-panel {
+  background: #141519 !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-screen .desk-time {
+  background: #0A0B0D;
+  border-color: #2C2F36;
+  color: #FFFFFF;
+}
+html[data-mode="dark"] #login-screen .desk-time span { color: #C5CAD3; }
+html[data-mode="dark"] #login-screen .desk-time.is-on {
+  background: #0052FF;
+  border-color: #0052FF;
+  color: #FFFFFF;
+}
+html[data-mode="dark"] #login-screen #desk-calc .desk-quote div {
+  background: #0A0B0D !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-screen #desk-calc .desk-quote strong { color: #FFFFFF !important; }
+
+@media (max-width: 979px) {
+  #login-screen #desk-calc .desk-calc-panel { grid-template-columns: 1fr; }
+  #login-screen .ascent-cinema.ad-board {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 18px !important;
+  }
+  #login-screen .ascent-cinema-viewport,
+  #login-screen .ascent-cinema-track,
+  #login-screen .ad-slide,
+  #login-screen .ad-board .ad-frame,
+  #login-screen .ad-board .ad-stage,
+  #login-screen .ad-board .ad-rail {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  #login-screen .ad-board .ad-frame {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+    gap: 14px;
+  }
+  #login-screen .ad-board .ad-rail li.is-on { transform: none; }
+  #login-screen .ad-board .ad-desk-bar,
+  #login-screen .ad-board .ad-position { flex-wrap: wrap; }
+  #login-screen .ad-board .ad-now { font-size: 20px !important; }
+  #login-screen .ad-board .ad-wallet {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  #login-screen .ad-board .ad-wallet code { min-width: 0; }
+  #login-screen .ad-board .ad-earn-grid { grid-template-columns: 1fr 1fr; }
+  #login-screen .ad-board .ad-earn-grid strong { font-size: 16px; }
+  #login-screen .ad-board .ascent-cinema-nav {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  #login-screen .ad-board .ascent-cinema-nav button {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.2;
+    padding: 10px 12px;
+  }
+  #login-screen .ad-board #ascent-ad-chart { height: 168px; }
+}
+@media (max-width: 767px) {
+  #login-screen #desk-calc .desk-calc-panel { padding: 16px !important; }
+  #login-screen #desk-calc .desk-quote { grid-template-columns: 1fr; }
+  #login-screen #desk-calc-amount { font-size: 26px !important; }
+  #login-screen .desk-plan-grid { grid-template-columns: 1fr !important; }
+}

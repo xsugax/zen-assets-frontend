@@ -7,9 +7,11 @@
     : 'https://zen-assets-backend.onrender.com/api';
 
   const PLANS = [
+    { id: 'zen-gold-access', name: 'Access', duration_months: 1, example_target: 25000, featured: 1, documentation: 'Target profit 25,000.' },
     { id: 'zen-starter-gold', name: 'Starter', duration_months: 2, example_target: 50000, featured: 1, documentation: 'Target profit 50,000.' },
     { id: 'zen-gold-growth', name: 'Growth', duration_months: 4, example_target: 200000, featured: 1, documentation: 'Target profit 200,000.' },
     { id: 'zen-gold-elite', name: 'Elite', duration_months: 6, example_target: 560000, featured: 1, documentation: 'Target profit 560,000.' },
+    { id: 'zen-gold-reserve', name: 'Reserve', duration_months: null, duration_label: 'Institutional range', target_min: 1000000, target_max: 5000000, featured: 1, documentation: 'Target profit from 1,000,000 to 5,000,000.' },
     { id: 'zen-gold-prestige', name: 'Prestige', duration_months: 8, example_target: null, featured: 0, documentation: 'Custom profit model.' },
     { id: 'zen-gold-legacy', name: 'Legacy', duration_months: 12, example_target: null, featured: 0, documentation: 'Custom profit model.' },
   ];
@@ -55,17 +57,36 @@
     if (banner) banner.hidden = !demo;
   }
 
+  function termText(plan) {
+    if (plan.duration_label) return plan.duration_label;
+    if (plan.duration_months === 1) return '1 month';
+    if (plan.duration_months) return plan.duration_months + ' months';
+    return 'Duration set with the desk';
+  }
+
+  function hasTarget(plan) {
+    return plan.example_target != null && plan.example_target !== '';
+  }
+
+  function hasBand(plan) {
+    return plan.target_min != null && plan.target_max != null;
+  }
+
   function earnFigure(plan, currency) {
-    if (plan.example_target != null && plan.example_target !== '') return money(plan.example_target, currency);
+    if (hasBand(plan)) return money(plan.target_min, currency) + ' – ' + money(plan.target_max, currency);
+    if (hasTarget(plan)) return money(plan.example_target, currency);
     return 'Custom profit model';
   }
 
   function planReadMore(plan, currency) {
-    if (plan.example_target != null && plan.example_target !== '' && plan.duration_months) {
-      const profit = Number(plan.example_target).toLocaleString('en-US', { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 });
-      return plan.name + ' earns a target profit of ' + profit + ' in ' + plan.duration_months + ' months. Currency is USD.';
+    if (hasBand(plan)) {
+      return plan.name + ' earns a target profit from ' + money(plan.target_min, currency) + ' to ' + money(plan.target_max, currency) + '. Currency is USD.';
     }
-    return plan.name + ' uses a custom profit model. Duration ' + (plan.duration_months ? plan.duration_months + ' months' : 'set with the desk') + '. Currency is USD.';
+    if (hasTarget(plan) && plan.duration_months) {
+      const profit = Number(plan.example_target).toLocaleString('en-US', { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 });
+      return plan.name + ' earns a target profit of ' + profit + ' in ' + termText(plan) + '. Currency is USD.';
+    }
+    return plan.name + ' uses a custom profit model. Duration ' + termText(plan) + '. Currency is USD.';
   }
 
   function plateClass(index) {
@@ -81,10 +102,11 @@
     featured.innerHTML = plans.map((plan, index) => (
       '<article class="' + plateClass(index) + '">' +
         '<span class="desk-plan-index">0' + (index + 1) + '</span>' +
-        '<p class="desk-plan-duration">' + (plan.duration_months ? plan.duration_months + ' months' : 'Duration set with the desk') + '</p>' +
+        '<p class="desk-plan-duration">' + termText(plan) + '</p>' +
         '<h3>' + plan.name + '</h3>' +
-        '<p class="desk-plan-earn-label">' + (plan.example_target != null && plan.example_target !== '' ? 'Target profit' : 'Profit model') + '</p>' +
+        '<p class="desk-plan-earn-label">' + (hasTarget(plan) || hasBand(plan) ? 'Target profit' : 'Profit model') + '</p>' +
         '<strong>' + earnFigure(plan, currency) + '</strong>' +
+        (hasBand(plan) ? '<p class="desk-plan-span">From ' + money(plan.target_min, currency) + ' to ' + money(plan.target_max, currency) + '.</p>' : '') +
         '<button type="button" class="desk-plan-choose" data-plan="' + plan.id + '">Choose</button>' +
         '<button type="button" class="desk-plan-more" data-plan-more>Read more</button>' +
         '<p class="desk-plan-more-body" hidden>' + planReadMore(plan, currency) + '</p>' +
@@ -102,14 +124,29 @@
         btn.textContent = open ? 'Read more' : 'Show less';
       });
     });
-    const options = plans.map((plan) => '<option value="' + plan.id + '">' + plan.name + '</option>').join('');
+    const options = plans.map((plan) => '<option value="' + plan.id + '">' + plan.name + ' — ' + termText(plan) + '</option>').join('');
     if (calc) calc.innerHTML = options;
+    const times = document.getElementById('desk-calc-times');
+    if (times) {
+      times.innerHTML = plans.map((plan, index) => (
+        '<button type="button" class="desk-time' + (index === 0 ? ' is-on' : '') + '" data-time="' + plan.id + '">' +
+          '<b>' + termText(plan) + '</b><span>' + plan.name + '</span>' +
+        '</button>'
+      )).join('');
+      times.querySelectorAll('[data-time]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (calc) calc.value = btn.getAttribute('data-time');
+          times.querySelectorAll('[data-time]').forEach((item) => item.classList.toggle('is-on', item === btn));
+          showQuote();
+        });
+      });
+    }
     if (open) open.innerHTML = options;
     if (reg && plans.length) {
       const current = reg.value;
       reg.innerHTML = plans.map((plan) => {
         const shortId = String(plan.id).replace(/^zen-/, '');
-        return '<option value="' + shortId + '" data-tier="gold">' + plan.name + ' — ' + (plan.duration_months ? plan.duration_months + ' months' : 'Duration set with the desk') + '</option>';
+        return '<option value="' + shortId + '" data-tier="gold">' + plan.name + ' — ' + termText(plan) + '</option>';
       }).join('');
       if ([].some.call(reg.options, (opt) => opt.value === current)) reg.value = current;
     }
@@ -118,6 +155,10 @@
   function choosePlan(planId) {
     const select = document.getElementById('desk-calc-plan');
     if (select) select.value = planId;
+    document.querySelectorAll('#desk-calc-times [data-time]').forEach((item) => {
+      item.classList.toggle('is-on', item.getAttribute('data-time') === planId);
+    });
+    showQuote();
     const calcBox = document.getElementById('desk-calc');
     const screen = document.getElementById('login-screen');
     if (screen && calcBox) screen.scrollTop += calcBox.getBoundingClientRect().top - 84;
@@ -139,58 +180,74 @@
   function localQuote(planId, amount) {
     const plan = PLANS.find((item) => item.id === planId) || PLANS[0];
     const capital = Number(amount);
+    const ready = Number.isFinite(capital) && capital > 0;
     const fees = 0;
-    if (plan.example_target != null) {
-      return {
-        capital,
-        currency: 'USD',
-        durationMonths: plan.duration_months,
-        projectedProfit: plan.example_target,
-        fees,
-        maturityValue: capital + plan.example_target - fees,
-        message: plan.name + ' earns a target profit of ' + money(plan.example_target, 'USD') + ' over ' + plan.duration_months + ' months.',
-      };
-    }
-    return {
-      capital,
+    const base = {
+      capital: ready ? capital : null,
       currency: 'USD',
-      durationMonths: plan.duration_months,
-      projectedProfit: null,
+      durationText: termText(plan),
       fees,
-      maturityValue: null,
-      message: 'Custom profit model.',
     };
+    if (hasBand(plan)) {
+      const low = money(plan.target_min, 'USD');
+      const high = money(plan.target_max, 'USD');
+      return Object.assign(base, {
+        profitText: low + ' – ' + high,
+        maturityText: ready ? money(capital + plan.target_min, 'USD') + ' – ' + money(capital + plan.target_max, 'USD') : '—',
+        message: plan.name + ' earns a target profit from ' + low + ' to ' + high + ' for the time you chose.',
+      });
+    }
+    if (hasTarget(plan)) {
+      return Object.assign(base, {
+        profitText: money(plan.example_target, 'USD'),
+        maturityText: ready ? money(capital + plan.example_target - fees, 'USD') : '—',
+        message: plan.name + ' earns a target profit of ' + money(plan.example_target, 'USD') + ' in ' + termText(plan) + '.',
+      });
+    }
+    return Object.assign(base, {
+      profitText: 'Custom profit model',
+      maturityText: 'Custom profit model',
+      message: plan.name + ' uses a custom profit model. Duration ' + termText(plan) + '.',
+    });
   }
 
   function paintQuote(result) {
-    document.getElementById('q-capital').textContent = money(result.capital, result.currency);
-    document.getElementById('q-duration').textContent = result.durationMonths ? result.durationMonths + ' months' : 'Set with the desk';
-    document.getElementById('q-profit').textContent = result.projectedProfit == null ? 'Custom profit model' : money(result.projectedProfit, result.currency);
-    document.getElementById('q-fees').textContent = money(result.fees == null ? 0 : result.fees, result.currency);
-    document.getElementById('q-maturity').textContent = result.maturityValue == null ? 'Custom profit model' : money(result.maturityValue, result.currency);
+    document.getElementById('q-capital').textContent = result.capital == null ? '—' : money(result.capital, result.currency);
+    document.getElementById('q-duration').textContent = result.durationText || (result.durationMonths ? (result.durationMonths === 1 ? '1 month' : result.durationMonths + ' months') : 'Set with the desk');
+    document.getElementById('q-profit').textContent = result.profitText || (result.projectedProfit == null ? 'Custom profit model' : money(result.projectedProfit, result.currency));
+    document.getElementById('q-fees').textContent = money(result.fees == null ? 0 : result.fees, result.currency || 'USD');
+    document.getElementById('q-maturity').textContent = result.maturityText || (result.maturityValue == null ? 'Custom profit model' : money(result.maturityValue, result.currency));
     document.getElementById('q-note').textContent = result.message || '';
+  }
+
+  function showQuote() {
+    const box = document.getElementById('desk-quote');
+    const select = document.getElementById('desk-calc-plan');
+    const amountInput = document.getElementById('desk-calc-amount');
+    if (!box || !select || !amountInput) return;
+    paintQuote(localQuote(select.value, Number(amountInput.value)));
+    box.hidden = false;
   }
 
   function bindCalculator() {
     const form = document.getElementById('desk-calc-form');
+    const amountInput = document.getElementById('desk-calc-amount');
+    const select = document.getElementById('desk-calc-plan');
     if (!form) return;
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const box = document.getElementById('desk-quote');
-      const planId = document.getElementById('desk-calc-plan').value;
-      const amount = Number(document.getElementById('desk-calc-amount').value);
-      try {
-        const result = await getJson('/platform/public/calculate', {
-          method: 'POST',
-          body: { broker, planId, amount },
+    if (amountInput) amountInput.addEventListener('input', showQuote);
+    if (select) {
+      select.addEventListener('change', () => {
+        document.querySelectorAll('#desk-calc-times [data-time]').forEach((item) => {
+          item.classList.toggle('is-on', item.getAttribute('data-time') === select.value);
         });
-        paintQuote(result);
-        box.hidden = false;
-      } catch (err) {
-        paintQuote(localQuote(planId, amount));
-        box.hidden = false;
-      }
+        showQuote();
+      });
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      showQuote();
     });
+    showQuote();
   }
 
   function remaining(maturity) {
@@ -608,7 +665,6 @@
     try {
       const data = await getJson('/platform/public/broker?broker=' + encodeURIComponent(broker) + (preview ? '&preview=1' : ''));
       applyBrand(data.brand, data.demo);
-      if (data.plans && data.plans.length) renderPlans(data.plans, data.broker.currency);
     } catch (err) {
       const note = document.getElementById('desk-plan-note');
       if (note) note.textContent = 'Each plan states the duration and the return you earn. Currency is USD.';
