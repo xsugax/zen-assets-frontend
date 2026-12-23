@@ -31,7 +31,6 @@ const AdminPanel = (() => {
   };
 
   const ADMIN_EMAIL = 'admin@zenassets.com';
-  const ADMIN_PASS  = 'ZenAdmin2026!';
 
   const TIERS = {
     bronze:   { label: 'Bronze',   color: '#cd7f32', minDeposit: 2000,    apy: '25–38%', maxLev: '5x',  commission: 0.15 },
@@ -294,7 +293,7 @@ const AdminPanel = (() => {
       // Step 1: Check if current token belongs to admin (not a regular user)
       const existingToken = localStorage.getItem('zen_token') || sessionStorage.getItem('zen_token');
       const existingSession = (() => { try { return JSON.parse(localStorage.getItem('zen_session') || '{}'); } catch { return {}; } })();
-      const tokenIsAdmin = existingToken && existingSession.email === ADMIN_EMAIL && existingSession.role === 'admin';
+      const tokenIsAdmin = existingToken && existingSession.role === 'admin';
 
       if (tokenIsAdmin) {
         try {
@@ -306,54 +305,24 @@ const AdminPanel = (() => {
           });
           clearTimeout(timer);
           if (resp.ok) {
-            // Admin token still valid — refresh session
+            const me = await resp.json().catch(() => ({}));
             const adminSession = {
-              userId: 'admin', email: ADMIN_EMAIL, role: 'admin',
-              tier: 'diamond', fullName: 'Admin', loginAt: Date.now(),
+              userId: me.user?.id || existingSession.userId || 'admin',
+              email: me.user?.email || existingSession.email || ADMIN_EMAIL,
+              role: 'admin',
+              tier: me.user?.tier || existingSession.tier || 'diamond',
+              fullName: me.user?.fullName || me.user?.full_name || existingSession.fullName || 'Admin',
+              loginAt: Date.now(),
             };
             localStorage.setItem('zen_session', JSON.stringify(adminSession));
             sessionStorage.setItem('zen_session', JSON.stringify(adminSession));
             toast('Server connected', 'success', 2000);
             return true;
           }
-        } catch { /* token invalid or server cold — continue to re-auth */ }
+        } catch { /* token invalid or server cold */ }
       }
 
-      // Step 2: Re-authenticate with admin credentials to get a real server token
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 45000);
-        const resp = await fetch(`${API_BASE}/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASS, rememberMe: true }),
-          signal: controller.signal,
-        });
-        clearTimeout(timer);
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data.token) {
-            // Save the real server token
-            localStorage.setItem('zen_token', data.token);
-            sessionStorage.setItem('zen_token', data.token);
-            // Always write admin session — we know this is admin (using admin creds)
-            const session = {
-              userId: data.user?.id || 'admin',
-              email: ADMIN_EMAIL,
-              role: 'admin',
-              tier: data.user?.tier || 'diamond',
-              fullName: data.user?.fullName || data.user?.full_name || 'Admin',
-              loginAt: Date.now(),
-            };
-            localStorage.setItem('zen_session', JSON.stringify(session));
-            sessionStorage.setItem('zen_session', JSON.stringify(session));
-            toast('Server connected', 'success', 2000);
-            return true;
-          }
-        }
-      } catch { /* server not reachable */ }
-
-      toast('Server offline — showing cached data', 'warning', 4000);
+      toast('Sign in with an admin account to load live data', 'warning', 4000);
       return false;
     } catch {
       return false;
@@ -494,21 +463,7 @@ const AdminPanel = (() => {
 
   // Try to create a required user on the server if they don't exist there
   async function _ensureRequiredUsersOnServer() {
-    if (!_serverAuthenticated) return;
-    try {
-      const result = await UserAuth.adminGetAllUsers({ limit: 500 });
-      const serverEmails = (result || []).map(u => (u.email || '').toLowerCase());
-
-      if (!serverEmails.includes('swanmanagement32@gmail.com')) {
-        await UserAuth.adminCreateUser({
-          fullName: 'Swan Management',
-          email: 'swanmanagement32@gmail.com',
-          password: 'SwanMgmt2025!',
-          tier: 'silver',
-          depositAmount: 65000,
-        }).catch(() => {});
-      }
-    } catch { /* best-effort */ }
+    return;
   }
 
   // Sync API users into zen_users_db so they survive offline / cold-starts

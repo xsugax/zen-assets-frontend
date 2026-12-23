@@ -119,25 +119,9 @@ const UserAuth = (() => {
       localStorage.setItem('zen_data_version', DATA_VERSION);
     },
 
-    // Seed built-in admin on first run
+    // Admin accounts are created on the server only.
     ensureAdmin() {
-      const existing = this.findByEmail('admin@zenassets.com');
-      if (existing) return;
-      const users = this.getAll();
-      users.unshift({
-        id: 'admin_builtin',
-        fullName: 'ZEN Admin',
-        email: 'admin@zenassets.com',
-        passwordHash: _simpleHash('ZenAdmin2026!'),
-        tier: 'diamond',
-        depositAmount: 0,
-        role: 'admin',
-        balance: 0,
-        earnings: 0,
-        status: 'active',
-        createdAt: new Date().toISOString(),
-      });
-      this.save(users);
+      return;
     },
 
     // ── register ───────────────────────────────────────────
