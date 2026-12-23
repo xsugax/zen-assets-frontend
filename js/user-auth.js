@@ -885,6 +885,11 @@ const UserAuth = (() => {
       const session = { userId: result.user.id, email: result.user.email, role: result.user.role, tier: result.user.tier, planName: result.user.planName || null, fullName: result.user.fullName, loginAt: Date.now() };
       // Use the remember-me preference captured at the login step
       _persistAuth(result.token, session, result.wallet, _pendingRememberMe, result.refreshToken);
+      if (typeof TokenManager !== 'undefined' && result.refreshToken) {
+        TokenManager.storeTokens(result.token, result.refreshToken, result.expiresIn);
+      } else if (typeof TokenManager !== 'undefined') {
+        TokenManager.storeTokens(result.token, null, result.expiresIn);
+      }
       return { ok: true, user: result.user, session, wallet: result.wallet };
     }
     return result;
@@ -1590,12 +1595,14 @@ const UserAuth = (() => {
     }
 
     // ── Path A: "Remember me" — persistent login across browser restarts ──
-    if (remembered && localStorage.getItem(STORAGE_TOKEN) && localStorage.getItem(STORAGE_SESSION)) {
+    const rememberedToken = localStorage.getItem(STORAGE_TOKEN);
+    const rememberedRefresh = localStorage.getItem(STORAGE_REFRESH) || localStorage.getItem('zen_refresh_token');
+    if (remembered && (rememberedToken || rememberedRefresh) && localStorage.getItem(STORAGE_SESSION)) {
       _activeStore = localStorage;
       console.log('[Auth] Remembered session found — restoring...');
       // Validate token expiry locally (7-day tokens)
-      const token = localStorage.getItem(STORAGE_TOKEN);
-      const uid = _verifyLocalToken(token);
+      const token = rememberedToken;
+      const uid = token ? _verifyLocalToken(token) : null;
       if (!uid) {
         refreshAccessToken().then((ok) => {
           if (ok === null) {

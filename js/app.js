@@ -16,6 +16,16 @@ const AuthManager = (() => {
    * Switch between login and register views
    * @param {string} viewName - 'login' or 'register'
    */
+  function setAuthPageLock(on) {
+    const loginScreen = document.getElementById('login-screen');
+    document.documentElement.classList.toggle('auth-page-lock', !!on);
+    document.body.classList.toggle('auth-page-lock', !!on);
+    if (loginScreen) {
+      loginScreen.classList.toggle('auth-page-lock', !!on);
+      if (on) loginScreen.scrollTop = 0;
+    }
+  }
+
   function switchView(viewName) {
     const loginScreen     = document.getElementById('login-screen');
     const loginOverlay    = document.getElementById('login-overlay');
@@ -36,6 +46,7 @@ const AuthManager = (() => {
     if (topNav) topNav.classList.remove('view-login', 'view-register');
 
     currentView = viewName;
+    setAuthPageLock(true);
 
     if (viewName === 'register') {
       if (registerOverlay) registerOverlay.classList.add('visible');
@@ -75,6 +86,7 @@ const AuthManager = (() => {
       registerOverlay.removeAttribute('style');
     }
     currentView = null;
+    setAuthPageLock(false);
     const topNav = document.querySelector('.login-top-nav');
     if (topNav) topNav.classList.remove('view-login', 'view-register');
   }
@@ -2852,6 +2864,13 @@ const App = (() => {
   window.showForgotPassword = function() {
     const overlay = $('forgot-password-overlay');
     if (overlay) {
+      document.documentElement.classList.add('auth-page-lock');
+      document.body.classList.add('auth-page-lock');
+      const loginScreen = $('login-screen');
+      if (loginScreen) {
+        loginScreen.classList.add('auth-page-lock');
+        loginScreen.scrollTop = 0;
+      }
       overlay.classList.add('visible');
       const step1 = $('forgot-step-request');
       const step2 = $('forgot-step-reset');
@@ -2867,6 +2886,13 @@ const App = (() => {
   window.closeForgotPassword = function() {
     const overlay = $('forgot-password-overlay');
     if (overlay) overlay.classList.remove('visible');
+    const loginOpen = document.getElementById('login-overlay');
+    const registerOpen = document.getElementById('register-overlay');
+    const stillAuth = (loginOpen && loginOpen.classList.contains('visible'))
+      || (registerOpen && registerOpen.classList.contains('visible'));
+    if (!stillAuth && typeof AuthManager !== 'undefined' && AuthManager.closeAllModals) {
+      AuthManager.closeAllModals();
+    }
   };
 
   window.submitForgotPasswordRequest = async function(e) {

@@ -351,6 +351,15 @@ const SessionTimeout = (() => {
 
   // ── Initialize ───────────────────────────────────────────
   function init(options = {}) {
+    // Kept sessions stay signed in until the user signs out.
+    try {
+      if (localStorage.getItem('zen_remember_me') === '1') {
+        disable();
+        console.log('[SessionTimeout] Remembered session — inactivity logout skipped');
+        return;
+      }
+    } catch (e) { /* storage unavailable */ }
+
     // If already enabled, call disable first to purge listeners,
     // then re-init with fresh ones. This prevents duplicate listeners
     // from accumulating when login() is called multiple times.

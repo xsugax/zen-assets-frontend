@@ -53,7 +53,11 @@
     if (name && brand.name) name.textContent = brand.name;
     if (mark && brand.logoText && !mark.hidden) mark.textContent = brand.logoText;
     if (headline && brand.heroHeadline) headline.textContent = brand.heroHeadline;
-    if (support && brand.heroSupport) support.textContent = brand.heroSupport;
+    if (support && brand.heroSupport) {
+      support.textContent = /zen assets/i.test(brand.heroSupport)
+        ? brand.heroSupport
+        : 'Zen Assets is a private investment account at zenassets.tech. ' + brand.heroSupport + ' Currency is USD.';
+    }
     if (primary && brand.primaryCta) primary.textContent = brand.primaryCta;
     if (secondary && brand.secondaryCta) secondary.textContent = brand.secondaryCta;
     document.documentElement.style.setProperty('--desk-blue', '#0052FF');

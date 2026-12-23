@@ -1,7 +1,7 @@
 {
-  "name": "Zen Assets — AI Investment & Automated Trading",
+  "name": "Zen Assets",
   "short_name": "Zen Assets",
-  "description": "Zen Assets — AI-powered investment platform with automated crypto and stock trading. Compound growth engine and tiered investment plans.",
+  "description": "Zen Assets is a private investment account at zenassets.tech. Choose a plan, pay, track the duration, and earn the stated plan return. Currency is USD.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

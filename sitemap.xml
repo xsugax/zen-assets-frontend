@@ -5,37 +5,46 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
           http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- Home / Public Landing Page -->
   <url>
     <loc>https://zenassets.tech/</loc>
-    <lastmod>2026-03-28</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://zenassets.tech/assets/invest/zen-assets-pay.jpg</image:loc>
+      <image:title>Zen Assets Pay</image:title>
+      <image:caption>Zen Assets Pay. Choose a plan and an amount, then pay from one private account at zenassets.tech.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenassets.tech/assets/invest/zen-assets-track.jpg</image:loc>
+      <image:title>Zen Assets Track</image:title>
+      <image:caption>Zen Assets Track. See status, dates, and time remaining on an open investment.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenassets.tech/assets/invest/zen-assets-earn.jpg</image:loc>
+      <image:title>Zen Assets Earn</image:title>
+      <image:caption>Zen Assets Earn. The plan return is shown with the duration.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenassets.tech/assets/invest/zen-assets-plans.jpg</image:loc>
+      <image:title>Zen Assets investment plans</image:title>
+      <image:caption>Zen Assets investment opportunities. Seven plans, each with a stated duration and return. Currency is USD.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenassets.tech/assets/invest/zen-assets-withdraw.jpg</image:loc>
+      <image:title>Zen Assets Withdraw</image:title>
+      <image:caption>Zen Assets Withdraw. Eligible funds leave after maturity and review.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://zenassets.tech/og-image.png</image:loc>
-      <image:title>Zen Assets — AI Investment and Automated Crypto Trading Platform</image:title>
-      <image:caption>Zen Assets AI-powered investment platform with automated crypto and stock trading, compound growth engine, and tiered investment plans</image:caption>
+      <image:title>Zen Assets private investment account</image:title>
+      <image:caption>Zen Assets at zenassets.tech. Private investment account. Currency is USD.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://zenassets.tech/logo-square-512.png</image:loc>
-      <image:title>Zen Assets Logo</image:title>
-      <image:caption>Zen Assets official logo — AI investment and automated trading platform</image:caption>
+      <image:title>Zen Assets logo</image:title>
+      <image:caption>Official Zen Assets logo for the private investment account at zenassets.tech.</image:caption>
     </image:image>
-  </url>
-
-  <url>
-    <loc>https://zenassets.tech/programs.html</loc>
-    <lastmod>2026-05-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Dashboard (authenticated SPA shell) -->
-  <url>
-    <loc>https://zenassets.tech/dashboard</loc>
-    <lastmod>2026-03-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
 
 </urlset>

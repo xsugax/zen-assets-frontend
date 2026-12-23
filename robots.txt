@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /assets/invest/
 Disallow: /admin.html
 Disallow: /diagnostics.html
 Disallow: /health-monitor.html
 Disallow: /test_login.json
+Disallow: /dashboard
+Disallow: /app
 
 Sitemap: https://zenassets.tech/sitemap.xml
