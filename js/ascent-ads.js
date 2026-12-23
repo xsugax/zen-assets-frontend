@@ -9,9 +9,26 @@
   var indexEl = root.querySelector('[data-ad-index]');
   var buttons = root.querySelectorAll('.ascent-cinema-nav [data-ad]');
   var wallets = root.querySelectorAll('.ad-wallet');
+  var walletIds = { btc: 'BTC', eth: 'ETH', usdt: 'USDT', bnb: 'BNB', tron: 'TRON', doge: 'DOGE' };
+  wallets.forEach(function (el) {
+    var id = walletIds[el.getAttribute('data-net')];
+    if (!id || el.querySelector('.asset-mark')) return;
+    var mark = window.ZenMarks ? ZenMarks.html(id, id, 28) : '';
+    if (mark) el.insertAdjacentHTML('afterbegin', mark);
+  });
   var canvas = document.getElementById('ascent-ad-chart');
   var daysEl = root.querySelector('[data-ad-days]');
   var statusEl = root.querySelector('[data-ad-status]');
+  var clockEl = root.querySelector('[data-fold-time]');
+  function paintClock() {
+    if (!clockEl) return;
+    var now = new Date();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    clockEl.textContent = hours + ':' + (minutes < 10 ? '0' : '') + minutes;
+  }
+  paintClock();
+  setInterval(paintClock, 30000);
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var index = 0;
@@ -51,7 +68,13 @@
 
   function go(next) {
     index = ((next % 3) + 3) % 3;
-    if (track) track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    if (track) {
+      track.style.transition = 'transform 720ms cubic-bezier(.22,.8,.24,1)';
+      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    }
+    root.classList.remove('fold-slide');
+    void root.offsetWidth;
+    root.classList.add('fold-slide');
     if (indexEl) indexEl.textContent = '0' + (index + 1);
     buttons.forEach(function (btn, n) {
       var on = n === index;
@@ -133,9 +156,10 @@
       canvas.height = ph;
     }
     var ctx = canvas.getContext('2d');
+    var dark = document.documentElement.getAttribute('data-mode') === 'dark';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#070b10';
+    ctx.fillStyle = dark ? '#0A0B0D' : '#FFFFFF';
     ctx.fillRect(0, 0, w, h);
 
     var phase = reduced ? 1 : ((stepClock % 6400) / 6400);
@@ -163,16 +187,45 @@
       { t: 0.62, label: 'Open' },
       { t: 1, label: 'Maturity' }
     ];
-    marks.forEach(function (mark) {
+    var fontPx = w < 340 ? 9 : (w < 520 ? 11 : 12);
+    ctx.font = '600 ' + fontPx + 'px Inter, sans-serif';
+    ctx.textBaseline = 'alphabetic';
+    var placed = marks.map(function (mark) {
       var x = left + (right - left) * mark.t;
-      ctx.fillStyle = phase + 0.001 >= mark.t ? '#8eb4ff' : '#3a465c';
+      var width = ctx.measureText(mark.label).width;
+      var align = mark.t === 0 ? 'left' : mark.t === 1 ? 'right' : 'center';
+      var tx = mark.t === 0 ? left : mark.t === 1 ? right : x;
+      var x0 = align === 'left' ? tx : align === 'right' ? tx - width : tx - width / 2;
+      return { mark: mark, x: x, width: width, align: align, tx: tx, x0: x0, x1: x0 + width };
+    });
+    var labelGap = 8;
+    for (var i = 1; i < placed.length; i++) {
+      if (placed[i].x0 < placed[i - 1].x1 + labelGap) {
+        var shift = placed[i - 1].x1 + labelGap - placed[i].x0;
+        placed[i].x0 += shift;
+        placed[i].x1 += shift;
+        placed[i].tx = placed[i].x0;
+        placed[i].align = 'left';
+      }
+    }
+    var overflow = placed[placed.length - 1].x1 - (w - 6);
+    if (overflow > 0) {
+      for (var j = 0; j < placed.length; j++) {
+        placed[j].x0 -= overflow;
+        placed[j].x1 -= overflow;
+        placed[j].tx -= overflow;
+        placed[j].align = 'left';
+      }
+    }
+    placed.forEach(function (item) {
+      ctx.fillStyle = phase + 0.001 >= item.mark.t ? '#0052FF' : (dark ? '#3A3F4A' : '#C8CDD4');
       ctx.beginPath();
-      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.arc(item.x, y, w < 340 ? 5 : 7, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#c5d0e0';
-      ctx.font = '12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(mark.label, x, y + 28);
+      ctx.fillStyle = dark ? '#FFFFFF' : '#0A0B0D';
+      ctx.font = '600 ' + fontPx + 'px Inter, sans-serif';
+      ctx.textAlign = item.align;
+      ctx.fillText(item.mark.label, item.tx, Math.min(h - 4, y + (w < 340 ? 20 : 26)));
     });
 
     var days = Math.max(0, Math.round(60 * (1 - phase)));

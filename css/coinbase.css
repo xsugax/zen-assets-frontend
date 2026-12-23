@@ -626,7 +626,6 @@ body {
 #login-screen .desk-path li,
 #login-screen .desk-calc-steps li,
 #login-screen .desk-calc-panel,
-#login-screen .ascent-cinema,
 #login-screen .desk-faq .faq-list,
 #login-screen .desk-foot,
 #desk-account .desk-account-intro,
@@ -3954,8 +3953,8 @@ html[data-mode="dark"] #app .ticker-item.down span {
   bottom: auto !important;
 }
 #login-screen .vault-coin-eth {
-  top: 46% !important;
-  left: 0 !important;
+  top: 52% !important;
+  left: -46px !important;
   right: auto !important;
   bottom: auto !important;
   animation-delay: -1.6s;
@@ -4070,10 +4069,10 @@ html[data-mode="dark"] #app table td small,
 html[data-mode="dark"] #app .sec-val,
 html[data-mode="dark"] #app .dcl-value,
 html[data-mode="dark"] #app .kpi-value {
-  color: #0A0B0D !important;
+  color: #FFFFFF !important;
 }
 html[data-mode="dark"] #app table td small {
-  color: #3D4A63 !important;
+  color: #C5CAD3 !important;
 }
 #app .market-search-input,
 #app .market-search-wrap,
@@ -4093,9 +4092,9 @@ html[data-mode="dark"] #app table td small {
 #app .sig-dir-badge.long,
 #app .sec-status,
 #app .sec-status.green {
-  background: #E7F0FF !important;
+  background: #FFFFFF !important;
   color: #0052FF !important;
-  border-color: #C5D7FF !important;
+  border-color: #DEE1E6 !important;
 }
 #app .sig-dir-badge.sell,
 #app .sig-dir-badge.short {
@@ -4124,4 +4123,4124 @@ html[data-mode="dark"] #desk-account .desk-calc select {
   background: #FFFFFF !important;
   color: #0A0B0D !important;
   border-color: #C5D7FF !important;
+}
+
+/* Confirmed account: keep the live figures, drop the instructional copy. */
+#desk-account.is-live .desk-account-lead,
+#desk-account.is-live .desk-account-path,
+#desk-account.is-live #desk-next-copy,
+#desk-account.is-live .desk-account-intro .desk-kicker,
+#desk-account.is-live .desk-panel-head .desk-kicker,
+#desk-account.is-live .desk-deposit-panel {
+  display: none !important;
+}
+#desk-account.is-live .desk-account-intro h2,
+#desk-account.is-live .desk-next strong,
+#desk-account.is-live .desk-invest h3,
+#desk-account.is-live .desk-invest-amount,
+#desk-account.is-live .desk-invest-remain,
+#desk-account.is-live .desk-metric strong {
+  color: #0A0B0D !important;
+}
+#desk-account.is-live .desk-invest.is-live {
+  background: #FFFFFF !important;
+  border: 1px solid #C5D7FF !important;
+}
+#desk-account.is-live .desk-status.is-active,
+#desk-account.is-live .desk-status.is-matured {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+#desk-account.is-live .desk-bar {
+  height: 10px !important;
+  background: #E7F0FF !important;
+}
+#desk-account.is-live .desk-bar i {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+}
+
+/* Begin to earn: first professional phone stack, slightly bent, three layers. */
+#login-screen .vault-stage,
+html[data-mode="dark"] #login-screen .vault-stage {
+  width: min(100%, 560px) !important;
+  min-height: 620px !important;
+  padding: 36px 56px 78px !important;
+  overflow: visible !important;
+  transform-style: preserve-3d !important;
+  transform: perspective(1200px) rotateX(9deg) rotateY(-16deg) !important;
+}
+#login-screen .vault-floor,
+#login-screen .vault-glow,
+#login-screen .vault-back,
+#login-screen .vault-mid,
+#login-screen .vault-phone-edge {
+  display: block !important;
+}
+#login-screen .vault-floor {
+  left: 16% !important;
+  right: 12% !important;
+  bottom: 28px !important;
+  height: 48px !important;
+  background: radial-gradient(ellipse at center, rgba(7, 20, 51, 0.28), transparent 72%) !important;
+  transform: rotateX(78deg) translateZ(-80px) !important;
+}
+#login-screen .vault-glow {
+  display: block !important;
+  inset: 12% 10% 10% !important;
+  background: radial-gradient(circle at 48% 38%, rgba(0, 82, 255, 0.38), transparent 68%) !important;
+  filter: blur(30px) !important;
+  transform: translateZ(-70px) !important;
+}
+#login-screen .vault-back,
+#login-screen .vault-mid {
+  position: absolute !important;
+  border-radius: 38px !important;
+  transform-style: preserve-3d !important;
+}
+#login-screen .vault-back {
+  inset: 4px -18px 10px 62px !important;
+  z-index: 1 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), transparent 30%),
+    linear-gradient(160deg, #FFFFFF, #E7F0FF) !important;
+  border: 1px solid #C5D7FF !important;
+  transform: translateZ(-78px) rotateZ(11deg) !important;
+  box-shadow:
+    16px 24px 0 #E7F0FF,
+    0 36px 64px rgba(7, 20, 51, 0.14) !important;
+}
+#login-screen .vault-mid {
+  inset: 16px -6px 22px 34px !important;
+  z-index: 2 !important;
+  background: linear-gradient(165deg, #071433, #0052FF 46%, #02102C) !important;
+  transform: translateZ(-36px) rotateZ(-7deg) !important;
+  box-shadow:
+    12px 18px 0 #02102C,
+    0 24px 48px rgba(0, 82, 255, 0.28) !important;
+}
+#login-screen .desk-vault-slab,
+#login-screen .vault-phone,
+html[data-mode="dark"] #login-screen .desk-vault-slab,
+html[data-mode="dark"] #login-screen .vault-phone {
+  position: relative !important;
+  width: 100% !important;
+  width: min(100%, 360px) !important;
+  max-width: 360px !important;
+  min-height: 492px !important;
+  margin: 34px auto 40px !important;
+  z-index: 3 !important;
+  padding: 10px !important;
+  overflow: visible !important;
+  color: #FFFFFF !important;
+  background: #FFFFFF !important;
+  border: 1px solid #C5D7FF !important;
+  border-radius: 38px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    14px 20px 0 #E7F0FF,
+    0 32px 58px rgba(7, 20, 51, 0.16) !important;
+  transform: translateZ(48px) !important;
+}
+#login-screen .vault-phone-edge {
+  position: absolute !important;
+  top: 22px !important;
+  right: -12px !important;
+  bottom: 22px !important;
+  width: 14px !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: linear-gradient(180deg, #FFFFFF, #E7F0FF 42%, #C5D7FF) !important;
+  transform: rotateY(18deg) !important;
+  box-shadow: 8px 0 18px rgba(7, 20, 51, 0.12) !important;
+}
+#login-screen .vault-screen {
+  background: linear-gradient(165deg, #071433, #0052FF 46%, #02102C) !important;
+  border-radius: 28px !important;
+}
+#login-screen .vault-coin {
+  z-index: 8 !important;
+}
+@media (max-width: 979px) {
+  #login-screen .vault-stage,
+  html[data-mode="dark"] #login-screen .vault-stage {
+    width: min(100%, 520px) !important;
+    padding: 28px 76px 70px !important;
+    transform: perspective(1200px) rotateX(7deg) rotateY(-12deg) !important;
+  }
+}
+@media (max-width: 767px) {
+  #login-screen .vault-stage,
+  html[data-mode="dark"] #login-screen .vault-stage {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 72px 10px 72px !important;
+    transform: perspective(1100px) rotateX(6deg) rotateY(-8deg) !important;
+  }
+  #login-screen .vault-back {
+    inset: 58px -4px 58px 34px !important;
+  }
+  #login-screen .vault-mid {
+    inset: 64px 6px 64px 16px !important;
+  }
+  #login-screen .vault-phone,
+  #login-screen .desk-vault-slab {
+    max-width: none !important;
+    margin: 78px 28px 78px 10px !important;
+  }
+}
+
+/* Fund Trading Wallet and remaining options: white surfaces, ink type, Coinbase gradient. */
+#app,
+#app .content-section,
+html[data-mode="dark"] #app,
+html[data-mode="dark"] #app .content-section {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+}
+#app .glass-card,
+#app .kpi-card,
+#app .wallet-funding-card,
+#app .wallet-item,
+#app .fund-method-card,
+#app .where-to-buy,
+#app .wtb-platform,
+#app .funding-instructions,
+#app .fund-method-tabs,
+#app .mkt-tab,
+#app .filter-bar,
+#app .bch-filter-bar,
+#app .bch-card,
+#app .bch-stat,
+#app .ai-layer-card,
+#app .port-kpi-item,
+#app .order-book-card,
+#app .terminal-chart-card,
+#app .order-form-card,
+#app .market-info-banner,
+html[data-mode="dark"] #app .glass-card,
+html[data-mode="dark"] #app .wallet-funding-card,
+html[data-mode="dark"] #app .wallet-item,
+html[data-mode="dark"] #app .fund-method-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C5D7FF !important;
+  color: #0A0B0D !important;
+  box-shadow: none !important;
+}
+#app .wallet-funding-card .wallet-intro,
+#app .wallet-intro {
+  background: #FFFFFF !important;
+  border: 1px solid #C5D7FF !important;
+  border-left: 3px solid #0052FF !important;
+}
+#app .wallet-intro p,
+#app .wi-symbol,
+#app .wi-full,
+#app .wi-meta,
+#app .wtb-header span,
+#app .wtb-name,
+#app .wtb-desc,
+#app .fmc-title,
+#app .fmc-desc,
+#app .fmc-label,
+#app .fmc-val,
+#app .fmc-steps,
+#app .fmc-steps span,
+#app .fmc-limits,
+#app .fi-title,
+#app .fi-steps li,
+#app .fi-warning span,
+#app .fund-honesty-note,
+#app .ch-title,
+#app .badge-count,
+html[data-mode="dark"] #app .wallet-intro p,
+html[data-mode="dark"] #app .wi-symbol,
+html[data-mode="dark"] #app .fmc-title,
+html[data-mode="dark"] #app .ch-title {
+  color: #0A0B0D !important;
+}
+#app .wi-full,
+#app .wi-meta,
+#app .wtb-desc,
+#app .fmc-desc,
+#app .fmc-label,
+#app .fmc-steps,
+#app .fmc-limits,
+#app .fund-honesty-note {
+  color: #3D4A63 !important;
+}
+#app .fund-method-tabs {
+  background: #FFFFFF !important;
+  border: 1px solid #C5D7FF !important;
+  border-radius: 100px !important;
+  padding: 4px !important;
+}
+#app .fm-tab,
+html[data-mode="dark"] #app .fm-tab {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 0 !important;
+  border-radius: 100px !important;
+}
+#app .fm-tab.active,
+html[data-mode="dark"] #app .fm-tab.active {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+}
+#app .fm-tab.active i {
+  color: #FFFFFF !important;
+}
+#app .badge-count,
+#app .badge-count.glow,
+#app .fmc-badge,
+#app .fmc-badge.instant,
+#app .fmc-badge.pending {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#app .address-input,
+#app .fmc-email-box,
+#app .bch-wr-addr,
+html[data-mode="dark"] #app .address-input {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #C5D7FF !important;
+}
+#app .btn-copy,
+#app .btn-copy-sm,
+#app .wallet-funding-card .btn-outline {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+}
+#app .text-green,
+#app .wi-meta .text-green {
+  color: #0052FF !important;
+}
+#app .fmc-mono,
+#app .fmc-limits span {
+  color: #0052FF !important;
+}
+#app .where-to-buy {
+  background: #FFFFFF !important;
+  border: 1px solid #C5D7FF !important;
+}
+#app .wtb-platform {
+  background: #FFFFFF !important;
+}
+#app .mkt-tab,
+#app .filter-btn,
+#app .bch-filter,
+#app .tf-btn,
+#app .ot-btn,
+#app .sym-btn {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #C5D7FF !important;
+}
+#app .mkt-tab.active,
+#app .filter-btn.active,
+#app .bch-filter.active,
+#app .tf-btn.active,
+#app .ot-btn.active,
+#app .sym-btn.active {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+  border-color: #0052FF !important;
+}
+#app .sh-breadcrumb,
+#app .bch-tagline,
+#app .mkt-tab .mkt-desc,
+#app .alc-subtitle {
+  color: #3D4A63 !important;
+}
+#sidebar,
+html[data-mode="dark"] #sidebar {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+}
+#sidebar .nav-item,
+#sidebar .ni-label {
+  color: #0A0B0D !important;
+}
+#sidebar .nav-item.active,
+#sidebar .nav-item.active .ni-label {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+}
+
+/* Coinbase iPhone frontpage: white cards, real logo, one 3D iPhone. */
+#login-screen .vault-brand img,
+#login-screen .wallet-device-bar img {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  display: block !important;
+  flex: 0 0 18px;
+}
+#login-screen .vault-brand i { display: none !important; }
+#login-screen .vault-mid { display: none !important; }
+#login-screen .vault-back {
+  display: block !important;
+  inset: 28px 18px 36px 58px !important;
+  border-radius: 52px !important;
+  background: linear-gradient(160deg, #1C1C1E, #0A0B0D) !important;
+  border: 1px solid #2C2C2E !important;
+  transform: translateZ(-54px) rotateZ(8deg) !important;
+  box-shadow: 18px 28px 48px rgba(10, 11, 13, 0.22) !important;
+}
+#login-screen .desk-vault-slab,
+#login-screen .vault-phone,
+html[data-mode="dark"] #login-screen .desk-vault-slab,
+html[data-mode="dark"] #login-screen .vault-phone {
+  width: min(100%, 332px) !important;
+  max-width: 332px !important;
+  min-height: 680px !important;
+  margin: 18px auto 28px !important;
+  padding: 11px !important;
+  background: linear-gradient(160deg, #3A3A3C, #1C1C1E 38%, #0A0B0D) !important;
+  border: 1px solid #4A4A4C !important;
+  border-radius: 54px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    10px 18px 0 #111214,
+    0 34px 64px rgba(10, 11, 13, 0.28) !important;
+  transform: translateZ(42px) !important;
+}
+#login-screen .iphone-btn {
+  position: absolute;
+  background: #2C2C2E;
+  border-radius: 2px;
+  z-index: 4;
+}
+#login-screen .iphone-btn-silent {
+  left: -3px;
+  top: 118px;
+  width: 3px;
+  height: 28px;
+}
+#login-screen .iphone-btn-vol-up {
+  left: -3px;
+  top: 164px;
+  width: 3px;
+  height: 52px;
+}
+#login-screen .iphone-btn-vol-down {
+  left: -3px;
+  top: 226px;
+  width: 3px;
+  height: 52px;
+}
+#login-screen .iphone-btn-power {
+  right: -3px;
+  top: 188px;
+  width: 3px;
+  height: 78px;
+}
+#login-screen .vault-phone-edge {
+  display: block !important;
+  top: 28px !important;
+  right: -8px !important;
+  bottom: 28px !important;
+  width: 10px !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: linear-gradient(180deg, #5A5A5C, #2C2C2E 48%, #1C1C1E) !important;
+  transform: rotateY(22deg) !important;
+}
+#login-screen .vault-screen {
+  position: relative !important;
+  min-height: 656px !important;
+  padding: 28px 16px 22px !important;
+  border-radius: 44px !important;
+  overflow: hidden !important;
+  background: linear-gradient(165deg, #071433, #0052FF 46%, #02102C) !important;
+}
+#login-screen .iphone-island,
+#login-screen .wallet-device .iphone-island {
+  width: 108px;
+  height: 28px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: #0A0B0D;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+#login-screen .iphone-home,
+#login-screen .wallet-device .iphone-home {
+  width: 108px;
+  height: 5px;
+  margin: 16px auto 0;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.72);
+}
+#login-screen .vault-cta {
+  margin-top: 14px !important;
+}
+#login-screen .vault-coin-btc { top: 8px !important; right: -8px !important; }
+#login-screen .vault-coin-eth { left: -28px !important; top: 248px !important; }
+#login-screen .vault-coin-usd { right: -6px !important; bottom: 18px !important; }
+
+#login-screen .wallet-device,
+html[data-mode="dark"] #login-screen .wallet-device {
+  position: relative !important;
+  overflow: visible !important;
+  padding: 18px 14px 16px !important;
+  background: linear-gradient(160deg, #3A3A3C, #1C1C1E 38%, #0A0B0D) !important;
+  border: 1px solid #4A4A4C !important;
+  border-radius: 46px !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    10px 16px 0 #111214,
+    0 28px 52px rgba(10, 11, 13, 0.24) !important;
+}
+#login-screen .wallet-device-edge {
+  display: block !important;
+  top: 28px !important;
+  right: -8px !important;
+  bottom: 28px !important;
+  width: 10px !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: linear-gradient(180deg, #5A5A5C, #2C2C2E 48%, #1C1C1E) !important;
+}
+#login-screen .wallet-device-bar,
+#login-screen .wallet-device-bar span,
+#login-screen .wallet-device-bar em,
+html[data-mode="dark"] #login-screen .wallet-device-bar,
+html[data-mode="dark"] #login-screen .wallet-device-bar span,
+html[data-mode="dark"] #login-screen .wallet-device-bar em {
+  color: #FFFFFF !important;
+}
+#login-screen .wallet-device-screen {
+  background: linear-gradient(165deg, #071433, #0052FF 46%, #02102C) !important;
+  border-radius: 34px !important;
+  padding: 16px 12px 14px !important;
+}
+#login-screen .wallet-device .wallet-device-list {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+#login-screen .wallet-device-bar em {
+  min-height: 24px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.12);
+  font-style: normal;
+}
+#login-screen .wallet-row,
+html[data-mode="dark"] #login-screen .wallet-row {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+#login-screen .wallet-row span,
+html[data-mode="dark"] #login-screen .wallet-row span,
+#login-screen .wallet-row code,
+html[data-mode="dark"] #login-screen .wallet-row code {
+  color: #FFFFFF !important;
+}
+#login-screen .wallet-copy-btn {
+  background: #FFFFFF !important;
+  color: #0052FF !important;
+}
+
+#login-screen .desk-plan,
+#login-screen .desk-path li,
+#login-screen .desk-path li:nth-child(1),
+#login-screen .desk-path li:nth-child(2),
+#login-screen .desk-path li:nth-child(3),
+#login-screen .desk-path li:nth-child(4),
+#login-screen .desk-calc-steps li,
+#login-screen .desk-calc-panel,
+#login-screen .desk-faq .faq-list,
+#login-screen .desk-faq .faq-item,
+#login-screen .learn-card,
+#login-screen .chain-shell,
+#login-screen .login-form-card,
+#login-screen .register-card,
+#login-screen .desk-vision-card,
+#login-screen .desk-place,
+#login-screen .desk-foot-protect p,
+#login-screen #desk-calc .desk-quote div,
+#login-screen .desk-time,
+#login-screen .ad-board,
+#login-screen .ascent-cinema,
+#login-screen .ad-board .ad-rail li,
+#login-screen .desk-fundamentals article,
+#desk-account .desk-account-intro,
+#desk-account .desk-metric,
+#desk-account .desk-account-path li,
+#desk-account .desk-holdings-panel,
+#desk-account .desk-open-panel,
+#desk-account .desk-deposit-panel,
+#desk-account .desk-invest,
+#app .glass-card,
+#app .kpi-card,
+.login-form-card,
+.register-card {
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  color: #0A0B0D !important;
+}
+#login-screen .desk-path li b,
+#login-screen .desk-fundamentals b,
+#login-screen .learn-index,
+#login-screen .desk-plan-index {
+  color: #0052FF !important;
+}
+#login-screen .desk-path li em,
+#login-screen .desk-fundamentals span,
+#login-screen .desk-path span {
+  display: block;
+  color: #5B616E !important;
+  font-style: normal;
+  margin-top: 8px;
+}
+#login-screen .desk-fundamentals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+#login-screen .desk-fundamentals article {
+  padding: 24px 22px !important;
+}
+#login-screen .desk-fundamentals strong {
+  display: block;
+  margin-top: 8px;
+  color: #0A0B0D !important;
+  font-weight: 500;
+}
+#login-screen .desk-path li.is-on,
+#login-screen .desk-path li:nth-child(1),
+#desk-account .desk-metric.is-pending {
+  background: #FFFFFF !important;
+  border-color: #0052FF !important;
+}
+#login-screen .desk-time:not(.is-on),
+#login-screen .ad-board .ad-rail li:not(.is-on) {
+  background: #FFFFFF !important;
+  border-color: #DEE1E6 !important;
+}
+#login-screen .ltn-menu-btn,
+#sidebar-toggle.desk-menu-btn {
+  background: #FFFFFF !important;
+  border-color: #DEE1E6 !important;
+  color: #0A0B0D !important;
+}
+
+html[data-mode="dark"] #login-screen,
+html[data-mode="dark"] #app,
+html[data-mode="dark"] #app .content-section,
+html[data-mode="dark"] #app #main-content {
+  background: #0A0B0D !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-plan,
+html[data-mode="dark"] #login-screen .desk-path li,
+html[data-mode="dark"] #login-screen .desk-path li:nth-child(1),
+html[data-mode="dark"] #login-screen .desk-path li:nth-child(2),
+html[data-mode="dark"] #login-screen .desk-path li:nth-child(3),
+html[data-mode="dark"] #login-screen .desk-path li:nth-child(4),
+html[data-mode="dark"] #login-screen .desk-calc-panel,
+html[data-mode="dark"] #login-screen .desk-faq .faq-item,
+html[data-mode="dark"] #login-screen .learn-card,
+html[data-mode="dark"] #login-screen .chain-shell,
+html[data-mode="dark"] #login-screen .login-form-card,
+html[data-mode="dark"] #login-screen .register-card,
+html[data-mode="dark"] #login-screen .desk-vision-card,
+html[data-mode="dark"] #login-screen .desk-place,
+html[data-mode="dark"] #login-screen .desk-foot-protect p,
+html[data-mode="dark"] #login-screen #desk-calc .desk-quote div,
+html[data-mode="dark"] #login-screen .desk-time,
+html[data-mode="dark"] #login-screen .ad-board,
+html[data-mode="dark"] #login-screen .ascent-cinema,
+html[data-mode="dark"] #login-screen .desk-fundamentals article,
+html[data-mode="dark"] #desk-account .desk-account-intro,
+html[data-mode="dark"] #desk-account .desk-metric,
+html[data-mode="dark"] #desk-account .desk-holdings-panel,
+html[data-mode="dark"] #desk-account .desk-open-panel,
+html[data-mode="dark"] #desk-account .desk-deposit-panel,
+html[data-mode="dark"] #desk-account .desk-invest,
+html[data-mode="dark"] #app .glass-card,
+html[data-mode="dark"] #app .kpi-card,
+html[data-mode="dark"] #app .wallet-funding-card,
+html[data-mode="dark"] #app .wallet-item,
+html[data-mode="dark"] #app .fund-method-card,
+html[data-mode="dark"] .login-form-card,
+html[data-mode="dark"] .register-card {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-plan h3,
+html[data-mode="dark"] #login-screen .desk-plan strong,
+html[data-mode="dark"] #login-screen .desk-path strong,
+html[data-mode="dark"] #login-screen .desk-fundamentals strong,
+html[data-mode="dark"] #login-screen .learn-card h3,
+html[data-mode="dark"] #login-screen .faq-question,
+html[data-mode="dark"] #login-screen h1,
+html[data-mode="dark"] #login-screen h2,
+html[data-mode="dark"] #desk-account h2,
+html[data-mode="dark"] #desk-account .desk-metric strong,
+html[data-mode="dark"] #desk-account .desk-invest h3,
+html[data-mode="dark"] #desk-account .desk-invest-amount,
+html[data-mode="dark"] #desk-account .desk-invest dd,
+html[data-mode="dark"] .login-form-card h2,
+html[data-mode="dark"] .register-card h2 {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-plan span,
+html[data-mode="dark"] #login-screen .desk-path span,
+html[data-mode="dark"] #login-screen .desk-path em,
+html[data-mode="dark"] #login-screen .desk-fundamentals span,
+html[data-mode="dark"] #login-screen .learn-card p,
+html[data-mode="dark"] #login-screen .faq-answer,
+html[data-mode="dark"] #login-screen #desk-support,
+html[data-mode="dark"] #desk-account .desk-metric span,
+html[data-mode="dark"] #desk-account .desk-invest dt,
+html[data-mode="dark"] #desk-account .desk-invest-remain {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #login-screen .desk-vision-card figcaption,
+html[data-mode="dark"] #login-screen .desk-place figcaption {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-screen .ltn-menu-btn,
+html[data-mode="dark"] #sidebar-toggle.desk-menu-btn {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-nav .ltn-links a,
+html[data-mode="dark"] #login-screen .desk-nav .ltn-signin,
+html[data-mode="dark"] #login-screen .desk-kicker,
+html[data-mode="dark"] #login-screen .desk-plan-note,
+html[data-mode="dark"] #login-screen .wallet-copy p {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-plan-note,
+html[data-mode="dark"] #login-screen .wallet-copy p {
+  color: #C5CAD3 !important;
+}
+@media (max-width: 767px) {
+  #login-screen .vault-phone,
+  #login-screen .desk-vault-slab {
+    max-width: 312px !important;
+    min-height: 640px !important;
+    margin: 64px auto 72px !important;
+  }
+  #login-screen .vault-screen { min-height: 616px !important; }
+  #login-screen .vault-back { inset: 78px 28px 86px 42px !important; }
+  #login-screen .desk-fundamentals { grid-template-columns: 1fr; }
+  #login-screen .vault-coin-eth { left: -8px !important; top: 268px !important; }
+}
+
+/* White Coinbase cards: beat leftover hashed fills with matching specificity. */
+#login-screen .ascent-cinema.ad-board,
+#login-screen #desk-calc .desk-calc-panel,
+#login-screen .ad-board .ad-rail li,
+#login-screen .ad-board .ad-frame,
+#login-screen .ad-board .ad-stage,
+#login-screen .ad-board .ad-chart-shell,
+#login-screen #desk-calc .desk-quote div,
+#login-screen .desk-faq .faq-list,
+#login-screen .login-form-card,
+#login-screen .register-card,
+#login-overlay .login-form-card,
+#register-overlay .register-card,
+#forgot-password-overlay .register-card,
+#app .glass-card,
+#app .kpi-card,
+#app .ai-layer-card,
+#app .bch-card,
+#app .bch-stat,
+#app .port-kpi-item,
+#app .pki-cyan,
+#app .pki-green,
+#app .pki-purple,
+#app .pki-orange,
+#app .pki-red,
+#app .mkt-tab,
+#app .market-info-banner,
+#app .filter-bar,
+#app .bch-filter-bar,
+#app .order-book-card,
+#app .terminal-chart-card,
+#app .order-form-card,
+#app .bch-how-it-works,
+#app .bch-disclaimer,
+#app .wallet-funding-card,
+#app .wallet-item,
+#app .fund-method-card,
+#app .status-pill,
+#app .status-pill.green,
+#app .status-pill.red,
+#desk-account .desk-account-intro,
+#desk-account .desk-metric,
+#desk-account .desk-account-path li,
+#desk-account .desk-holdings-panel,
+#desk-account .desk-open-panel,
+#desk-account .desk-deposit-panel,
+#desk-account .desk-invest {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #DEE1E6 !important;
+  color: #0A0B0D !important;
+  box-shadow: none !important;
+}
+#login-screen .ad-board .ad-rail li.is-on,
+#app .mkt-tab.active,
+#app .filter-btn.active,
+#app .bch-filter.active {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  background-image: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  border-color: #0052FF !important;
+  color: #FFFFFF !important;
+}
+#login-screen .ad-board .ad-rail li.is-on span,
+#login-screen .ad-board .ad-rail li.is-on b {
+  color: #FFFFFF !important;
+}
+#login-screen .ad-board .ad-rail li.is-on b {
+  background: #FFFFFF !important;
+  color: #0052FF !important;
+}
+#login-screen #desk-calc .desk-calc-panel {
+  border-radius: 24px !important;
+}
+#login-screen .ascent-cinema.ad-board {
+  border-radius: 24px !important;
+}
+
+html[data-mode="dark"] #login-screen .ascent-cinema.ad-board,
+html[data-mode="dark"] #login-screen #desk-calc .desk-calc-panel,
+html[data-mode="dark"] #login-screen .ad-board .ad-rail li,
+html[data-mode="dark"] #login-screen .ad-board .ad-frame,
+html[data-mode="dark"] #login-screen .ad-board .ad-stage,
+html[data-mode="dark"] #login-screen .ad-board .ad-chart-shell,
+html[data-mode="dark"] #login-screen #desk-calc .desk-quote div,
+html[data-mode="dark"] #login-screen .desk-faq .faq-item,
+html[data-mode="dark"] #login-screen .desk-faq .faq-list,
+html[data-mode="dark"] #login-overlay .login-form-card,
+html[data-mode="dark"] #register-overlay .register-card,
+html[data-mode="dark"] #forgot-password-overlay .register-card,
+html[data-mode="dark"] #login-screen #login-overlay .login-form-card,
+html[data-mode="dark"] #login-screen #register-overlay .register-card,
+html[data-mode="dark"] #login-screen #forgot-password-overlay .register-card,
+html[data-mode="dark"] #app .glass-card,
+html[data-mode="dark"] #app .kpi-card,
+html[data-mode="dark"] #app .ai-layer-card,
+html[data-mode="dark"] #app .bch-card,
+html[data-mode="dark"] #app .bch-stat,
+html[data-mode="dark"] #app .port-kpi-item,
+html[data-mode="dark"] #app .pki-cyan,
+html[data-mode="dark"] #app .pki-green,
+html[data-mode="dark"] #app .pki-purple,
+html[data-mode="dark"] #app .pki-orange,
+html[data-mode="dark"] #app .pki-red,
+html[data-mode="dark"] #app .mkt-tab,
+html[data-mode="dark"] #app .market-info-banner,
+html[data-mode="dark"] #app .filter-bar,
+html[data-mode="dark"] #app .bch-filter-bar,
+html[data-mode="dark"] #app .order-book-card,
+html[data-mode="dark"] #app .terminal-chart-card,
+html[data-mode="dark"] #app .order-form-card,
+html[data-mode="dark"] #app .bch-how-it-works,
+html[data-mode="dark"] #app .bch-disclaimer,
+html[data-mode="dark"] #app .wallet-funding-card,
+html[data-mode="dark"] #app .wallet-item,
+html[data-mode="dark"] #app .fund-method-card,
+html[data-mode="dark"] #app .status-pill,
+html[data-mode="dark"] #app .status-pill.green,
+html[data-mode="dark"] #app .status-pill.red,
+html[data-mode="dark"] #desk-account .desk-account-intro,
+html[data-mode="dark"] #desk-account .desk-metric,
+html[data-mode="dark"] #desk-account .desk-holdings-panel,
+html[data-mode="dark"] #desk-account .desk-open-panel,
+html[data-mode="dark"] #desk-account .desk-deposit-panel,
+html[data-mode="dark"] #desk-account .desk-invest {
+  background: #16181C !important;
+  background-image: none !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html[data-mode="dark"] #login-screen .ad-board .ad-rail li.is-on,
+html[data-mode="dark"] #app .mkt-tab.active,
+html[data-mode="dark"] #app .filter-btn.active,
+html[data-mode="dark"] #app .bch-filter.active {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  background-image: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  border-color: #0052FF !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .ascent-cinema.ad-board,
+html[data-mode="dark"] #login-screen #desk-calc label,
+html[data-mode="dark"] #login-screen #desk-calc .desk-calc-time-label,
+html[data-mode="dark"] #login-screen #desk-calc .desk-quote strong,
+html[data-mode="dark"] #login-screen .ad-board .ascent-cinema-count,
+html[data-mode="dark"] #login-overlay .login-title,
+html[data-mode="dark"] #login-overlay .login-form-card h2,
+html[data-mode="dark"] #register-overlay .register-card h2,
+html[data-mode="dark"] #app .glass-card,
+html[data-mode="dark"] #app .kpi-card strong,
+html[data-mode="dark"] #desk-account h2,
+html[data-mode="dark"] #desk-account .desk-metric strong {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .faq-answer,
+html[data-mode="dark"] #login-screen .desk-faq .faq-answer,
+html[data-mode="dark"] #login-screen #desk-calc .desk-quote span,
+html[data-mode="dark"] #login-overlay .login-subtitle-enhanced,
+html[data-mode="dark"] #login-overlay .login-form .form-group label,
+html[data-mode="dark"] #register-overlay .register-header p,
+html[data-mode="dark"] #register-overlay .register-form .form-group label,
+html[data-mode="dark"] #forgot-password-overlay label,
+html[data-mode="dark"] #login-overlay .checkbox-label,
+html[data-mode="dark"] #login-overlay .otp-desc,
+html[data-mode="dark"] #desk-account .desk-metric span,
+html[data-mode="dark"] #app .glass-card p,
+html[data-mode="dark"] #app .kpi-card span {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #login-overlay .login-form input,
+html[data-mode="dark"] #register-overlay .register-form input,
+html[data-mode="dark"] #register-overlay .register-form select,
+html[data-mode="dark"] #forgot-password-overlay input,
+html[data-mode="dark"] #login-overlay .otp-input,
+html[data-mode="dark"] #app .market-search-input,
+html[data-mode="dark"] #app .filter-bar input,
+html[data-mode="dark"] #app .order-form-card input,
+html[data-mode="dark"] #app .order-form-card select,
+html[data-mode="dark"] #app .glass-card input,
+html[data-mode="dark"] #app .glass-card select,
+html[data-mode="dark"] #desk-account .desk-calc input,
+html[data-mode="dark"] #desk-account .desk-calc select {
+  background: #0A0B0D !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-overlay .login-mode-tabs,
+html[data-mode="dark"] #login-overlay .auth-modal-close,
+html[data-mode="dark"] #register-overlay .auth-modal-close,
+html[data-mode="dark"] #forgot-password-overlay .auth-modal-close {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-time,
+html[data-mode="dark"] #login-screen .desk-time:not(.is-on) {
+  background: #16181C !important;
+  background-image: none !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-time:not(.is-on) b,
+html[data-mode="dark"] #login-screen .desk-time:not(.is-on) span {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #login-screen .desk-time.is-on,
+html[data-mode="dark"] #login-screen .desk-time.is-on b,
+html[data-mode="dark"] #login-screen .desk-time.is-on span {
+  background: linear-gradient(135deg, #003ECC, #0052FF 48%, #3D7EFF) !important;
+  color: #FFFFFF !important;
+}
+#desk-account .desk-account-path li,
+#desk-account .desk-account-path li.is-on {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DEE1E6 !important;
+  color: #0A0B0D !important;
+  box-shadow: none !important;
+}
+#desk-account .desk-account-path li.is-on {
+  border-color: #0052FF !important;
+}
+#desk-account .desk-account-path b {
+  color: #0052FF !important;
+}
+#desk-account .desk-account-path strong {
+  color: #0A0B0D !important;
+}
+#desk-account .desk-account-path span {
+  color: #5B616E !important;
+}
+html[data-mode="dark"] #desk-account .desk-account-path li,
+html[data-mode="dark"] #desk-account .desk-account-path li.is-on {
+  background: #16181C !important;
+  background-image: none !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html[data-mode="dark"] #desk-account .desk-account-path li.is-on {
+  border-color: #0052FF !important;
+}
+html[data-mode="dark"] #desk-account .desk-account-path b {
+  color: #0052FF !important;
+}
+html[data-mode="dark"] #desk-account .desk-account-path strong {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #desk-account .desk-account-path span {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app table td b,
+html[data-mode="dark"] #app .market-table td b,
+html[data-mode="dark"] #app .holdings-table td b,
+html[data-mode="dark"] #app .sec-val,
+html[data-mode="dark"] #app .dcl-value,
+html[data-mode="dark"] #app .kpi-value,
+html[data-mode="dark"] #app .mib-text,
+html[data-mode="dark"] #app .market-info-banner b,
+html[data-mode="dark"] #app .order-form-card label,
+html[data-mode="dark"] #desk-account .desk-panel-head h3,
+html[data-mode="dark"] #desk-account .desk-invest h3,
+html[data-mode="dark"] #desk-account .desk-invest-amount,
+html[data-mode="dark"] #desk-account .desk-invest dd,
+html[data-mode="dark"] #desk-account .desk-calc label {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app table td small,
+html[data-mode="dark"] #app .market-table td small,
+html[data-mode="dark"] #desk-account .desk-invest dt,
+html[data-mode="dark"] #desk-account .desk-account-note,
+html[data-mode="dark"] #desk-account .desk-empty,
+html[data-mode="dark"] #desk-account .desk-invest-remain {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app .sig-dir-badge.buy,
+html[data-mode="dark"] #app .sig-dir-badge.long,
+html[data-mode="dark"] #app .sec-status,
+html[data-mode="dark"] #app .sec-status.green,
+html[data-mode="dark"] #app .sig-dir-badge.sell,
+html[data-mode="dark"] #app .sig-dir-badge.short {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border: 1px solid #2C2F36 !important;
+}
+html[data-mode="dark"] #app .sig-dir-badge.buy,
+html[data-mode="dark"] #app .sig-dir-badge.long,
+html[data-mode="dark"] #app .sec-status.green {
+  color: #0052FF !important;
+}
+#app .bch-feat,
+#app .bch-meta-row,
+#app .bch-wr-addr,
+#app .bch-card-footer {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #DEE1E6 !important;
+}
+html[data-mode="dark"] #app .glass-card td,
+html[data-mode="dark"] #app .glass-card th,
+html[data-mode="dark"] #app .glass-card .mono,
+html[data-mode="dark"] #app .glass-card .asset-name,
+html[data-mode="dark"] #app table td,
+html[data-mode="dark"] #app table th,
+html[data-mode="dark"] #app .ob-row.ask .ob-price,
+html[data-mode="dark"] #app .ob-row.bid .ob-price,
+html[data-mode="dark"] #app .bch-stat-val,
+html[data-mode="dark"] #app .bch-hiw-title,
+html[data-mode="dark"] #app .bch-how-it-works b,
+html[data-mode="dark"] #app .bch-step-text b,
+html[data-mode="dark"] #app .bch-wr-coin,
+html[data-mode="dark"] #app .bch-wr-coin.btc,
+html[data-mode="dark"] #app .bch-wr-addr code,
+html[data-mode="dark"] #app .fear-greed-mini b,
+html[data-mode="dark"] #app .aab-name,
+html[data-mode="dark"] .trade-feed-table td,
+html[data-mode="dark"] #app .status-pill,
+html[data-mode="dark"] #app .status-pill.green,
+html[data-mode="dark"] #app .status-pill.red {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .bch-stat-lbl,
+html[data-mode="dark"] #app .bch-step-text span,
+html[data-mode="dark"] #app .bch-how-it-works span,
+html[data-mode="dark"] #app table th {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app .bch-feat,
+html[data-mode="dark"] #app .bch-meta-row,
+html[data-mode="dark"] #app .bch-wr-addr,
+html[data-mode="dark"] #app .bch-card-footer {
+  background: #0A0B0D !important;
+  background-image: none !important;
+  border-color: #2C2F36 !important;
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app .pki-value,
+html[data-mode="dark"] #app .ch-title,
+html[data-mode="dark"] #app .mkt-name,
+html[data-mode="dark"] #app .mkt-tab:not(.active) .mkt-name,
+html[data-mode="dark"] #app .terminal-live-price,
+html[data-mode="dark"] #app .wi-symbol,
+html[data-mode="dark"] #app .alc-title,
+html[data-mode="dark"] #app .bch-name,
+html[data-mode="dark"] #app .indicator-row,
+html[data-mode="dark"] #app .bch-meta-val,
+html[data-mode="dark"] #desk-account .desk-account-lead {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .pki-label,
+html[data-mode="dark"] #app .mkt-desc,
+html[data-mode="dark"] #app .wi-full,
+html[data-mode="dark"] #app .wi-meta {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app table .up,
+html[data-mode="dark"] #app td.up,
+html[data-mode="dark"] #app .mono.up,
+html[data-mode="dark"] #app .pki-value.up,
+html[data-mode="dark"] #app .terminal-live-chg.up {
+  color: #0052FF !important;
+}
+html[data-mode="dark"] #app .terminal-live-chg.down,
+html[data-mode="dark"] #app table .down,
+html[data-mode="dark"] #app td.down {
+  color: #C5CAD3 !important;
+}
+
+/* Final pass: 3D iPhone without the black plate, Coinbase contrast, metrics, and mini logos. */
+#login-screen .desk-vault-3d .vault-back,
+#login-screen .desk-vault-3d .vault-mid,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-back,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-mid {
+  display: none !important;
+}
+#login-screen .desk-vault-3d .vault-stage,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-stage {
+  transform: perspective(1400px) rotateX(var(--tilt-x, 10deg)) rotateY(var(--tilt-y, -18deg)) !important;
+  transform-style: preserve-3d !important;
+}
+#login-screen .desk-vault-3d .vault-floor,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-floor {
+  display: block !important;
+  background: radial-gradient(ellipse at center, rgba(10, 11, 13, 0.28), transparent 72%) !important;
+  filter: blur(10px);
+  box-shadow: none !important;
+}
+#login-screen .desk-vault-3d .vault-glow,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-glow {
+  display: block !important;
+  background: radial-gradient(circle at 48% 38%, rgba(0, 82, 255, 0.28), transparent 68%) !important;
+}
+#login-screen .desk-vault-3d .vault-phone-edge,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-phone-edge {
+  display: block !important;
+}
+#login-screen .desk-vault-3d .desk-vault-slab,
+#login-screen .desk-vault-3d .vault-phone,
+html[data-mode="dark"] #login-screen .desk-vault-3d .desk-vault-slab,
+html[data-mode="dark"] #login-screen .desk-vault-3d .vault-phone {
+  transform: translateZ(42px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 28px rgba(10, 11, 13, 0.16),
+    0 42px 80px rgba(10, 11, 13, 0.18) !important;
+}
+#login-screen .wallet-device,
+html[data-mode="dark"] #login-screen .wallet-device {
+  transform: perspective(1400px) rotateY(-10deg) rotateX(5deg) !important;
+  transform-style: preserve-3d !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 28px rgba(10, 11, 13, 0.14),
+    0 36px 72px rgba(10, 11, 13, 0.16) !important;
+}
+#login-screen .wallet-device-edge,
+html[data-mode="dark"] #login-screen .wallet-device-edge {
+  display: block !important;
+}
+#login-screen .wallet-device-screen,
+html[data-mode="dark"] #login-screen .wallet-device-screen {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+}
+#login-screen .wallet-device-bar,
+#login-screen .wallet-device-bar span,
+#login-screen .wallet-device .vault-brand,
+html[data-mode="dark"] #login-screen .wallet-device-bar,
+html[data-mode="dark"] #login-screen .wallet-device-bar span,
+html[data-mode="dark"] #login-screen .wallet-device .vault-brand {
+  color: #0A0B0D !important;
+}
+#login-screen .wallet-device-bar em,
+html[data-mode="dark"] #login-screen .wallet-device-bar em {
+  background: #EEF0F3 !important;
+  color: #0052FF !important;
+}
+#login-screen .wallet-row,
+html[data-mode="dark"] #login-screen .wallet-row {
+  display: grid !important;
+  grid-template-columns: 28px 52px 1fr auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #F7F7F7 !important;
+  border: 1px solid #DEE1E6 !important;
+  color: #0A0B0D !important;
+}
+#login-screen .wallet-row span,
+#login-screen .wallet-row code,
+html[data-mode="dark"] #login-screen .wallet-row span,
+html[data-mode="dark"] #login-screen .wallet-row code {
+  color: #0A0B0D !important;
+}
+#login-screen .wallet-row code {
+  font-size: 11px !important;
+  overflow-wrap: anywhere;
+}
+#login-screen .wallet-copy-btn,
+html[data-mode="dark"] #login-screen .wallet-copy-btn {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+}
+#login-screen .wallet-device .iphone-home,
+html[data-mode="dark"] #login-screen .wallet-device .iphone-home {
+  background: #C8CDD4 !important;
+}
+html[data-mode="dark"] #login-screen .wallet-device-screen {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .wallet-device-bar,
+html[data-mode="dark"] #login-screen .wallet-device-bar span,
+html[data-mode="dark"] #login-screen .wallet-device .vault-brand,
+html[data-mode="dark"] #login-screen .wallet-row span,
+html[data-mode="dark"] #login-screen .wallet-row code {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .wallet-row {
+  background: #0A0B0D !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-screen .wallet-device-bar em {
+  background: #0A0B0D !important;
+  color: #8FB4FF !important;
+}
+
+#login-screen .desk-kicker,
+#desk-account .desk-kicker,
+#login-screen .ascent-cinema-kicker,
+#login-screen .learn-index,
+#login-screen .desk-plan-index,
+#login-screen .desk-path li b,
+#login-screen .desk-fundamentals b,
+#desk-account .desk-account-path b,
+#app .sh-title i,
+#sidebar .ni-icon,
+#sidebar .ni-icon i {
+  color: #0052FF !important;
+}
+#sidebar .nav-item,
+#sidebar .ni-label,
+html[data-mode="dark"] #sidebar .nav-item,
+html[data-mode="dark"] #sidebar .ni-label {
+  color: #0A0B0D !important;
+}
+#sidebar .nav-item.active,
+#sidebar .nav-item.active .ni-label,
+html[data-mode="dark"] #sidebar,
+html[data-mode="dark"] #sidebar .nav-item,
+html[data-mode="dark"] #sidebar .ni-label {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+}
+#sidebar .nav-item.active,
+html[data-mode="dark"] #sidebar .nav-item.active {
+  background: #EEF0F3 !important;
+  background-image: none !important;
+  color: #0A0B0D !important;
+}
+#sidebar .nav-item.active .ni-label,
+html[data-mode="dark"] #sidebar .nav-item.active .ni-label {
+  color: #0A0B0D !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+#sidebar .ni-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #F7F7F7 !important;
+  color: #0052FF !important;
+}
+#sidebar .nav-item.active .ni-icon {
+  background: #FFFFFF !important;
+}
+html[data-mode="dark"] #sidebar,
+html[data-mode="dark"] #app #sidebar {
+  background: #0A0B0D !important;
+}
+html[data-mode="dark"] #sidebar .nav-item,
+html[data-mode="dark"] #sidebar .ni-label {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #sidebar .nav-item.active,
+html[data-mode="dark"] #sidebar .nav-item.active .ni-label {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #sidebar .ni-icon {
+  background: #16181C !important;
+  color: #8FB4FF !important;
+}
+
+#desk-account .desk-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+#desk-account .desk-metric,
+html[data-mode="dark"] #desk-account .desk-metric {
+  min-height: 0 !important;
+  padding: 18px 16px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 20px rgba(10, 11, 13, 0.04) !important;
+}
+#desk-account .desk-metric.is-hero {
+  grid-column: 1 / -1;
+  padding: 24px 22px !important;
+}
+#desk-account .desk-metric span,
+html[data-mode="dark"] #desk-account .desk-metric span {
+  color: #5B616E !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#desk-account .desk-metric strong,
+html[data-mode="dark"] #desk-account .desk-metric strong {
+  color: #0A0B0D !important;
+  font-size: 22px !important;
+  font-weight: 500 !important;
+}
+#desk-account .desk-metric.is-hero strong {
+  font-size: 40px !important;
+  letter-spacing: -0.03em !important;
+}
+html[data-mode="dark"] #desk-account .desk-metric {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #desk-account .desk-metric span {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #desk-account .desk-metric strong {
+  color: #FFFFFF !important;
+}
+#desk-account .desk-deposit-rail {
+  display: grid !important;
+  grid-template-columns: 28px 1fr !important;
+  gap: 4px 10px !important;
+  align-items: center !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+  box-shadow: none !important;
+}
+#desk-account .desk-deposit-rail span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0A0B0D !important;
+  grid-column: 1 / -1;
+}
+#desk-account .desk-deposit-rail code {
+  grid-column: 1 / -1;
+  color: #5B616E !important;
+}
+html[data-mode="dark"] #desk-account .desk-deposit-rail {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #desk-account .desk-deposit-rail span {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #desk-account .desk-deposit-rail code {
+  color: #C5CAD3 !important;
+}
+
+.asset-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  object-fit: cover;
+  background: #F7F7F7;
+  flex: 0 0 28px;
+}
+.asset-mark-letter,
+#login-screen .wallet-row .asset-mark-letter,
+#desk-account .asset-mark-letter,
+html[data-mode="dark"] #login-screen .wallet-row .asset-mark-letter {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.asset-cell,
+.sc-asset,
+.hold-asset {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#app .market-table td small,
+#app .holdings-table td small {
+  display: block;
+  color: #5B616E !important;
+}
+.desk-mini-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #F7F7F7;
+  margin-bottom: 10px;
+}
+.desk-mini-logo img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+#login-screen .desk-fundamentals article,
+#login-screen .learn-card,
+#login-screen .desk-path li {
+  position: relative;
+}
+#app .wi-icon,
+#app .bch-logo,
+#app .bch-step-icon,
+#app .kpi-icon,
+#app .sec-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #F7F7F7 !important;
+  color: #0052FF !important;
+  overflow: hidden;
+}
+#app .wi-icon img,
+#app .bch-logo img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+#app .bch-logo i { color: #FFFFFF !important; }
+
+#app .plugin-card,
+#app .signal-card,
+#app .insight-item,
+#app .ai-layer-card,
+html[data-mode="dark"] #app .plugin-card,
+html[data-mode="dark"] #app .signal-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DEE1E6 !important;
+  color: #0A0B0D !important;
+  box-shadow: none !important;
+}
+#app .sc-sym,
+#app .sc-pattern,
+#app .sc-meta,
+#app .sc-meta b,
+#app .sc-levels,
+#app .sc-levels b,
+#app .sc-reasoning,
+#app .psh-title,
+#app .plugin-card,
+#app .plugin-card h3,
+#app .plugin-card strong,
+#app .plg-desc,
+#app .plugin-card small,
+#app .insight-text,
+#app .insight-icon,
+#app .ob-mid-price,
+#app .ob-spread-label,
+#app .ob-header-row,
+#app .ob-asks,
+#app .ob-bids,
+#app .kyc-field,
+#app .kyc-field label,
+#app label.kyc-field,
+#app .fm-log-empty,
+#app .btn-ghost,
+#app #hedge-btn,
+#app .ch-title,
+#app .alc-title,
+#app .wi-symbol,
+#app .wi-full,
+#app .wi-meta,
+#app .sec-label,
+#app .sec-val,
+#app .por-item,
+#app .por-item span,
+#app .filter-btn,
+#app .bch-filter,
+#app .tf-btn,
+#app .ot-btn {
+  color: #0A0B0D !important;
+}
+#app .sc-meta,
+#app .sc-reasoning,
+#app .plg-desc,
+#app .plugin-card small,
+#app .wi-full,
+#app .wi-meta,
+#app .kyc-field,
+#app .fm-log-empty,
+#app .ob-spread-pct,
+#app .insight-text {
+  color: #5B616E !important;
+}
+#app .filter-btn.active,
+#app .bch-filter.active,
+#app .tf-btn.active,
+#app .ot-btn.active,
+#app .fm-tab.active,
+#app .mkt-tab.active,
+#app .mkt-tab.active .mkt-name,
+#app .mkt-tab.active .mkt-desc,
+#app .mkt-tab.active i,
+#app .badge-count,
+#app .badge-count.glow {
+  color: #FFFFFF !important;
+}
+#app .filter-btn.active,
+#app .bch-filter.active,
+#app .tf-btn.active,
+#app .ot-btn.active {
+  background: #0052FF !important;
+  background-image: none !important;
+  border-color: #0052FF !important;
+}
+#app .heatmap-cell,
+#app .liquidity-heatmap span,
+#app .risk-cell span {
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .plugin-card,
+html[data-mode="dark"] #app .signal-card,
+html[data-mode="dark"] #app .insight-item,
+html[data-mode="dark"] #app .ai-layer-card {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .sc-sym,
+html[data-mode="dark"] #app .sc-pattern,
+html[data-mode="dark"] #app .sc-meta b,
+html[data-mode="dark"] #app .sc-levels b,
+html[data-mode="dark"] #app .psh-title,
+html[data-mode="dark"] #app .plugin-card,
+html[data-mode="dark"] #app .plugin-card h3,
+html[data-mode="dark"] #app .plugin-card strong,
+html[data-mode="dark"] #app .ob-mid-price,
+html[data-mode="dark"] #app .ob-spread-label,
+html[data-mode="dark"] #app .kyc-field,
+html[data-mode="dark"] #app .btn-ghost,
+html[data-mode="dark"] #app #hedge-btn,
+html[data-mode="dark"] #app .ch-title,
+html[data-mode="dark"] #app .wi-symbol,
+html[data-mode="dark"] #app .sec-val,
+html[data-mode="dark"] #app .filter-btn,
+html[data-mode="dark"] #app .bch-filter,
+html[data-mode="dark"] #app .tf-btn,
+html[data-mode="dark"] #app .ot-btn,
+html[data-mode="dark"] #app .heatmap-cell,
+html[data-mode="dark"] #app .risk-cell span {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .sc-meta,
+html[data-mode="dark"] #app .sc-reasoning,
+html[data-mode="dark"] #app .plg-desc,
+html[data-mode="dark"] #app .plugin-card small,
+html[data-mode="dark"] #app .wi-full,
+html[data-mode="dark"] #app .wi-meta,
+html[data-mode="dark"] #app .kyc-field,
+html[data-mode="dark"] #app .fm-log-empty,
+html[data-mode="dark"] #app .insight-text,
+html[data-mode="dark"] #app .ob-spread-pct,
+html[data-mode="dark"] #app .market-table td small {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app .filter-btn.active,
+html[data-mode="dark"] #app .bch-filter.active,
+html[data-mode="dark"] #app .tf-btn.active,
+html[data-mode="dark"] #app .ot-btn.active,
+html[data-mode="dark"] #app .mkt-tab.active .mkt-name,
+html[data-mode="dark"] #app .mkt-tab.active .mkt-desc {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .wi-icon,
+html[data-mode="dark"] #app .bch-step-icon,
+html[data-mode="dark"] #app .kpi-icon,
+html[data-mode="dark"] #app .sec-icon,
+html[data-mode="dark"] .asset-mark,
+html[data-mode="dark"] .desk-mini-logo {
+  background: #0A0B0D !important;
+}
+#app .plg-title,
+#app .plg-title b,
+#app .plg-stats,
+#app .plg-stats b,
+#app .plg-stats span,
+#app .sc-name,
+#app .sc-desc,
+#app .strat-card,
+#app .strat-card b,
+#app .ceg-title,
+#app .ceg-s-name,
+#app .arp-text,
+#app .rr-label,
+#app .kyc-file-label,
+#app .ff-security,
+#app .ff-security span,
+#app .whale-symbol,
+#app .sig-symbol,
+#app .ac-name,
+#app .ch-subtitle,
+#app .ret-sub,
+#app .dcl-sub,
+#app .main-price-hdr,
+#app .sent-value,
+#app .whale-detail,
+#app .sig-pattern,
+#app .sb-row,
+#app .sb-row span,
+#app .fm-ledger-label,
+#app .conf-filter-wrap label {
+  color: #0A0B0D !important;
+}
+#app .plg-title small,
+#app .plg-desc,
+#app .plg-stats,
+#app .sc-desc,
+#app .ceg-desc,
+#app .arp-text,
+#app .rr-label,
+#app .kyc-file-label,
+#app .ff-security span,
+#app .ch-subtitle,
+#app .ret-sub,
+#app .dcl-sub,
+#app .whale-detail,
+#app .sig-pattern,
+#app .conf-filter-wrap label {
+  color: #5B616E !important;
+}
+#app .ff-security a,
+#app .ff-security a:visited {
+  color: #0052FF !important;
+}
+#app .copy-engine-gate,
+#app .strat-card,
+#app .ceg-strategy,
+html[data-mode="dark"] #app .copy-engine-gate,
+html[data-mode="dark"] #app .strat-card,
+html[data-mode="dark"] #app .ceg-strategy {
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .plg-title,
+html[data-mode="dark"] #app .plg-title b,
+html[data-mode="dark"] #app .plg-stats b,
+html[data-mode="dark"] #app .sc-name,
+html[data-mode="dark"] #app .strat-card,
+html[data-mode="dark"] #app .strat-card b,
+html[data-mode="dark"] #app .ceg-title,
+html[data-mode="dark"] #app .ceg-s-name,
+html[data-mode="dark"] #app .ff-security,
+html[data-mode="dark"] #app .whale-symbol,
+html[data-mode="dark"] #app .sig-symbol,
+html[data-mode="dark"] #app .ac-name,
+html[data-mode="dark"] #app .main-price-hdr,
+html[data-mode="dark"] #app .sent-value,
+html[data-mode="dark"] #app .sb-row,
+html[data-mode="dark"] #app .fm-ledger-label,
+html[data-mode="dark"] #app .copy-engine-gate,
+html[data-mode="dark"] #app .strat-card,
+html[data-mode="dark"] #app .ceg-strategy {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .plg-title small,
+html[data-mode="dark"] #app .plg-desc,
+html[data-mode="dark"] #app .plg-stats,
+html[data-mode="dark"] #app .sc-desc,
+html[data-mode="dark"] #app .ceg-desc,
+html[data-mode="dark"] #app .arp-text,
+html[data-mode="dark"] #app .rr-label,
+html[data-mode="dark"] #app .kyc-file-label,
+html[data-mode="dark"] #app .ff-security span,
+html[data-mode="dark"] #app .whale-detail,
+html[data-mode="dark"] #app .sig-pattern,
+html[data-mode="dark"] #app .conf-filter-wrap label {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app .ff-security a {
+  color: #8FB4FF !important;
+}
+#app .ff-support,
+#app .ff-support span,
+#app .ff-security,
+#app .ff-security span {
+  color: #5B616E !important;
+}
+#app .ff-support a,
+#app .ff-security a {
+  color: #0052FF !important;
+}
+#app .ceg-s-desc,
+#app .ceg-s-meta,
+#app .ceg-strategy span,
+#app .ceg-btn.disabled {
+  color: #5B616E !important;
+}
+#app .ceg-btn.disabled {
+  background: #EEF0F3 !important;
+  border-color: #DEE1E6 !important;
+}
+#app .sc-price,
+#app .plg-price {
+  color: #0052FF !important;
+}
+#app .plg-icon {
+  background: #F7F7F7 !important;
+  color: #0052FF !important;
+}
+html[data-mode="dark"] #app .ff-support,
+html[data-mode="dark"] #app .ff-support span,
+html[data-mode="dark"] #app .ceg-s-desc,
+html[data-mode="dark"] #app .ceg-s-meta,
+html[data-mode="dark"] #app .ceg-strategy span,
+html[data-mode="dark"] #app .ceg-btn.disabled {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #app .ff-support a {
+  color: #8FB4FF !important;
+}
+html[data-mode="dark"] #app .ceg-btn.disabled {
+  background: #0A0B0D !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #app .sc-price,
+html[data-mode="dark"] #app .plg-price,
+html[data-mode="dark"] #app .plg-icon {
+  color: #8FB4FF !important;
+}
+html[data-mode="dark"] #app .plg-icon {
+  background: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .filter-btn:not(.active),
+html[data-mode="dark"] #app .bch-filter:not(.active),
+html[data-mode="dark"] #app .tf-btn:not(.active),
+html[data-mode="dark"] #app .ot-btn:not(.active) {
+  background: #16181C !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: 1px solid #2C2F36 !important;
+}
+html[data-mode="dark"] #desk-account .desk-kicker,
+html[data-mode="dark"] #desk-account .desk-account-path b,
+html[data-mode="dark"] #app .mono.up,
+html[data-mode="dark"] #app table .up,
+html[data-mode="dark"] #app td.up,
+html[data-mode="dark"] #app .sig-dir-badge.long,
+html[data-mode="dark"] #login-screen .desk-kicker {
+  color: #8FB4FF !important;
+}
+html[data-mode="dark"] #app .market-table td span:not(.sig-dir-badge) {
+  color: #C5CAD3 !important;
+}
+
+@media (max-width: 900px) {
+  #desk-account .desk-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #login-screen .desk-vault-3d .vault-stage,
+  html[data-mode="dark"] #login-screen .desk-vault-3d .vault-stage {
+    transform: perspective(1200px) rotateX(6deg) rotateY(-10deg) !important;
+  }
+  #login-screen .wallet-device,
+  html[data-mode="dark"] #login-screen .wallet-device {
+    transform: none !important;
+  }
+}
+
+/* Final pass: market colors, visible dark text, mobile photos, clean surfaces, iPad ads, Coinbase balance. */
+#login-screen .chain-chg.is-up,
+#login-screen .chain-print.is-up,
+#login-screen .chain-change.up,
+html[data-mode="dark"] #login-screen .chain-chg.is-up,
+html[data-mode="dark"] #login-screen .chain-print.is-up,
+html[data-mode="dark"] #login-screen .chain-change.up,
+#app .up,
+#app .positive,
+#app .mpb-chg.up,
+#app .ticker-item.up span,
+#app .main-change-hdr.up,
+#app .terminal-live-chg.up,
+#app .cs-val.up,
+#app .mp-change.up,
+#app .ct-pos-pnl.up,
+#app .ac-change.up,
+#app table .up,
+#app td.up,
+#app .mono.up,
+#app .glass-card .up,
+#app .pki-value.up,
+html[data-mode="dark"] #app .up,
+html[data-mode="dark"] #app .mpb-chg.up,
+html[data-mode="dark"] #app .ticker-item.up span,
+html[data-mode="dark"] #app .main-change-hdr.up,
+html[data-mode="dark"] #app .terminal-live-chg.up,
+html[data-mode="dark"] #app table .up,
+html[data-mode="dark"] #app td.up,
+html[data-mode="dark"] #app .mono.up,
+html[data-mode="dark"] #app .pki-value.up,
+html[data-mode="dark"] #app .market-table td span.up,
+html[data-mode="dark"] #app .market-table td.up {
+  color: #05B169 !important;
+}
+#login-screen .chain-chg.is-down,
+#login-screen .chain-print.is-down,
+#login-screen .chain-change.down,
+html[data-mode="dark"] #login-screen .chain-chg.is-down,
+html[data-mode="dark"] #login-screen .chain-print.is-down,
+html[data-mode="dark"] #login-screen .chain-change.down,
+#app .down,
+#app .negative,
+#app .mpb-chg.down,
+#app .ticker-item.down span,
+#app .main-change-hdr.down,
+#app .terminal-live-chg.down,
+#app .cs-val.down,
+#app .mp-change.down,
+#app .ct-pos-pnl.down,
+#app .ac-change.down,
+#app table .down,
+#app td.down,
+#app .mono.down,
+#app .glass-card .down,
+html[data-mode="dark"] #app .down,
+html[data-mode="dark"] #app .mpb-chg.down,
+html[data-mode="dark"] #app .ticker-item.down span,
+html[data-mode="dark"] #app .main-change-hdr.down,
+html[data-mode="dark"] #app .terminal-live-chg.down,
+html[data-mode="dark"] #app table .down,
+html[data-mode="dark"] #app td.down,
+html[data-mode="dark"] #app .mono.down,
+html[data-mode="dark"] #app .market-table td span.down,
+html[data-mode="dark"] #app .market-table td.down {
+  color: #CF202F !important;
+}
+#app .attr-bar-fill.up { background: #05B169 !important; }
+#app .attr-bar-fill.down { background: #CF202F !important; }
+#app .bch-rating,
+#app .bch-stat > i,
+#app .bch-step-icon,
+#app .bch-wr-icon {
+  background: #FFFFFF !important;
+  color: #0052FF !important;
+  border: 1px solid #DEE1E6 !important;
+}
+html[data-mode="dark"] #app .bch-rating,
+html[data-mode="dark"] #app .bch-stat > i,
+html[data-mode="dark"] #app .bch-step-icon,
+html[data-mode="dark"] #app .bch-wr-icon {
+  background: #0A0B0D !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+#app .ob-row.ask .ob-depth-bar { background: rgba(207, 32, 47, 0.22) !important; }
+#app .ob-row.bid .ob-depth-bar { background: rgba(5, 177, 105, 0.22) !important; }
+html[data-mode="dark"] #app .ob-row.ask .ob-depth-bar { background: rgba(207, 32, 47, 0.28) !important; }
+html[data-mode="dark"] #app .ob-row.bid .ob-depth-bar { background: rgba(5, 177, 105, 0.28) !important; }
+
+html[data-mode="dark"] #login-screen .desk-vision-card strong,
+html[data-mode="dark"] #login-screen .desk-place strong,
+html[data-mode="dark"] #login-screen .desk-vision-card span,
+html[data-mode="dark"] #login-screen .desk-place span,
+html[data-mode="dark"] #login-screen .desk-vision-card figcaption,
+html[data-mode="dark"] #login-screen .desk-place figcaption,
+html[data-mode="dark"] #login-screen .desk-plan-duration,
+html[data-mode="dark"] #login-screen .desk-plan-span,
+html[data-mode="dark"] #login-screen .desk-plan-earn-label,
+html[data-mode="dark"] #login-screen .desk-plan-more-body,
+html[data-mode="dark"] #login-screen .desk-plan h3,
+html[data-mode="dark"] #login-screen .desk-plan strong,
+html[data-mode="dark"] #login-screen .desk-plan span,
+html[data-mode="dark"] #login-screen .faq-question,
+html[data-mode="dark"] #login-screen .desk-faq .faq-question,
+html[data-mode="dark"] #login-screen .faq-answer,
+html[data-mode="dark"] #login-screen .desk-faq .faq-answer,
+html[data-mode="dark"] #login-screen .chain-head,
+html[data-mode="dark"] #login-screen .chain-head span,
+html[data-mode="dark"] #login-screen .chain-name em,
+html[data-mode="dark"] #login-screen .chain-name strong,
+html[data-mode="dark"] #login-screen .chain-price,
+html[data-mode="dark"] #login-screen .chain-tape-label,
+html[data-mode="dark"] #login-screen .desk-path span,
+html[data-mode="dark"] #login-screen .desk-path em,
+html[data-mode="dark"] #login-screen .desk-calc label,
+html[data-mode="dark"] #login-screen .desk-quote span,
+html[data-mode="dark"] #login-screen .learn-card p,
+html[data-mode="dark"] #login-screen .desk-foot-grid p,
+html[data-mode="dark"] #login-screen .desk-foot-copy,
+html[data-mode="dark"] #login-screen .wallet-copy p,
+html[data-mode="dark"] #login-screen .desk-plan-note,
+html[data-mode="dark"] #login-screen #desk-support,
+html[data-mode="dark"] #login-screen .ad-board .ad-rail li span,
+html[data-mode="dark"] #login-screen .ad-board .ascent-cinema-count,
+html[data-mode="dark"] #login-screen .ad-now,
+html[data-mode="dark"] #login-screen .ad-earn-grid span,
+html[data-mode="dark"] #login-screen .ad-earn-grid strong {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .desk-vision-card figcaption,
+html[data-mode="dark"] #login-screen .desk-place figcaption {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+}
+
+#app,
+#main-content,
+#app .content-section,
+#app .glass-card,
+#app .kpi-card,
+#app .ai-layer-card,
+#app .bch-card,
+#app .bch-stat,
+#app .bch-how-it-works,
+#app .bch-disclaimer,
+#app .bch-filter-bar,
+#app .bch-wallet-reminder,
+#app .bch-card-footer,
+#app .bch-feat,
+#app .bch-meta-row,
+#app .bch-wr-addr,
+#app .port-kpi-item,
+#app .pki-cyan,
+#app .pki-green,
+#app .pki-purple,
+#app .pki-orange,
+#app .pki-red,
+#app .mkt-tab,
+#app .market-info-banner,
+#app .filter-bar,
+#app .order-book-card,
+#app .terminal-chart-card,
+#app .order-form-card,
+#app .wallet-funding-card,
+#app .wallet-item,
+#app .fund-method-card,
+#app .status-pill,
+#app .llc-green,
+#app .fomo-live,
+#app .copy-engine-live .ceg-icon,
+#app .ceg-badge.live,
+#app .signal-card,
+#app .plugin-card,
+#app .sec-card,
+#app .analytics-card,
+#desk-account .desk-account-intro,
+#desk-account .desk-metric,
+#desk-account .desk-account-path li,
+#desk-account .desk-holdings-panel,
+#desk-account .desk-open-panel,
+#desk-account .desk-deposit-panel,
+#desk-account .desk-invest,
+#desk-account .desk-deposit-rail,
+#desk-account .desk-balance-hero {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #DEE1E6 !important;
+}
+#app .mkt-tab.active,
+#app .filter-btn.active,
+#app .bch-filter.active {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+  border-color: #0052FF !important;
+}
+html[data-mode="dark"] #app,
+html[data-mode="dark"] #main-content,
+html[data-mode="dark"] #app .content-section {
+  background: #0A0B0D !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .glass-card,
+html[data-mode="dark"] #app .kpi-card,
+html[data-mode="dark"] #app .ai-layer-card,
+html[data-mode="dark"] #app .bch-card,
+html[data-mode="dark"] #app .bch-stat,
+html[data-mode="dark"] #app .bch-how-it-works,
+html[data-mode="dark"] #app .bch-disclaimer,
+html[data-mode="dark"] #app .bch-filter-bar,
+html[data-mode="dark"] #app .bch-wallet-reminder,
+html[data-mode="dark"] #app .bch-card-footer,
+html[data-mode="dark"] #app .bch-feat,
+html[data-mode="dark"] #app .bch-meta-row,
+html[data-mode="dark"] #app .bch-wr-addr,
+html[data-mode="dark"] #app .port-kpi-item,
+html[data-mode="dark"] #app .pki-cyan,
+html[data-mode="dark"] #app .pki-green,
+html[data-mode="dark"] #app .pki-purple,
+html[data-mode="dark"] #app .pki-orange,
+html[data-mode="dark"] #app .pki-red,
+html[data-mode="dark"] #app .mkt-tab,
+html[data-mode="dark"] #app .market-info-banner,
+html[data-mode="dark"] #app .filter-bar,
+html[data-mode="dark"] #app .order-book-card,
+html[data-mode="dark"] #app .terminal-chart-card,
+html[data-mode="dark"] #app .order-form-card,
+html[data-mode="dark"] #app .wallet-funding-card,
+html[data-mode="dark"] #app .wallet-item,
+html[data-mode="dark"] #app .fund-method-card,
+html[data-mode="dark"] #app .status-pill,
+html[data-mode="dark"] #app .llc-green,
+html[data-mode="dark"] #app .fomo-live,
+html[data-mode="dark"] #app .copy-engine-live .ceg-icon,
+html[data-mode="dark"] #app .ceg-badge.live,
+html[data-mode="dark"] #app .signal-card,
+html[data-mode="dark"] #app .plugin-card,
+html[data-mode="dark"] #app .sec-card,
+html[data-mode="dark"] #app .analytics-card,
+html[data-mode="dark"] #desk-account .desk-account-intro,
+html[data-mode="dark"] #desk-account .desk-metric,
+html[data-mode="dark"] #desk-account .desk-account-path li,
+html[data-mode="dark"] #desk-account .desk-holdings-panel,
+html[data-mode="dark"] #desk-account .desk-open-panel,
+html[data-mode="dark"] #desk-account .desk-deposit-panel,
+html[data-mode="dark"] #desk-account .desk-invest,
+html[data-mode="dark"] #desk-account .desk-deposit-rail,
+html[data-mode="dark"] #desk-account .desk-balance-hero {
+  background: #16181C !important;
+  background-image: none !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .mkt-tab.active,
+html[data-mode="dark"] #app .filter-btn.active,
+html[data-mode="dark"] #app .bch-filter.active {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+}
+
+#login-screen .ascent-cinema.ad-board,
+html[data-mode="dark"] #login-screen .ascent-cinema.ad-board {
+  position: relative;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 42px 28px 24px !important;
+  border-radius: 42px !important;
+  background: linear-gradient(165deg, #F7F7F8, #D8D8DD 46%, #C5C5CA) !important;
+  border: 1px solid #B4B4BA !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 28px 56px rgba(10, 11, 13, 0.16) !important;
+  color: #0A0B0D !important;
+}
+#login-screen .ascent-cinema.ad-board::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #8E8E93;
+  box-shadow: inset 0 0 0 2px #636366;
+}
+#login-screen .ad-board .ascent-cinema-viewport,
+#login-screen .ad-board .ad-frame,
+#login-screen .ad-board .ad-stage,
+#login-screen .ad-board .ad-chart-shell {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #0A0B0D !important;
+  border-color: #DEE1E6 !important;
+}
+#login-screen .ad-board .ascent-cinema-viewport {
+  border-radius: 18px !important;
+  padding: 16px !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#login-screen .ad-board .ad-now,
+#login-screen .ad-board .ad-rail li span,
+#login-screen .ad-board .ascent-cinema-count,
+#login-screen .ad-board .ad-earn-grid strong,
+#login-screen .ad-board .ad-earn-grid span,
+#login-screen .ad-board .ad-wallet span,
+#login-screen .ad-board .ad-wallet code,
+#login-screen .ad-board .ad-position span,
+#login-screen .ad-board .ad-position strong,
+#login-screen .ad-board .ad-desk-bar,
+#login-screen .ad-board .ad-desk-bar span {
+  color: #0A0B0D !important;
+}
+#login-screen .ad-board .ad-stage,
+#login-screen .ad-board .ad-chart-shell {
+  border: 1px solid #DEE1E6 !important;
+  box-shadow: none !important;
+}
+#login-screen .ad-board .ad-desk-bar {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF !important;
+}
+#login-screen .ad-board .ad-node {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#login-screen .ad-board .ad-wallet,
+#login-screen .ad-board .ad-earn-grid div {
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#login-screen .ad-board .ad-desk-bar .ad-live,
+#login-screen .ad-board .ad-live {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+}
+#login-screen .ad-board #ascent-ad-chart {
+  background: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .ascent-cinema.ad-board {
+  background: linear-gradient(165deg, #3A3A3C, #1C1C1E 48%, #0A0B0D) !important;
+  border-color: #4A4A4C !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 28px 56px rgba(0, 0, 0, 0.42) !important;
+}
+html[data-mode="dark"] #login-screen .ascent-cinema.ad-board::before {
+  background: #636366;
+  box-shadow: inset 0 0 0 2px #3A3A3C;
+}
+html[data-mode="dark"] #login-screen .ad-board .ascent-cinema-viewport,
+html[data-mode="dark"] #login-screen .ad-board .ad-frame,
+html[data-mode="dark"] #login-screen .ad-board .ad-rail li,
+html[data-mode="dark"] #login-screen .ad-board .ad-earn-grid div {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .ad-board .ad-stage,
+html[data-mode="dark"] #login-screen .ad-board .ad-chart-shell {
+  background: #0A0B0D !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .ad-board .ad-now,
+html[data-mode="dark"] #login-screen .ad-board .ad-rail li span,
+html[data-mode="dark"] #login-screen .ad-board .ascent-cinema-count,
+html[data-mode="dark"] #login-screen .ad-board .ad-earn-grid span,
+html[data-mode="dark"] #login-screen .ad-board .ad-earn-grid strong,
+html[data-mode="dark"] #login-screen .ad-board .ad-wallet span,
+html[data-mode="dark"] #login-screen .ad-board .ad-wallet code,
+html[data-mode="dark"] #login-screen .ad-board .ad-position span,
+html[data-mode="dark"] #login-screen .ad-board .ad-position strong,
+html[data-mode="dark"] #login-screen .ad-board .ad-desk-bar,
+html[data-mode="dark"] #login-screen .ad-board .ad-desk-bar span,
+html[data-mode="dark"] #login-screen .ad-board .ad-node {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .ad-board .ad-desk-bar,
+html[data-mode="dark"] #login-screen .ad-board .ad-wallet,
+html[data-mode="dark"] #login-screen .ad-board .ad-node {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-screen .ad-board #ascent-ad-chart {
+  background: #0A0B0D !important;
+}
+
+#desk-account .desk-next[hidden],
+#desk-account .desk-account-path[hidden] {
+  display: none !important;
+}
+#desk-account.desk-account-coinbase {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 0 32px;
+}
+#desk-account .desk-balance-hero {
+  padding: 8px 0 20px !important;
+  background: transparent !important;
+  border: 0 !important;
+  min-height: 0 !important;
+}
+#desk-account .desk-balance-hero .desk-kicker {
+  margin: 0 0 8px;
+  color: #5B616E !important;
+  font-size: 14px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#desk-account.desk-account-coinbase .desk-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+#desk-account.desk-account-coinbase .desk-metric {
+  min-height: 0 !important;
+  padding: 14px 16px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+#desk-account.desk-account-coinbase .desk-metric.is-hero {
+  grid-column: 1 / -1;
+  padding: 8px 0 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+#desk-account.desk-account-coinbase .desk-metric.is-hero span {
+  display: none !important;
+}
+#desk-account.desk-account-coinbase .desk-metric.is-hero strong {
+  font-size: 48px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+  color: #0A0B0D !important;
+}
+#desk-account .desk-balance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+#desk-account .desk-btn-quiet {
+  background: #EEF0F3 !important;
+  color: #0A0B0D !important;
+  border: 0 !important;
+  border-radius: 100px !important;
+  padding: 12px 18px !important;
+  font-weight: 600 !important;
+}
+#desk-account .desk-account-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+}
+#desk-account .desk-holdings-panel,
+#desk-account .desk-open-panel,
+#desk-account .desk-deposit-panel {
+  min-height: 0 !important;
+  padding: 20px !important;
+}
+#desk-account .desk-panel-head h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+html[data-mode="dark"] #desk-account .desk-balance-hero .desk-kicker,
+html[data-mode="dark"] #desk-account.desk-account-coinbase .desk-metric span {
+  color: #C5CAD3 !important;
+}
+html[data-mode="dark"] #desk-account.desk-account-coinbase .desk-metric.is-hero {
+  background: transparent !important;
+  border: 0 !important;
+}
+html[data-mode="dark"] #desk-account.desk-account-coinbase .desk-metric.is-hero strong,
+html[data-mode="dark"] #desk-account .desk-panel-head h3 {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #desk-account .desk-btn-quiet {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 1100px) {
+  #login-screen .desk-vision-card,
+  #login-screen .desk-vision-card img {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  #login-screen .desk-vision-card {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  #login-screen .desk-vision-card img {
+    width: 100% !important;
+    height: 340px !important;
+    min-height: 340px !important;
+    object-fit: cover !important;
+  }
+  #login-screen .desk-vision-2 img { object-position: 78% 42% !important; }
+  #login-screen .desk-vision-3 img { object-position: center 68% !important; }
+  #login-screen .desk-vision-card::after { display: none !important; }
+  #login-screen .desk-vision-card figcaption {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  #login-screen .ascent-cinema.ad-board {
+    padding: 36px 14px 16px !important;
+    border-radius: 28px !important;
+  }
+  #login-screen .ad-board .ad-frame {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+  }
+  #desk-account.desk-account-coinbase .desk-metric.is-hero strong {
+    font-size: 40px !important;
+  }
+}
+
+/* Final contrast and surface pass: white light canvas, dark cards, readable market text. */
+#app,
+#app.app-visible,
+#main-content,
+#app #main-content,
+#app .content-section {
+  background: #FFFFFF !important;
+  background-image: none !important;
+}
+#desk-account .desk-btn-quiet,
+#sidebar .nav-item.active,
+#sidebar .nav-item:hover,
+#app .ceg-btn.disabled {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#sidebar .nav-item.active {
+  box-shadow: inset 3px 0 0 #0052FF !important;
+}
+#app .fm-tab {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#app .ob-row.ask .ob-price { color: #CF202F !important; }
+#app .ob-row.bid .ob-price { color: #05B169 !important; }
+
+html[data-mode="dark"] #app,
+html[data-mode="dark"] #app.app-visible,
+html[data-mode="dark"] #main-content,
+html[data-mode="dark"] #app #main-content,
+html[data-mode="dark"] #app .content-section {
+  background: #0A0B0D !important;
+  background-image: none !important;
+}
+html[data-mode="dark"] #sidebar .nav-item.active,
+html[data-mode="dark"] #sidebar .nav-item:hover,
+html[data-mode="dark"] #desk-account .desk-btn-quiet,
+html[data-mode="dark"] #app .ceg-btn.disabled {
+  background: #16181C !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #app .bch-cta,
+html[data-mode="dark"] #app .sc-levels,
+html[data-mode="dark"] #app .sc-levels span,
+html[data-mode="dark"] #app .sec-label,
+html[data-mode="dark"] #app .ob-header-row,
+html[data-mode="dark"] #app .ob-header-row span,
+html[data-mode="dark"] #app .ob-asks,
+html[data-mode="dark"] #app .ob-bids,
+html[data-mode="dark"] #app .ob-row,
+html[data-mode="dark"] #app .ob-row span,
+html[data-mode="dark"] #app .ob-mid-price,
+html[data-mode="dark"] #app .ob-spread-label,
+html[data-mode="dark"] #app .insight-icon,
+html[data-mode="dark"] #app .mkt-tab,
+html[data-mode="dark"] #app .mkt-tab:not(.active),
+html[data-mode="dark"] #app .mkt-tab:not(.active) i,
+html[data-mode="dark"] #app .mkt-tab .mkt-label,
+html[data-mode="dark"] #app .mkt-tab .mkt-name,
+html[data-mode="dark"] #app .mkt-tab:not(.active) .mkt-name,
+html[data-mode="dark"] #app .mkt-tab .mkt-desc,
+html[data-mode="dark"] #app .mkt-tab .mkt-badge,
+html[data-mode="dark"] #app .wi-symbol,
+html[data-mode="dark"] #app .wi-full,
+html[data-mode="dark"] #app .wi-meta,
+html[data-mode="dark"] #app .por-item,
+html[data-mode="dark"] #app .por-item span,
+html[data-mode="dark"] #app .ch-title,
+html[data-mode="dark"] #app .alc-title,
+html[data-mode="dark"] #app .kyc-field,
+html[data-mode="dark"] #app .kyc-field label,
+html[data-mode="dark"] #app #section-transparency span:not(.up):not(.down),
+html[data-mode="dark"] #app #section-transparency td:not(.up):not(.down),
+html[data-mode="dark"] #app #section-transparency th {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .down { color: #CF202F !important; }
+html[data-mode="dark"] #app .up { color: #05B169 !important; }
+html[data-mode="dark"] #app .ob-row.ask .ob-price { color: #CF202F !important; }
+html[data-mode="dark"] #app .ob-row.bid .ob-price { color: #05B169 !important; }
+html[data-mode="dark"] #app .fm-tab {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border: 1px solid #2C2F36 !important;
+}
+html[data-mode="dark"] #app .fm-tab.active,
+html[data-mode="dark"] #app .mkt-tab.active,
+html[data-mode="dark"] #app .mkt-tab.active .mkt-name,
+html[data-mode="dark"] #app .mkt-tab.active .mkt-desc {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .health-grade,
+html[data-mode="dark"] #app .health-num {
+  background: transparent !important;
+}
+
+/* Desk pages, horizontal functions, live marks, and iPad ads. */
+.desk-page,
+#search-overlay.search-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 12000 !important;
+  display: none !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  padding: 18px 14px 28px !important;
+  overflow: auto !important;
+  background: rgba(10, 11, 13, 0.46) !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+.desk-page[hidden],
+#search-overlay[hidden] {
+  display: none !important;
+}
+.desk-page.open,
+#search-overlay.search-overlay.open {
+  display: flex !important;
+  pointer-events: auto !important;
+}
+.desk-page-card,
+#search-overlay .search-modal {
+  width: min(760px, 100%) !important;
+  max-width: 760px !important;
+  margin: 0 !important;
+  padding: 22px !important;
+  border-radius: 28px !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+  box-shadow: 0 24px 60px rgba(10, 11, 13, 0.22) !important;
+  transform: none !important;
+}
+.desk-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.desk-page-kicker {
+  margin: 0 0 4px;
+  color: #0052FF;
+  font-size: 13px;
+  font-weight: 700;
+}
+.desk-page-head h2,
+.desk-page-card h2 {
+  margin: 0;
+  color: #0A0B0D !important;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+}
+.desk-page-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.section-fn-row,
+.mmm-grid.section-fn-row,
+#mobile-more-menu .mmm-grid-expanded {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 8px !important;
+  grid-template-columns: none !important;
+}
+.section-fn,
+#mobile-more-menu .mmm-item {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-height: 42px;
+  padding: 10px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid #DEE1E6 !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+.section-fn:hover,
+#mobile-more-menu .mmm-item:hover,
+.section-fn.is-active {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+  border-color: #0052FF !important;
+}
+#search-overlay .search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #DEE1E6;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+#search-input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0A0B0D !important;
+  font-size: 16px;
+}
+#search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(62vh, 640px);
+  margin-top: 14px;
+  overflow: auto;
+}
+.search-result-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100%;
+  padding: 10px 12px !important;
+  border: 1px solid #DEE1E6 !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  text-align: left;
+  cursor: pointer;
+}
+.sri-symbol { min-width: 88px; font-weight: 800; color: #0A0B0D !important; }
+.sri-name { flex: 1; color: #5B616E !important; }
+.sri-price { font-weight: 700; color: #0A0B0D !important; }
+.sri-chg { font-weight: 700; }
+.search-result-item {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr) auto !important;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 2px;
+}
+.search-result-item .asset-mark { grid-row: 1 / span 2; align-self: center; }
+.search-result-item .sri-symbol { grid-column: 2; grid-row: 1; }
+.search-result-item .sri-name { grid-column: 2; grid-row: 2; }
+.search-result-item .sri-price { grid-column: 3; grid-row: 1; text-align: right; }
+.search-result-item .sri-chg { grid-column: 3; grid-row: 2; text-align: right; }
+.desk-page .np-item,
+.desk-page .np-item b,
+.desk-page .np-item small,
+.desk-page .btn-text {
+  color: #0A0B0D !important;
+}
+.desk-page .np-item {
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+}
+@media (max-width: 768px) {
+  #app .topbar { padding-right: 8px !important; }
+  #app .topbar-right { max-width: calc(100vw - 78px); overflow: visible; gap: 4px !important; }
+  #app .zen-theme { padding: 6px 8px !important; font-size: 12px !important; }
+  #app .zen-lang [data-lang-name],
+  #app .hdr-stat,
+  #app .hdr-time-block { display: none !important; }
+  #app .user-capsule { max-width: 40px; margin-right: 0; }
+  #app .topbar-right { padding-right: 8px; }
+  #app .icon-btn { width: 34px; height: 34px; }
+  #app .user-meta, #app .user-capsule .fa-chevron-down { display: none !important; }
+  #search-overlay .search-modal,
+  .desk-page-card { width: 100% !important; }
+}
+.search-result-item .up, .chain-chg.is-up, .live-chg.up { color: #05B169 !important; }
+.search-result-item .down, .chain-chg.is-down, .live-chg.down { color: #CF202F !important; }
+.profile-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.profile-hero strong,
+.profile-hero span,
+.profile-hero em {
+  display: block;
+}
+.profile-hero strong { color: #0A0B0D; font-size: 22px; }
+.profile-hero span, .profile-hero em { color: #5B616E; font-style: normal; }
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0052FF;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 800;
+}
+.profile-logout { margin-top: 18px; }
+#app.app-visible #topbar,
+#app.app-visible .topbar {
+  z-index: 11000 !important;
+}
+#user-dropdown,
+#user-dropdown.open {
+  z-index: 11010 !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#user-dropdown .ud-item,
+#user-dropdown .ud-item i {
+  color: #0A0B0D !important;
+  background: transparent !important;
+}
+#user-dropdown .ud-item.danger,
+#user-dropdown .ud-item.danger i { color: #CF202F !important; }
+#notif-panel,
+#alert-panel { display: none !important; }
+.ticker-item { display: inline-flex; align-items: center; gap: 6px; }
+.ticker-item .asset-mark { width: 18px; height: 18px; flex-basis: 18px; }
+.live-up { animation: live-up .5s ease; }
+.live-down { animation: live-down .5s ease; }
+@keyframes live-up { from { background: rgba(5, 177, 105, .28); } to { background: transparent; } }
+@keyframes live-down { from { background: rgba(207, 32, 47, .22); } to { background: transparent; } }
+.chain-price.live-up, .chain-price.live-down { border-radius: 8px; }
+
+@media (max-width: 768px) {
+  #login-screen .desk-hero-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+  #login-screen .desk-hero-actions .desk-btn {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+  #app .mobile-bottom-nav,
+  .mobile-bottom-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #DEE1E6 !important;
+  }
+  .mbn-item {
+    flex-direction: row !important;
+    background: #FFFFFF !important;
+    color: #0A0B0D !important;
+    border: 1px solid #DEE1E6 !important;
+  }
+  .mbn-item.active {
+    background: #0052FF !important;
+    color: #FFFFFF !important;
+    border-color: #0052FF !important;
+  }
+  #mobile-more-menu .mmm-panel {
+    background: #FFFFFF !important;
+    color: #0A0B0D !important;
+    border-top: 1px solid #DEE1E6 !important;
+  }
+  #mobile-more-menu .mmm-header span { color: #0A0B0D !important; }
+}
+
+#login-screen .ascent-cinema.ad-board.ipad-device {
+  position: relative;
+  max-width: 980px;
+  margin: 12px auto 28px;
+  padding: 54px 22px 28px !important;
+  border-radius: 42px !important;
+  border: 16px solid #C8C8CE !important;
+  background:
+    linear-gradient(180deg, #F7F7F8, #D8D8DD 42%, #B7B7BE) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 3px #EFEFF2,
+    0 34px 70px rgba(10, 11, 13, 0.22) !important;
+  animation: ipad-float 7.5s ease-in-out infinite;
+}
+#login-screen .ipad-hardware {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+#login-screen .ipad-speaker {
+  width: 72px;
+  height: 7px;
+  border-radius: 999px;
+  background: #8E8E93;
+}
+#login-screen .ipad-camera {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2C2C2E;
+  box-shadow: inset 0 0 0 2px #636366, 0 0 0 3px #D1D1D6;
+}
+#login-screen .ascent-cinema.ad-board.ipad-device::before { display: none !important; }
+#login-screen .ipad-home {
+  width: 132px;
+  height: 6px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: #0A0B0D;
+}
+#login-screen .ad-board .ascent-cinema-viewport {
+  border-radius: 22px !important;
+  overflow: hidden;
+  background: #FFFFFF !important;
+  min-height: 280px;
+}
+#login-screen .ascent-cinema-track {
+  transition: transform 720ms cubic-bezier(.22, .8, .24, 1);
+}
+#login-screen .ascent-cinema.ipad-slide .ascent-cinema-viewport {
+  animation: ipad-screen .72s ease;
+}
+@keyframes ipad-float {
+  0%, 100% { transform: translateY(0) rotate(-0.35deg); }
+  50% { transform: translateY(-10px) rotate(0.35deg); }
+}
+@keyframes ipad-screen {
+  0% { filter: brightness(1.08); }
+  100% { filter: brightness(1); }
+}
+@media (max-width: 979px) {
+  #login-screen .ad-board .ad-rail {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+  }
+  #login-screen .ad-board .ad-rail li {
+    flex: 0 0 190px !important;
+    width: 190px !important;
+    min-height: 64px !important;
+  }
+  #login-screen .ad-board .ascent-cinema-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    grid-template-columns: none !important;
+    gap: 8px !important;
+  }
+  #login-screen .ad-board .ascent-cinema-nav button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
+html[data-mode="dark"] .desk-page-card,
+html[data-mode="dark"] #search-overlay .search-modal,
+html[data-mode="dark"] .search-result-item,
+html[data-mode="dark"] #search-overlay .search-input-wrap,
+html[data-mode="dark"] #section-profile .profile-hero,
+html[data-mode="dark"] #mobile-more-menu .mmm-panel {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] .desk-page-head h2,
+html[data-mode="dark"] .profile-hero strong,
+html[data-mode="dark"] .sri-symbol,
+html[data-mode="dark"] #search-input,
+html[data-mode="dark"] .section-fn,
+html[data-mode="dark"] #mobile-more-menu .mmm-item,
+html[data-mode="dark"] #user-dropdown .ud-item,
+html[data-mode="dark"] #user-dropdown .ud-item i,
+html[data-mode="dark"] #mobile-more-menu .mmm-header span {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] .profile-hero span,
+html[data-mode="dark"] .profile-hero em,
+html[data-mode="dark"] .sri-name { color: #C5CAD3 !important; }
+html[data-mode="dark"] .sri-price,
+html[data-mode="dark"] .desk-page .np-item,
+html[data-mode="dark"] .desk-page .np-item b,
+html[data-mode="dark"] .desk-page .np-item small,
+html[data-mode="dark"] .desk-page .btn-text {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] .desk-page .np-item {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] .section-fn,
+html[data-mode="dark"] #mobile-more-menu .mmm-item,
+html[data-mode="dark"] .mbn-item {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] .mbn-item.active,
+html[data-mode="dark"] .section-fn:hover,
+html[data-mode="dark"] #mobile-more-menu .mmm-item:hover {
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #app .mobile-bottom-nav,
+html[data-mode="dark"] .mobile-bottom-nav {
+  background: #0A0B0D !important;
+  border-bottom-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #user-dropdown { background: #16181C !important; }
+html[data-mode="dark"] #user-dropdown .ud-item.danger,
+html[data-mode="dark"] #user-dropdown .ud-item.danger i { color: #CF202F !important; }
+html[data-mode="dark"] #login-screen .ascent-cinema.ad-board.ipad-device {
+  border-color: #3A3A3C !important;
+  background: linear-gradient(180deg, #3A3A3C, #1C1C1E 46%, #0A0B0D) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 3px #2C2C2E,
+    0 34px 70px rgba(0, 0, 0, 0.48) !important;
+}
+html[data-mode="dark"] #login-screen .ipad-home { background: #F2F2F7; }
+html[data-mode="dark"] #login-screen .ad-board .ascent-cinema-viewport,
+html[data-mode="dark"] #login-screen .ad-board .ad-stage,
+html[data-mode="dark"] #login-screen .ad-board .ad-chart-shell {
+  background: #0A0B0D !important;
+  color: #FFFFFF !important;
+}
+#app .market-table-card {
+  overflow-x: auto !important;
+}
+@media (max-width: 768px) {
+  #app .market-table th:nth-child(1),
+  #app .market-table td:nth-child(1),
+  #app .market-table th:nth-child(n+5),
+  #app .market-table td:nth-child(n+5) { display: none !important; }
+  #app .market-table { width: 100% !important; min-width: 0 !important; table-layout: fixed !important; }
+  #app .market-table th:nth-child(2),
+  #app .market-table td:nth-child(2) { width: 46% !important; }
+  #app .market-table th:nth-child(3),
+  #app .market-table td:nth-child(3),
+  #app .market-table th:nth-child(4),
+  #app .market-table td:nth-child(4) { width: 27% !important; white-space: nowrap !important; }
+}
+#app .market-table th {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border-bottom: 1px solid #DEE1E6 !important;
+}
+html[data-mode="dark"] #app .market-table th {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-bottom-color: #2C2F36 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #login-screen .ascent-cinema.ad-board.ipad-device { animation: none; }
+}
+
+/* Thick iPad ads, horizontal functions, full market logos, and profile contrast. */
+#mobile-bottom-nav,
+#mobile-more-menu { display: none !important; }
+@media (max-width: 768px) {
+  #app.app-visible ~ #mobile-bottom-nav {
+    display: flex !important;
+  }
+  #app.app-visible ~ #mobile-more-menu.open {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+  }
+  #mobile-more-menu .mmm-panel {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+#login-screen #ascent-cinema.ascent-cinema.ad-board.ipad-device {
+  position: relative !important;
+  max-width: 920px !important;
+  margin: 18px auto 36px !important;
+  padding: 62px 28px 34px !important;
+  border-radius: 48px !important;
+  border: 22px solid #B9B9C0 !important;
+  background: linear-gradient(180deg, #F4F4F6, #D2D2D8 40%, #AFAFB6) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 4px #E8E8EC,
+    0 40px 80px rgba(10, 11, 13, 0.28) !important;
+  animation: ipad-float 6.4s ease-in-out infinite !important;
+  transform-origin: center center;
+  overflow: visible !important;
+}
+#login-screen .ipad-btn {
+  position: absolute;
+  background: #8E8E93;
+  border-radius: 3px;
+}
+#login-screen .ipad-btn-vol {
+  left: -28px;
+  top: 118px;
+  width: 7px;
+  height: 78px;
+}
+#login-screen .ipad-btn-power {
+  right: -28px;
+  top: 148px;
+  width: 7px;
+  height: 54px;
+}
+#login-screen .ipad-hardware { top: 18px; }
+#login-screen .ipad-speaker { width: 86px; height: 8px; background: #7A7A80; }
+#login-screen .ipad-camera {
+  width: 14px;
+  height: 14px;
+  background: #1C1C1E;
+  box-shadow: inset 0 0 0 3px #636366, 0 0 0 4px #D1D1D6;
+}
+#login-screen .ipad-home {
+  width: 148px;
+  height: 7px;
+  margin: 18px auto 2px;
+  background: #0A0B0D;
+}
+#login-screen .ad-board .ascent-cinema-viewport {
+  border-radius: 18px !important;
+  border: 3px solid #0A0B0D !important;
+  background: #FFFFFF !important;
+  max-height: 560px;
+  overflow: hidden !important;
+}
+#login-screen .ascent-cinema-track {
+  display: flex !important;
+  width: 100% !important;
+  overflow: visible !important;
+  transition: transform 780ms cubic-bezier(.22, .8, .24, 1) !important;
+}
+#login-screen .ad-slide {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+#login-screen .ad-board .ad-frame {
+  max-height: 520px;
+  overflow: auto !important;
+}
+#login-screen .ad-board .ad-rail {
+  display: flex !important;
+  flex-direction: row !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 72px !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+#login-screen .ad-board .ad-rail li {
+  flex: 0 0 168px !important;
+  min-height: 64px !important;
+  height: auto !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#login-screen .ad-board .ad-desk-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+html[data-mode="dark"] #login-screen .ad-board .ad-rail li {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+#login-screen .ascent-cinema.ipad-slide .ascent-cinema-viewport {
+  animation: ipad-screen .78s ease !important;
+}
+#login-screen .chain-list {
+  max-height: 640px;
+  overflow: auto;
+}
+#login-screen .chain-row:hover { background: #FFFFFF !important; }
+#login-screen .chain-mark,
+#login-screen .chain-mark .asset-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 10px 18px;
+  border: 1px solid #DEE1E6;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #0A0B0D;
+  font-weight: 700;
+  cursor: pointer;
+}
+#section-profile .sh-title,
+#section-profile .profile-hero strong,
+#profile-page .profile-hero strong { color: #0A0B0D !important; }
+#section-profile .profile-hero span,
+#section-profile .profile-hero em,
+#section-profile .sh-breadcrumb { color: #5B616E !important; }
+@media (max-width: 768px) {
+  #login-screen .desk-hero-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+  #login-screen .desk-hero-actions .desk-btn {
+    width: auto !important;
+    flex: 0 1 auto !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+  #login-screen #ascent-cinema.ascent-cinema.ad-board.ipad-device {
+    padding: 56px 14px 24px !important;
+    border-width: 16px !important;
+    border-radius: 36px !important;
+  }
+  #login-screen .ipad-btn-vol { left: -20px; }
+  #login-screen .ipad-btn-power { right: -20px; }
+  #login-screen .ad-board .ascent-cinema-viewport { max-height: 520px; }
+  #login-screen .login-top-nav.nav-open .ltn-links a {
+    background: #FFFFFF !important;
+    border-color: #DEE1E6 !important;
+    color: #0A0B0D !important;
+  }
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.ascent-cinema.ad-board.ipad-device {
+  border-color: #3A3A3C !important;
+  border-width: 16px !important;
+  background: linear-gradient(180deg, #4A4A4E, #2C2C2E 42%, #1C1C1E) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 4px #2C2C2E,
+    0 40px 80px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-mode="dark"] #login-screen .ipad-home { background: #F2F2F7; }
+html[data-mode="dark"] #login-screen .ad-board .ascent-cinema-viewport {
+  background: #0A0B0D !important;
+  border-color: #F2F2F7 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .chain-row,
+html[data-mode="dark"] #login-screen .chain-row:hover {
+  background: #0A0B0D !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen .chain-name strong,
+html[data-mode="dark"] #login-screen .chain-price { color: #FFFFFF !important; }
+html[data-mode="dark"] .profile-logout {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #section-profile .sh-title,
+html[data-mode="dark"] #section-profile .profile-hero strong,
+html[data-mode="dark"] #profile-page .profile-hero strong,
+html[data-mode="dark"] #section-profile .sh-breadcrumb {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #section-profile .profile-hero span,
+html[data-mode="dark"] #section-profile .profile-hero em { color: #C5CAD3 !important; }
+html[data-mode="dark"] #login-screen .login-top-nav.nav-open .ltn-links a {
+  background: #16181C !important;
+  border-color: #2C2F36 !important;
+  color: #FFFFFF !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #login-screen .ascent-cinema.ad-board.ipad-device,
+  #login-screen .ascent-cinema.ipad-slide .ascent-cinema-viewport {
+    animation: none !important;
+  }
+}
+html[data-mode="dark"] #app .market-search-wrap,
+html[data-mode="dark"] #app .market-search-input {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #app .market-search-wrap i { color: #C5CAD3 !important; }
+#app .market-search-wrap,
+#app .market-search-input {
+  border-color: #DEE1E6 !important;
+}
+
+/* Final pass: horizontal functions, readable nav, tablet iPad ads. */
+#app .ticker-label,
+#app .market-pulse-bar,
+#market-pulse-bar {
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+}
+html[data-mode="dark"] #app .ticker-label,
+html[data-mode="dark"] #app .market-pulse-bar,
+html[data-mode="dark"] #market-pulse-bar {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] .mbn-item,
+html[data-mode="dark"] .mbn-item span,
+html[data-mode="dark"] .mbn-item i {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] .mbn-item.active,
+html[data-mode="dark"] .mbn-item.active span,
+html[data-mode="dark"] .mbn-item.active i {
+  color: #FFFFFF !important;
+}
+#login-screen #ascent-cinema.ascent-cinema.ad-board.ipad-device {
+  width: min(920px, calc(100% - 24px)) !important;
+}
+#login-screen #ascent-cinema .ascent-cinema-viewport {
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  border: 3px solid #0A0B0D !important;
+}
+#login-screen #ascent-cinema .ad-frame {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 12px !important;
+  min-height: 0 !important;
+  max-height: 520px !important;
+  padding: 14px !important;
+  overflow: auto !important;
+  background: #FFFFFF !important;
+}
+#login-screen #ascent-cinema .ad-rail {
+  order: -1 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  min-height: 56px !important;
+  height: auto !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+#login-screen #ascent-cinema .ad-rail li {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr) !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 156px !important;
+  max-width: 220px !important;
+  min-height: 52px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  border-radius: 14px !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  border: 1px solid #DEE1E6 !important;
+  transform: none !important;
+}
+#login-screen #ascent-cinema .ad-rail li b {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: #0052FF !important;
+  color: #FFFFFF !important;
+  font-size: 12px !important;
+}
+#login-screen #ascent-cinema .ad-rail li span {
+  color: #0A0B0D !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+#login-screen #ascent-cinema .ad-rail li.is-on {
+  background: #0052FF !important;
+  border-color: #0052FF !important;
+  color: #FFFFFF !important;
+}
+#login-screen #ascent-cinema .ad-rail li.is-on span,
+#login-screen #ascent-cinema .ad-rail li.is-on b {
+  color: #FFFFFF !important;
+}
+#login-screen #ascent-cinema .ad-rail li.is-on b {
+  background: #FFFFFF !important;
+  color: #0052FF !important;
+}
+#login-screen #ascent-cinema .ad-stage,
+#login-screen #ascent-cinema .ad-chart-shell {
+  order: 0 !important;
+  width: 100% !important;
+  padding: 8px 2px 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  color: #0A0B0D !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema .ad-desk-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 36px !important;
+}
+#login-screen #ascent-cinema .ad-node {
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  letter-spacing: 0.02em !important;
+}
+#login-screen #ascent-cinema .ad-now {
+  color: #0A0B0D !important;
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+}
+#login-screen #ascent-cinema .ad-desk-bar,
+#login-screen #ascent-cinema .ad-desk-bar span,
+#login-screen #ascent-cinema .ad-node,
+#login-screen #ascent-cinema .ad-wallet span,
+#login-screen #ascent-cinema .ad-wallet code,
+#login-screen #ascent-cinema .ad-position span,
+#login-screen #ascent-cinema .ad-position strong,
+#login-screen #ascent-cinema .ad-earn-grid span,
+#login-screen #ascent-cinema .ad-earn-grid strong {
+  color: #0A0B0D !important;
+}
+#login-screen #ascent-cinema .ad-wallet {
+  display: grid !important;
+  grid-template-columns: 28px 52px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DEE1E6 !important;
+}
+#login-screen #ascent-cinema .ad-wallet .asset-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+#login-screen #ascent-cinema .ad-earn-grid div {
+  background: #FFFFFF !important;
+  border: 2px solid #0A0B0D !important;
+}
+#login-screen #ascent-cinema .ascent-cinema-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+}
+#login-screen #ascent-cinema .ascent-cinema-kicker,
+#login-screen #ascent-cinema .ascent-cinema-count {
+  color: #0A0B0D !important;
+}
+@media (max-width: 768px) {
+  #login-screen #ascent-cinema.ascent-cinema.ad-board.ipad-device {
+    width: calc(100% - 16px) !important;
+    padding: 48px 12px 18px !important;
+    border-width: 14px !important;
+    border-radius: 32px !important;
+  }
+  #login-screen #ascent-cinema .ad-frame { max-height: 430px !important; }
+  #login-screen #ascent-cinema .ad-now { font-size: 18px !important; }
+  #login-screen #ascent-cinema .ascent-cinema-nav button {
+    min-height: 44px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+}
+html[data-mode="dark"] #login-screen #ascent-cinema .ascent-cinema-viewport,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-frame,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-stage,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-chart-shell,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-desk-bar,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-wallet,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-earn-grid div,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-rail li {
+  background: #16181C !important;
+  color: #FFFFFF !important;
+  border-color: #2C2F36 !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema .ascent-cinema-viewport {
+  background: #0A0B0D !important;
+  border-color: #F2F2F7 !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-stage,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-chart-shell {
+  background: #0A0B0D !important;
+  border-color: transparent !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-now,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-rail li span,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-desk-bar,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-desk-bar span,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-node,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-wallet span,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-wallet code,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-position span,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-position strong,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-earn-grid span,
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-earn-grid strong,
+html[data-mode="dark"] #login-screen #ascent-cinema .ascent-cinema-kicker,
+html[data-mode="dark"] #login-screen #ascent-cinema .ascent-cinema-count {
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema .ad-rail li.is-on {
+  background: #0052FF !important;
+  border-color: #0052FF !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema #ascent-ad-chart {
+  background: #0A0B0D !important;
+}
+#login-screen #ascent-cinema .ascent-cinema-viewport {
+  overflow: hidden !important;
+}
+#login-screen #ascent-cinema .ascent-cinema-track {
+  overflow: visible !important;
+}
+#login-screen #ascent-cinema .ad-slide {
+  overflow: hidden !important;
+}
+#login-screen #ascent-cinema .ad-frame,
+#login-screen #ascent-cinema .ad-rail {
+  scrollbar-width: none !important;
+}
+#login-screen #ascent-cinema .ad-frame::-webkit-scrollbar,
+#login-screen #ascent-cinema .ad-rail::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+@media (max-width: 768px) {
+  #login-screen #ascent-cinema .ad-earn-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  #login-screen #ascent-cinema .ad-earn-grid div { padding: 12px !important; }
+  #login-screen #ascent-cinema .ad-earn-grid span {
+    font-size: 11px !important;
+    letter-spacing: 0.03em !important;
+  }
+  #login-screen #ascent-cinema .ad-earn-grid strong { font-size: 16px !important; }
+}
+
+/* Unfolded fold, rebuilt from Apple open-device drawing:
+   164.6 x 117.8 mm, 3.45 mm housing-to-active-area, inner radius 55 pt. */
+#login-screen #lp-ascent {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+#login-screen #ascent-cinema.ascent-cinema.ad-board.fold-device {
+  position: relative !important;
+  display: block !important;
+  width: min(1080px, 100%) !important;
+  max-width: 1080px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 164.6 / 117.8 !important;
+  margin: 18px auto 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 7.64% / 10.67% !important;
+  background: #0b0b0c !important;
+  box-shadow:
+    inset 0 0 0 1.5px #d9d5cd,
+    inset 0 0 0 2.5px #b7b3ab,
+    0 24px 50px rgba(10, 11, 13, 0.2) !important;
+  animation: none !important;
+  transform: none !important;
+  overflow: visible !important;
+  container-type: inline-size;
+  color: #0a0b0d !important;
+}
+#login-screen #ascent-cinema.ascent-cinema.ad-board.fold-device::before,
+#login-screen #ascent-cinema.ascent-cinema.ad-board.fold-device::after {
+  content: none !important;
+  display: none !important;
+}
+#login-screen #ascent-cinema.fold-device .fold-hw {
+  position: absolute;
+  background: linear-gradient(180deg, #9a968e, #6d6a64);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  z-index: 3;
+}
+#login-screen #ascent-cinema.fold-device .fold-hw-power {
+  left: -3px;
+  top: 29.2%;
+  width: 4px;
+  height: 13.4%;
+  border-radius: 2px 0 0 2px;
+}
+#login-screen #ascent-cinema.fold-device .fold-hw-camera {
+  left: -3px;
+  top: 46.4%;
+  width: 4px;
+  height: 8.2%;
+  border-radius: 2px 0 0 2px;
+}
+#login-screen #ascent-cinema.fold-device .fold-hw-vol {
+  top: -3px;
+  width: 6.61%;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+}
+#login-screen #ascent-cinema.fold-device .fold-hw-vol-up { left: 16.8%; }
+#login-screen #ascent-cinema.fold-device .fold-hw-vol-down { left: 25.2%; }
+#login-screen #ascent-cinema.fold-device .fold-screen {
+  position: absolute !important;
+  display: grid !important;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto !important;
+  left: 2.096% !important;
+  right: 2.096% !important;
+  top: 2.928% !important;
+  bottom: 2.928% !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 5.78% / 8.22% !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema.fold-device .fold-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 11, 13, 0.08) 16%, rgba(10, 11, 13, 0.08) 84%, transparent 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+#login-screen #ascent-cinema.fold-device .fold-status {
+  position: absolute;
+  top: 2.1%;
+  right: 3.1%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  color: #0a0b0d;
+  font-size: clamp(9px, 1.12cqi, 13px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+#login-screen #ascent-cinema.fold-device .fold-status time {
+  font-variant-numeric: tabular-nums;
+}
+#login-screen #ascent-cinema.fold-device .fold-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 0.82em;
+}
+#login-screen #ascent-cinema.fold-device .fold-signal i {
+  display: block;
+  width: 2px;
+  background: #0a0b0d;
+  border-radius: 1px;
+}
+#login-screen #ascent-cinema.fold-device .fold-signal i:nth-child(1) { height: 35%; }
+#login-screen #ascent-cinema.fold-device .fold-signal i:nth-child(2) { height: 55%; }
+#login-screen #ascent-cinema.fold-device .fold-signal i:nth-child(3) { height: 75%; }
+#login-screen #ascent-cinema.fold-device .fold-signal i:nth-child(4) { height: 100%; }
+#login-screen #ascent-cinema.fold-device .fold-battery {
+  position: relative;
+  width: 1.55em;
+  height: 0.74em;
+  border: 1.4px solid #0a0b0d;
+  border-radius: 2.5px;
+  box-sizing: border-box;
+}
+#login-screen #ascent-cinema.fold-device .fold-battery::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 22%;
+  width: 2px;
+  height: 56%;
+  border-radius: 0 1px 1px 0;
+  background: #0a0b0d;
+}
+#login-screen #ascent-cinema.fold-device .fold-battery b {
+  display: block;
+  width: 78%;
+  height: 100%;
+  background: #0a0b0d;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-top {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 2.4% 18% 0 3.2% !important;
+  min-height: 0 !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-kicker,
+#login-screen #ascent-cinema.fold-device .ascent-cinema-count {
+  margin: 0 !important;
+  color: #0a0b0d !important;
+  font-size: clamp(10px, 1.15cqi, 13px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  line-height: 1.2 !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-progress {
+  position: relative;
+  z-index: 2;
+  height: 2px !important;
+  margin: 1.1% 3.2% 0 !important;
+  background: #e6e8ec !important;
+  border-radius: 99px;
+  overflow: hidden;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-progress span {
+  display: block;
+  height: 100%;
+  background: #0052ff !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-viewport {
+  position: relative !important;
+  z-index: 2;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-viewport::after {
+  content: none !important;
+  display: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-track {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  transition: transform 720ms cubic-bezier(.22, .8, .24, 1) !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-slide {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-frame {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 2% 3% 1.4% !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail {
+  order: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: clamp(6px, 1cqi, 10px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 3.4% 0 0.2% !important;
+  overflow: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  list-style: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail li {
+  display: grid !important;
+  grid-template-columns: clamp(26px, 3cqi, 34px) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: clamp(7px, 0.85cqi, 11px) clamp(8px, 1cqi, 12px) !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  color: #0a0b0d !important;
+  border: 1px solid #dee1e6 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail li b {
+  display: grid !important;
+  place-items: center !important;
+  width: clamp(26px, 3cqi, 34px) !important;
+  height: clamp(26px, 3cqi, 34px) !important;
+  border-radius: 10px !important;
+  background: #eef3ff !important;
+  color: #0052ff !important;
+  font-size: clamp(10px, 1.1cqi, 13px) !important;
+  font-weight: 750 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail li span {
+  display: block !important;
+  color: #0a0b0d !important;
+  font-size: clamp(12px, 1.28cqi, 15px) !important;
+  line-height: 1.25 !important;
+  font-weight: 650 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail li.is-on {
+  background: #0052ff !important;
+  border-color: #0052ff !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail li.is-on span {
+  color: #ffffff !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-rail li.is-on b {
+  background: #ffffff !important;
+  color: #0052ff !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-stage,
+#login-screen #ascent-cinema.fold-device .ad-chart-shell {
+  order: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 0.2% 0 3.4% !important;
+  overflow: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #0a0b0d !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-desk-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  margin: 0 0 0.35em !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-desk-bar,
+#login-screen #ascent-cinema.fold-device .ad-desk-bar span,
+#login-screen #ascent-cinema.fold-device .ad-node {
+  color: #0a0b0d !important;
+  font-size: clamp(10px, 1.1cqi, 13px) !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-live,
+#login-screen #ascent-cinema.fold-device .ad-desk-bar .ad-live {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #0052ff !important;
+  color: #ffffff !important;
+  min-height: 0 !important;
+  padding: 0.18em 0.62em !important;
+  border-radius: 999px !important;
+  font-size: clamp(9px, 0.95cqi, 11px) !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-node {
+  margin-left: auto !important;
+  white-space: nowrap !important;
+  background: #f4f6f8 !important;
+  border: 1px solid #dee1e6 !important;
+  border-radius: 999px !important;
+  padding: 0.14em 0.55em !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-now {
+  flex: 0 0 auto !important;
+  margin: 0 0 0.5em !important;
+  padding: 0 !important;
+  color: #0a0b0d !important;
+  font-size: clamp(13px, 1.85cqi, 22px) !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 700 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-wallets {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: clamp(5px, 0.7cqi, 8px) !important;
+  flex: 0 0 auto !important;
+  min-height: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-wallet {
+  display: grid !important;
+  grid-template-columns: clamp(18px, 2.1cqi, 26px) 3.1em minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(5px, 0.65cqi, 9px) clamp(7px, 0.8cqi, 10px) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #dee1e6 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-wallet .asset-mark {
+  width: clamp(18px, 2.1cqi, 26px) !important;
+  height: clamp(18px, 2.1cqi, 26px) !important;
+  border-radius: 50%;
+}
+#login-screen #ascent-cinema.fold-device .ad-wallet span,
+#login-screen #ascent-cinema.fold-device .ad-wallet code {
+  color: #0a0b0d !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-wallet span {
+  font-size: clamp(10px, 1.1cqi, 13px) !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.02em !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-wallet code {
+  display: block !important;
+  min-width: 0 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: clamp(9px, 1.02cqi, 12px) !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+#login-screen #ascent-cinema.fold-device #ascent-ad-chart {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: clamp(88px, 18cqi, 240px) !important;
+  min-height: 72px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  background: #f7f8fa !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-position {
+  position: static !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 12px !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 0.55em 0 0 !important;
+  padding: clamp(6px, 0.75cqi, 11px) clamp(8px, 1cqi, 12px) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #dee1e6 !important;
+  color: #0a0b0d !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-position span,
+#login-screen #ascent-cinema.fold-device .ad-position strong {
+  color: #0a0b0d !important;
+  font-size: clamp(11px, 1.2cqi, 14px) !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-earn-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: clamp(6px, 0.85cqi, 10px) !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-earn-grid div {
+  margin: 0 !important;
+  padding: clamp(8px, 1cqi, 14px) !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  border: 1px solid #dee1e6 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-earn-grid span {
+  display: block !important;
+  color: #5b616e !important;
+  font-size: clamp(9px, 1cqi, 12px) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-earn-grid strong {
+  display: block !important;
+  margin-top: 0.22em !important;
+  color: #0a0b0d !important;
+  font-size: clamp(13px, 1.6cqi, 20px) !important;
+  line-height: 1.2 !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-earn-grid div.is-on {
+  border-color: #0052ff !important;
+  box-shadow: inset 0 0 0 1px #0052ff !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-nav {
+  position: relative;
+  z-index: 3;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: clamp(4px, 0.65cqi, 8px) !important;
+  margin: 0 !important;
+  padding: 0.2% 3% 0.15% !important;
+  overflow: visible !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-nav button {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: clamp(5px, 0.65cqi, 8px) clamp(8px, 1.15cqi, 14px) !important;
+  border-radius: 999px !important;
+  border: 1px solid #dee1e6 !important;
+  background: #ffffff !important;
+  color: #0a0b0d !important;
+  font-size: clamp(9px, 1.1cqi, 13px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ascent-cinema-nav button.is-active {
+  background: #0052ff !important;
+  border-color: #0052ff !important;
+  color: #ffffff !important;
+}
+#login-screen #ascent-cinema.fold-device .fold-home {
+  width: 16.5% !important;
+  height: 4px !important;
+  margin: 7px auto 8px !important;
+  border-radius: 99px !important;
+  background: #0a0b0d !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-frame,
+#login-screen #ascent-cinema.fold-device .ad-rail,
+#login-screen #ascent-cinema.fold-device .ad-stage {
+  scrollbar-width: none !important;
+}
+#login-screen #ascent-cinema.fold-device .ad-frame::-webkit-scrollbar,
+#login-screen #ascent-cinema.fold-device .ad-rail::-webkit-scrollbar,
+#login-screen #ascent-cinema.fold-device .ad-stage::-webkit-scrollbar {
+  display: none !important;
+}
+#login-screen #ascent-cinema.fold-device.fold-slide .ascent-cinema-viewport {
+  animation: fold-screen 0.7s ease !important;
+}
+@keyframes fold-screen {
+  0% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+@container (max-width: 700px) {
+  #login-screen #ascent-cinema.fold-device .fold-signal { display: none !important; }
+  #login-screen #ascent-cinema.fold-device .fold-status {
+    top: 5px !important;
+    right: 9px !important;
+    font-size: 10px !important;
+    gap: 5px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ascent-cinema-top {
+    padding: 6px 72px 0 9px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ascent-cinema-kicker,
+  #login-screen #ascent-cinema.fold-device .ascent-cinema-count {
+    font-size: 10px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ascent-cinema-progress {
+    margin: 4px 9px 0 !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-frame {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    padding: 5px 8px 3px !important;
+    gap: 4px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-rail {
+    flex-direction: row !important;
+    justify-content: stretch !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-rail li {
+    flex: 1 1 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    padding: 3px 2px !important;
+    border-radius: 8px !important;
+    gap: 0 !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-rail li b {
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 6px !important;
+    font-size: 8px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-rail li span {
+    display: none !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-stage,
+  #login-screen #ascent-cinema.fold-device .ad-chart-shell {
+    padding: 0 !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-desk-bar {
+    display: none !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-desk-bar,
+  #login-screen #ascent-cinema.fold-device .ad-desk-bar span,
+  #login-screen #ascent-cinema.fold-device .ad-node {
+    font-size: 9px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-now {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 2px !important;
+    min-height: 24px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-wallets {
+    gap: 2px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-wallet {
+    grid-template-columns: 12px 28px minmax(0, 1fr) !important;
+    gap: 4px !important;
+    padding: 0 4px !important;
+    border-radius: 6px !important;
+    min-height: 15px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-wallet .asset-mark {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-wallet span {
+    font-size: 9px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-wallet code {
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+  }
+  #login-screen #ascent-cinema.fold-device #ascent-ad-chart {
+    height: 62px !important;
+    min-height: 62px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-position {
+    margin-top: 4px !important;
+    padding: 3px 6px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-position span,
+  #login-screen #ascent-cinema.fold-device .ad-position strong {
+    font-size: 9px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-earn-grid {
+    gap: 4px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-earn-grid div {
+    padding: 5px 6px !important;
+    border-radius: 8px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-earn-grid span {
+    font-size: 8px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ad-earn-grid strong {
+    font-size: 11px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ascent-cinema-nav {
+    padding: 1px 6px 0 !important;
+    gap: 4px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .ascent-cinema-nav button {
+    font-size: 8px !important;
+    padding: 3px 6px !important;
+  }
+  #login-screen #ascent-cinema.fold-device .fold-home {
+    height: 3px !important;
+    margin: 5px auto 5px !important;
+  }
+  #login-screen #ascent-cinema.fold-device #ascent-ad-chart {
+    height: 58px !important;
+    min-height: 58px !important;
+  }
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.ascent-cinema.ad-board.fold-device {
+  background: #070708 !important;
+  box-shadow:
+    inset 0 0 0 1.5px #4a4c52,
+    inset 0 0 0 2.5px #2a2c31,
+    0 24px 50px rgba(0, 0, 0, 0.5) !important;
+  color: #ffffff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-hw {
+  background: linear-gradient(180deg, #5c5e64, #2e3036);
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-screen,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ascent-cinema-viewport,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-frame,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-stage,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-chart-shell {
+  background: #0a0b0d !important;
+  color: #ffffff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-status,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-status time {
+  color: #ffffff;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-signal i,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-battery b,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-battery::after,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-home {
+  background: #f2f2f7 !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-battery {
+  border-color: #f2f2f7;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .fold-crease {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.12) 16%, rgba(255, 255, 255, 0.12) 84%, transparent 100%);
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ascent-cinema-kicker,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ascent-cinema-count,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-now,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-rail li span,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-desk-bar,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-desk-bar span,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-node,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-wallet span,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-wallet code,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-position span,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-position strong,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-earn-grid strong {
+  color: #ffffff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-earn-grid span {
+  color: #c5cad3 !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-rail li,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-wallet,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-position,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-earn-grid div,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ascent-cinema-nav button {
+  background: #16181c !important;
+  border-color: #2c2f36 !important;
+  color: #ffffff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-rail li b {
+  background: #1c2433 !important;
+  color: #8fb4ff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-node {
+  background: #16181c !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-rail li.is-on,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ascent-cinema-nav button.is-active,
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-live {
+  background: #0052ff !important;
+  border-color: #0052ff !important;
+  color: #ffffff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ad-rail li.is-on b {
+  background: #ffffff !important;
+  color: #0052ff !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device #ascent-ad-chart {
+  background: #0a0b0d !important;
+}
+html[data-mode="dark"] #login-screen #ascent-cinema.fold-device .ascent-cinema-progress {
+  background: #2c2f36 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #login-screen #ascent-cinema.fold-device.fold-slide .ascent-cinema-viewport {
+    animation: none !important;
+  }
 }

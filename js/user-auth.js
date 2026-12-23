@@ -271,9 +271,9 @@ const UserAuth = (() => {
     },
   };
 
-  // Purge old data on version change (clean start), then seed admin
+  // Local cache is never an account source. Purge leftover copies.
   _localStore.purgeIfVersionChanged();
-  _localStore.ensureAdmin();
+  try { localStorage.removeItem('zen_users_db'); } catch {}
 
   const TIERS = {
     bronze:   { label: 'Bronze',   apyRange: '55–78%',   color: '#cd7f32', icon: 'fa-medal'  },
@@ -411,7 +411,8 @@ const UserAuth = (() => {
         const timer = setTimeout(() => controller.abort(), attempts[i]);
         const resp = await fetch(`${API_BASE}${endpoint}`, { ...opts, signal: controller.signal });
         clearTimeout(timer);
-        const data = await resp.json();
+        let data = {};
+        try { data = await resp.json(); } catch { data = {}; }
         if (!resp.ok) {
           if (auth && !_retried && resp.status === 401 && (data.code === 'TOKEN_EXPIRED' || data.code === 'SESSION_INVALID')) {
             const refreshed = await refreshAccessToken();
@@ -443,8 +444,8 @@ const UserAuth = (() => {
       }
     }
 
-    // Auth always comes from the database. A local cache must never sign someone in.
-    if (isCriticalAuth || endpoint.startsWith('/auth/')) {
+    // Auth and admin always come from the database. A local cache must never sign someone in or create an account.
+    if (isCriticalAuth || endpoint.startsWith('/auth/') || endpoint.startsWith('/admin')) {
       return { ok: false, error: 'Could not reach the account server. Please try again.' };
     }
 
@@ -656,13 +657,11 @@ const UserAuth = (() => {
         email: result.user.email,
         role: result.user.role,
         tier: result.user.tier,
+        planName: result.user.planName || null,
         fullName: result.user.fullName,
         loginAt: Date.now(),
       };
       _persistAuth(result.token, session, result.wallet, false, result.refreshToken);
-
-      // Also save to local store so login works if backend DB resets
-      try { _localStore.register({ fullName: cleanName, email: cleanEmail, password, tier, pin }); } catch {}
 
       return { ok: true, user: result.user, session, wallet: result.wallet };
     }
@@ -711,6 +710,7 @@ const UserAuth = (() => {
         email: result.user.email,
         role: result.user.role,
         tier: result.user.tier,
+        planName: result.user.planName || null,
         fullName: result.user.fullName,
         loginAt: Date.now(),
       };
@@ -821,6 +821,7 @@ const UserAuth = (() => {
         email: result.user.email,
         role: result.user.role,
         tier: result.user.tier,
+        planName: result.user.planName || null,
         fullName: result.user.fullName,
         loginAt: Date.now(),
       };
@@ -868,7 +869,7 @@ const UserAuth = (() => {
     if (!userId || !code) return { ok: false, error: 'userId and code are required.' };
     const result = await _api('/auth/verify-email', { method: 'POST', body: { userId, code }, auth: false });
     if (result.ok && result.token) {
-      const session = { userId: result.user.id, email: result.user.email, role: result.user.role, tier: result.user.tier, fullName: result.user.fullName, loginAt: Date.now() };
+      const session = { userId: result.user.id, email: result.user.email, role: result.user.role, tier: result.user.tier, planName: result.user.planName || null, fullName: result.user.fullName, loginAt: Date.now() };
       // New registrations always use session-only storage — user must log in manually on next visit
       _persistAuth(result.token, session, result.wallet, false, result.refreshToken);
       return { ok: true, user: result.user, session, wallet: result.wallet };
@@ -881,7 +882,7 @@ const UserAuth = (() => {
     if (!userId || !code) return { ok: false, error: 'userId and code are required.' };
     const result = await _api('/auth/verify-login-otp', { method: 'POST', body: { userId, code }, auth: false });
     if (result.ok && result.token) {
-      const session = { userId: result.user.id, email: result.user.email, role: result.user.role, tier: result.user.tier, fullName: result.user.fullName, loginAt: Date.now() };
+      const session = { userId: result.user.id, email: result.user.email, role: result.user.role, tier: result.user.tier, planName: result.user.planName || null, fullName: result.user.fullName, loginAt: Date.now() };
       // Use the remember-me preference captured at the login step
       _persistAuth(result.token, session, result.wallet, _pendingRememberMe, result.refreshToken);
       return { ok: true, user: result.user, session, wallet: result.wallet };
@@ -972,6 +973,7 @@ const UserAuth = (() => {
         email: result.user.email,
         role: result.user.role,
         tier: result.user.tier,
+        planName: result.user.planName || null,
         fullName: result.user.fullName,
         loginAt: Date.now(),
       };

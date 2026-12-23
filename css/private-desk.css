@@ -1238,7 +1238,14 @@
   #login-screen .desk-ring-a { width: 270px; height: 270px; }
   #login-screen .desk-ring-b { width: 200px; height: 200px; }
   #login-screen .desk-vision-card,
-  #login-screen .desk-vision-card img { min-height: 300px; height: 300px; }
+  #login-screen .desk-vision-card img { min-height: 0; height: auto; }
+  #login-screen .desk-vision-card img { height: 340px; min-height: 340px; }
+  #login-screen .desk-vision-card figcaption {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
   #login-screen .desk-place-wide img,
   #login-screen .desk-place-withdraw img { height: 240px; }
 }

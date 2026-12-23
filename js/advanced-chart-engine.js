@@ -18,19 +18,34 @@ const AdvancedChartEngine = (() => {
   const lightweightCharts = {}; // For TradingView Lightweight Charts
 
   // ── Professional Color Scheme ────────────────────────────
+  function isDarkMode() {
+    return document.documentElement.getAttribute('data-mode') === 'dark';
+  }
+
+  function chartSurface() {
+    const dark = isDarkMode();
+    return {
+      chart: dark ? '#0A0B0D' : '#FFFFFF',
+      panel: dark ? '#16181C' : '#FFFFFF',
+      hover: dark ? '#1C1F26' : '#FFFFFF',
+      text: dark ? '#C5CAD3' : '#5B616E',
+      grid: dark ? 'rgba(255,255,255,0.08)' : 'rgba(10,11,13,0.08)',
+    };
+  }
+
   const THEME = {
     bg: {
-      chart: '#F4F8FF',
-      panel: '#E7F0FF',
-      hover: '#D9E8FF',
+      chart: '#FFFFFF',
+      panel: '#FFFFFF',
+      hover: '#FFFFFF',
     },
     candle: {
-      up:   { body: '#0052FF', wick: '#0052FF', border: '#0052FF' },
-      down: { body: '#0A0B0D', wick: '#0A0B0D', border: '#0A0B0D' },
+      up:   { body: '#05B169', wick: '#05B169', border: '#05B169' },
+      down: { body: '#CF202F', wick: '#CF202F', border: '#CF202F' },
     },
     volume: {
-      up:   'rgba(0,82,255,0.35)',
-      down: 'rgba(10,11,13,0.35)',
+      up:   'rgba(5,177,105,0.45)',
+      down: 'rgba(207,32,47,0.45)',
     },
     grid: {
       main: 'rgba(10,11,13,0.08)',
@@ -48,7 +63,7 @@ const AdvancedChartEngine = (() => {
       ema:   '#8eb4ff',
       bb:    'rgba(139,152,173,0.3)',
       rsi:   '#3d7eff',
-      macd:  { line: '#0052FF', signal: '#0A0B0D', hist: '#8b98ad' },
+      macd:  { line: '#05B169', signal: '#CF202F', hist: '#8b98ad' },
     },
     levels: {
       support:    'rgba(0,82,255,0.55)',
@@ -91,18 +106,22 @@ const AdvancedChartEngine = (() => {
       return createChartJsFallback(containerId, symbol);
     }
 
+    const surface = chartSurface();
+    THEME.bg.chart = surface.chart;
+    THEME.bg.panel = surface.panel;
+    THEME.bg.hover = surface.hover;
     const chart = LightweightCharts.createChart(container, {
       width:  container.clientWidth  || container.offsetWidth  || 800,
       height: container.clientHeight || container.offsetHeight || 520,
       layout: {
-        background: { color: '#F4F8FF' },
-        textColor:  '#5B616E',
+        background: { color: surface.chart },
+        textColor:  surface.text,
         fontSize:   11,
         fontFamily: "'Inter', -apple-system, sans-serif",
       },
       grid: {
         vertLines: { visible: false },
-        horzLines: { color: 'rgba(10,11,13,0.08)', style: LightweightCharts.LineStyle.Solid },
+        horzLines: { color: surface.grid, style: LightweightCharts.LineStyle.Solid },
       },
       crosshair: {
         mode: LightweightCharts.CrosshairMode.Normal,
@@ -150,12 +169,12 @@ const AdvancedChartEngine = (() => {
 
     // Candlestick series — Binance-exact colors and style
     const candleSeries = chart.addCandlestickSeries({
-      upColor:          '#0052FF',
-      downColor:        '#0A0B0D',
-      borderUpColor:    '#0052FF',
-      borderDownColor:  '#0A0B0D',
-      wickUpColor:      '#0052FF',
-      wickDownColor:    '#0A0B0D',
+      upColor:          '#05B169',
+      downColor:        '#CF202F',
+      borderUpColor:    '#05B169',
+      borderDownColor:  '#CF202F',
+      wickUpColor:      '#05B169',
+      wickDownColor:    '#CF202F',
       borderVisible:    false,
       wickVisible:      true,
       priceLineVisible: true,
@@ -285,29 +304,11 @@ const AdvancedChartEngine = (() => {
     const assetId  = symbol.split('/')[0];
     const tf       = TIMEFRAMES[timeframe] || TIMEFRAMES['5m'];
 
-    // ── Step 1: Always render simulated data IMMEDIATELY ──
-    // This guarantees the chart never stays on "Fetching..."
     try {
-      if (typeof MarketData !== 'undefined' && MarketData.getOHLCV) {
-        const simCandles = MarketData.getOHLCV(assetId, tf.limit, timeframe) || [];
-        if (simCandles.length > 0) {
-          _renderCandles(containerId, candleSeries, volumeSeries, ma20Series, ma50Series, ema12Series, ema26Series, vwapSeries, bbUpperSeries, bbLowerSeries, simCandles, symbol, false, timeframe);
-          if (typeof ChartDataIndicator !== 'undefined') {
-            ChartDataIndicator.setCalibrating(containerId, assetId, timeframe);
-          }
-          console.log(`📊 [${assetId}] Rendered ${simCandles.length} simulated candles`);
-        } else {
-          console.warn(`⚠️ [${assetId}] getOHLCV returned empty`);
-          try { updateDataSourceIndicator(symbol, false, timeframe, containerId); } catch {}
-        }
-      } else {
-        console.warn(`⚠️ MarketData not available for ${assetId}`);
-        try { updateDataSourceIndicator(symbol, false, timeframe, containerId); } catch {}
+      if (typeof ChartDataIndicator !== 'undefined') {
+        ChartDataIndicator.showLoading(containerId);
       }
-    } catch (e) {
-      console.error(`❌ [${assetId}] Simulated render failed:`, e.message);
-      try { updateDataSourceIndicator(symbol, false, timeframe, containerId); } catch {}
-    }
+    } catch (e) {}
 
     // ── Step 2: Try upgrading to real Binance/Yahoo data in background ──
     if (typeof RealDataAdapter !== 'undefined') {
@@ -461,7 +462,7 @@ const AdvancedChartEngine = (() => {
   const _formingCandles    = {};  // per-container forming candle state
   const _realDataLoaded    = {};  // true once real candles rendered — blocks simulated feed
 
-  const CRYPTO_SYMBOLS = new Set(['BTC','ETH','SOL','BNB','XRP','ADA','AVAX','LINK','MATIC','UNI','AAVE']);
+  const CRYPTO_SYMBOLS = new Set(['BTC','ETH','SOL','BNB','XRP','ADA','AVAX','LINK','MATIC','UNI','AAVE','DOGE','TRON','USDT']);
 
   function startRealtimeUpdates(containerId, symbol, candleSeries, volumeSeries, timeframe) {
     stopRealtimeUpdates(containerId);
@@ -981,8 +982,8 @@ const AdvancedChartEngine = (() => {
         ? (isBuy ? 'belowBar' : 'aboveBar')
         : (trade.pnl >= 0 ? 'aboveBar' : 'belowBar'),
       color: isEntry
-        ? (isBuy ? '#0052FF' : '#0A0B0D')
-        : (trade.pnl >= 0 ? '#0052FF' : '#0A0B0D'),
+        ? (isBuy ? '#05B169' : '#CF202F')
+        : (trade.pnl >= 0 ? '#05B169' : '#CF202F'),
       shape: isEntry
         ? (isBuy ? 'arrowUp' : 'arrowDown')
         : 'circle',

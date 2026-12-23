@@ -163,10 +163,15 @@
       item.classList.toggle('is-on', item.getAttribute('data-time') === planId);
     });
     showQuote();
-    const calcBox = document.getElementById('desk-calc');
-    const screen = document.getElementById('login-screen');
-    if (screen && calcBox) screen.scrollTop += calcBox.getBoundingClientRect().top - 84;
-    else if (calcBox) calcBox.scrollIntoView({ behavior: 'smooth' });
+    const shortId = String(planId || '').replace(/^zen-/, '');
+    const reg = document.getElementById('reg-plan');
+    if (reg && shortId) {
+      reg.value = shortId;
+      reg.dispatchEvent(new Event('change'));
+    }
+    if (typeof AuthManager !== 'undefined' && typeof AuthManager.switchView === 'function') {
+      AuthManager.switchView('register');
+    }
   }
 
   function bindFaq() {
@@ -285,29 +290,28 @@
     document.querySelectorAll('#desk-account .desk-account-path li').forEach((item) => item.classList.remove('is-on'));
     let step = 'pay';
     if (pending.length) {
-      title.textContent = 'Pay';
-      copy.textContent = 'Balance and invested amount stay pending until the desk confirms the deposit. After confirmation the account syncs and earning starts.';
-      action.textContent = 'Report deposit';
+      title.textContent = 'Deposit';
+      copy.textContent = '';
+      action.textContent = 'Deposit';
       action.dataset.act = 'pay';
     } else if (!rows.length) {
-      title.textContent = 'Choose a plan and an amount.';
-      copy.textContent = 'No investments yet. Open one below. It stays pending until funding is confirmed.';
-      action.textContent = 'Open investment';
+      title.textContent = 'Open';
+      copy.textContent = '';
+      action.textContent = 'Open';
       action.dataset.act = 'open';
     } else if (matured.length) {
       title.textContent = 'Withdraw';
-      copy.textContent = Number(wallet && wallet.balance) > 0
-        ? 'Eligible funds can be requested from the account. Withdrawals are reviewed before they are released, and each request is recorded.'
-        : 'Eligible funds leave after review.';
+      copy.textContent = '';
       action.textContent = 'Withdraw';
       action.dataset.act = 'withdraw';
       step = 'withdraw';
     } else {
-      title.textContent = 'Track';
-      copy.textContent = 'See status, dates, and time remaining.';
-      action.textContent = 'Track';
-      action.dataset.act = 'track';
-      step = 'track';
+      const live = rows.find((item) => confirmedStatus(item.status)) || rows[0];
+      title.textContent = live && live.plan_name ? live.plan_name : 'Active';
+      copy.textContent = remaining(live && live.maturity_at);
+      action.textContent = 'Open';
+      action.dataset.act = 'open';
+      step = 'earn';
     }
     const on = document.querySelector('#desk-account .desk-account-path li[data-step="' + step + '"]');
     if (on) on.classList.add('is-on');
@@ -317,15 +321,15 @@
     const status = String(item.status || '').replace(/_/g, ' ');
     const key = statusKey(item.status);
     const tone = key.indexOf('pending') !== -1 ? ' is-pending' : key.indexOf('mature') !== -1 ? ' is-matured' : key.indexOf('active') !== -1 ? ' is-active' : '';
+    const live = confirmedStatus(item.status);
     return (
-      '<article class="desk-invest">' +
+      '<article class="desk-invest' + (live ? ' is-live' : '') + '">' +
         '<div class="desk-invest-top"><h3>' + item.plan_name + '</h3><span class="desk-status' + tone + '">' + status + '</span></div>' +
         '<p class="desk-invest-amount">' + money(item.amount, item.currency) + '</p>' +
         '<dl>' +
-          '<div><dt>Target profit</dt><dd>' + money(item.projected_profit, item.currency) + '</dd></div>' +
+          '<div><dt>' + (live ? 'Target' : 'Target profit') + '</dt><dd>' + money(item.projected_profit, item.currency) + '</dd></div>' +
           '<div><dt>Start</dt><dd>' + (item.start_at ? new Date(item.start_at).toLocaleDateString() : 'Not started') + '</dd></div>' +
           '<div><dt>Maturity</dt><dd>' + (item.maturity_at ? new Date(item.maturity_at).toLocaleDateString() : 'Maturity after activation') + '</dd></div>' +
-          '<div><dt>Status</dt><dd>' + status + '</dd></div>' +
         '</dl>' +
         '<p class="desk-invest-remain">' + remaining(item.maturity_at) + '</p>' +
         '<div class="desk-bar"><i style="width:' + progress(item) + '%"></i></div>' +
@@ -347,7 +351,8 @@
     if (!metrics) return;
     metrics.innerHTML = rows.map((row) => {
       const pending = row[2] ? ' is-pending' : '';
-      return '<div class="desk-metric' + pending + '"><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>';
+      const hero = /available/i.test(row[0]) ? ' is-hero' : '';
+      return '<div class="desk-metric' + pending + hero + '"><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>';
     }).join('');
   }
 
@@ -356,18 +361,13 @@
     const cards = document.getElementById('desk-invest-cards');
     if (metrics && !metrics.children.length) {
       paintMetrics([
-        ['Invested capital', '$0.00'],
-        ['Pending invested', '$0.00', true],
-        ['Target profit', '$0.00'],
-        ['Earned returns', '$0.00'],
         ['Available balance', '$0.00'],
-        ['Pending deposit', '$0.00', true],
-        ['Active investments', '0'],
-        ['Matured investments', '0'],
+        ['Invested', '$0.00'],
+        ['Earned', '$0.00'],
       ]);
     }
     if (cards && !cards.children.length) {
-      cards.innerHTML = '<p class="desk-empty">No investments yet. Open one below. It stays pending until funding is confirmed.</p>';
+      cards.innerHTML = '<p class="desk-empty">No investments yet.</p>';
     }
   }
 
@@ -421,16 +421,21 @@
       const target = data.projectedProfits != null
         ? Number(data.projectedProfits)
         : confirmed.filter((item) => item.projected_profit != null && item.status !== 'completed').reduce((sum, item) => sum + Number(item.projected_profit), 0);
+      const live = confirmed.length > 0 && pendingRows.length === 0 && pendingDeposit <= 0;
+      const account = document.getElementById('desk-account');
+      if (account) account.classList.toggle('is-live', live);
+      const introTitle = document.querySelector('#desk-account .desk-account-intro h2');
+      const introLead = document.querySelector('#desk-account .desk-account-lead');
+      if (introTitle) introTitle.textContent = live ? 'Your investments' : 'Invest, track, and withdraw';
+      if (introLead) introLead.hidden = live;
       const metricRows = [
-        ['Invested capital', money(invested)],
-        ['Pending invested', pendingInvested > 0 ? money(pendingInvested) + ' pending' : money(0), pendingInvested > 0],
-        ['Target profit', money(target)],
-        ['Earned returns', money(data.realizedProfits || 0)],
         ['Available balance', money(wallet.balance || 0)],
-        ['Pending deposit', pendingDeposit > 0 ? money(pendingDeposit) + ' pending' : money(0), pendingDeposit > 0],
-        ['Active investments', String(data.active || confirmed.filter((item) => statusKey(item.status) === 'active').length)],
-        ['Matured investments', String(data.matured || 0)],
+        ['Invested', money(invested)],
+        ['Earned', money(data.realizedProfits || 0)],
       ];
+      if (pendingInvested > 0) metricRows.push(['Pending', money(pendingInvested), true]);
+      if (pendingDeposit > 0) metricRows.push(['Deposit pending', money(pendingDeposit), true]);
+      if (live && target) metricRows.push(['Target', money(target)]);
       const metricKey = metricRows.map((row) => row[1] + (row[2] ? ':p' : '')).join('|');
       if (metricKey !== lastMetricKey) {
         paintMetrics(metricRows);
@@ -440,7 +445,7 @@
       if (investOk || !lastAccount) {
         cards.innerHTML = rows.length
           ? rows.map(renderInvest).join('')
-          : '<p class="desk-empty">No investments yet. Open one below. It stays pending until funding is confirmed.</p>';
+          : '<p class="desk-empty">No investments yet.</p>';
       }
       paintNext(data, wallet);
       accountPending = pendingInvested > 0 || pendingDeposit > 0;
@@ -496,43 +501,64 @@
     nodes.forEach((node) => observer.observe(node));
   }
 
+  function runDeskAction(act) {
+    if (act === 'pay' || act === 'deposit') {
+      const panel = document.getElementById('desk-deposit-panel');
+      const amount = document.getElementById('desk-deposit-amount');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (amount) amount.focus();
+      return;
+    }
+    if (act === 'withdraw' && typeof App !== 'undefined' && typeof App.openWithdrawModal === 'function') {
+      App.openWithdrawModal();
+      return;
+    }
+    if (act === 'track') {
+      const cards = document.getElementById('desk-invest-cards');
+      if (cards) cards.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const amount = document.getElementById('desk-open-amount');
+    if (amount) {
+      amount.focus();
+      amount.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
   function bindNext() {
     const action = document.getElementById('desk-next-action');
-    if (!action) return;
-    action.addEventListener('click', () => {
-      const act = action.dataset.act || 'open';
-      if (act === 'pay') {
-        const panel = document.getElementById('desk-deposit-panel');
-        const amount = document.getElementById('desk-deposit-amount');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (amount) amount.focus();
-        return;
-      }
-      if (act === 'withdraw' && typeof App !== 'undefined' && typeof App.openWithdrawModal === 'function') {
-        App.openWithdrawModal();
-        return;
-      }
-      if (act === 'track') {
-        const cards = document.getElementById('desk-invest-cards');
-        if (cards) cards.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      const amount = document.getElementById('desk-open-amount');
-      if (amount) {
-        amount.focus();
-        amount.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    if (action) {
+      action.addEventListener('click', () => runDeskAction(action.dataset.act || 'open'));
+    }
+    document.querySelectorAll('#desk-account [data-desk-act]').forEach((btn) => {
+      btn.addEventListener('click', () => runDeskAction(btn.getAttribute('data-desk-act')));
     });
+  }
+
+  function markKnownAccount() {
+    try { localStorage.setItem('zen_known_account', '1'); } catch (err) {}
+  }
+
+  function hasKnownAccount() {
+    try {
+      if (localStorage.getItem('zen_known_account') === '1') return true;
+      if (localStorage.getItem('zen_session') || sessionStorage.getItem('zen_session')) return true;
+      if (localStorage.getItem('zen_remember_me') === '1') return true;
+    } catch (err) {}
+    return false;
+  }
+
+  function openAccountPath() {
+    if (typeof AuthManager === 'undefined' || typeof AuthManager.switchView !== 'function') return;
+    AuthManager.switchView(hasKnownAccount() ? 'login' : 'register');
   }
 
   function bindBeginEarn() {
     document.querySelectorAll('[data-begin-earn]').forEach((el) => {
-      el.addEventListener('click', () => {
-        if (typeof AuthManager !== 'undefined' && typeof AuthManager.switchView === 'function') {
-          AuthManager.switchView('login');
-        }
-      });
+      el.addEventListener('click', openAccountPath);
     });
+    const app = document.getElementById('app');
+    if (app && app.classList.contains('app-visible')) markKnownAccount();
   }
 
   function bindVaultTilt() {
@@ -625,11 +651,54 @@
     { id: 'DOGE', name: 'Dogecoin', pair: 'DOGEUSDT', mark: 'D' },
   ];
 
+  const FULL_MARKETS = [
+    { id: 'BTC', name: 'Bitcoin' }, { id: 'ETH', name: 'Ethereum' }, { id: 'SOL', name: 'Solana' },
+    { id: 'BNB', name: 'BNB' }, { id: 'XRP', name: 'XRP' }, { id: 'ADA', name: 'Cardano' },
+    { id: 'AVAX', name: 'Avalanche' }, { id: 'LINK', name: 'Chainlink' },
+    { id: 'AAPL', name: 'Apple Inc' }, { id: 'TSLA', name: 'Tesla' }, { id: 'NVDA', name: 'NVIDIA' },
+    { id: 'MSFT', name: 'Microsoft' }, { id: 'AMZN', name: 'Amazon' }, { id: 'META', name: 'Meta' },
+    { id: 'GOOGL', name: 'Alphabet' }, { id: 'EURUSD', name: 'Euro/Dollar' }, { id: 'GBPUSD', name: 'Pound/Dollar' },
+    { id: 'USDJPY', name: 'Dollar/Yen' }, { id: 'GOLD', name: 'Gold' }, { id: 'SILVER', name: 'Silver' },
+    { id: 'OIL', name: 'Crude Oil' }, { id: 'SPX', name: 'S&P 500' }, { id: 'NDX', name: 'Nasdaq 100' },
+    { id: 'DJI', name: 'Dow Jones' }, { id: 'SPY', name: 'SPDR S&P 500' }, { id: 'QQQ', name: 'Invesco QQQ' },
+    { id: 'IWM', name: 'iShares Russell 2000' }, { id: 'DIA', name: 'SPDR Dow Jones' }, { id: 'GLD', name: 'SPDR Gold Trust' },
+    { id: 'VTI', name: 'Vanguard Total Mkt' }, { id: 'EEM', name: 'iShares Emerging Mkts' }, { id: 'ARKK', name: 'ARK Innovation' },
+    { id: 'MATIC', name: 'Polygon' }, { id: 'UNI', name: 'Uniswap' }, { id: 'AAVE', name: 'Aave' },
+    { id: 'DOGE', name: 'Dogecoin' }, { id: 'TRON', name: 'TRON' }, { id: 'USDT', name: 'Tether' },
+  ];
+
+  function ensureMarketFeed() {
+    if (typeof MarketData === 'undefined') return;
+    if (!MarketData.getAsset('BTC') && typeof MarketData.init === 'function') MarketData.init();
+  }
+
+  function marketCatalog() {
+    ensureMarketFeed();
+    const extras = [
+      { id: 'USDT', name: 'Tether', pair: null, mark: '₮', stable: true },
+      { id: 'DOGE', name: 'Dogecoin', pair: 'DOGEUSDT', mark: 'D' },
+      { id: 'TRON', name: 'TRON', pair: 'TRXUSDT', mark: 'T' },
+    ];
+    const live = (typeof MarketData !== 'undefined' && typeof MarketData.getAllAssets === 'function')
+      ? MarketData.getAllAssets().filter((asset) => asset && asset.id)
+      : [];
+    const listed = (live.length ? live : FULL_MARKETS).map((asset) => ({ id: asset.id, name: asset.name, pair: null, mark: String(asset.id || '?').charAt(0) }));
+    const seen = {};
+    const rows = [];
+    listed.concat(extras).forEach((item) => {
+      if (!item || !item.id || seen[item.id]) return;
+      seen[item.id] = true;
+      rows.push(item);
+    });
+    return rows;
+  }
+
   let chainTab = 'tradable';
   let chainRows = [];
   const chainTape = [];
 
   function formatPrice(value) {
+    if (value == null || value === '') return '—';
     const n = Number(value);
     if (!isFinite(n)) return '—';
     if (n >= 1000) return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
@@ -644,26 +713,46 @@
     const rows = chainTab === 'gainers'
       ? chainRows.slice().sort((a, b) => (b.change || -999) - (a.change || -999))
       : chainRows;
+    const existing = list.querySelectorAll('.chain-row');
+    if (existing.length === rows.length) {
+      rows.forEach((row, index) => {
+        const priceEl = existing[index].querySelector('.chain-price');
+        const chgEl = existing[index].querySelector('.chain-chg');
+        const next = formatPrice(row.price);
+        if (priceEl && priceEl.textContent !== next) {
+          const prev = Number(String(priceEl.textContent).replace(/[^0-9.]/g, ''));
+          priceEl.textContent = next;
+          priceEl.classList.remove('live-up', 'live-down');
+          void priceEl.offsetWidth;
+          priceEl.classList.add(row.price >= prev ? 'live-up' : 'live-down');
+        }
+        if (chgEl) {
+          const up = row.change > 0;
+          const down = row.change < 0;
+          chgEl.textContent = row.change == null ? '—' : ((up ? '+' : '') + row.change.toFixed(2) + '%');
+          chgEl.classList.toggle('is-up', up);
+          chgEl.classList.toggle('is-down', down);
+        }
+      });
+    } else {
     list.innerHTML = rows.map((row) => {
       const up = row.change > 0;
       const down = row.change < 0;
       const chg = row.change == null ? '—' : ((up ? '+' : '') + row.change.toFixed(2) + '%');
+      const logo = window.ZenMarks ? ZenMarks.html(row.id, row.name, 48) : '<img src="assets/coins/' + String(row.id).toLowerCase() + '.svg?v=239" alt="" width="48" height="48" />';
       return (
-        '<button type="button" class="chain-row" data-begin-earn role="listitem">' +
-          '<span class="chain-mark"><img src="assets/coins/' + String(row.id).toLowerCase() + '.svg" alt="" width="48" height="48" /></span>' +
+        '<button type="button" class="chain-row" data-begin-earn data-asset-id="' + row.id + '" role="listitem">' +
+          '<span class="chain-mark">' + logo + '</span>' +
           '<span class="chain-name"><strong>' + row.name + '</strong><em>' + row.id + '</em></span>' +
-          '<span class="chain-price">' + formatPrice(row.price) + '</span>' +
-          '<span class="chain-chg' + (up ? ' is-up' : down ? ' is-down' : '') + '">' + chg + '</span>' +
+          '<span class="chain-price" data-live-price="' + row.id + '">' + formatPrice(row.price) + '</span>' +
+          '<span class="chain-chg' + (up ? ' is-up' : down ? ' is-down' : '') + '" data-live-chg="' + row.id + '">' + chg + '</span>' +
         '</button>'
       );
     }).join('') || '<p class="chain-empty">Live prices load when the market feed is available. Currency is USD.</p>';
     list.querySelectorAll('[data-begin-earn]').forEach((el) => {
-      el.addEventListener('click', () => {
-        if (typeof AuthManager !== 'undefined' && typeof AuthManager.switchView === 'function') {
-          AuthManager.switchView('login');
-        }
-      });
+      el.addEventListener('click', openAccountPath);
     });
+    }
     if (tape) {
       tape.innerHTML = '<div class="chain-tape-run">' + chainTape.map((item) => (
         '<span class="chain-print' + (item.up ? ' is-up' : item.down ? ' is-down' : '') + '">' +
@@ -688,23 +777,36 @@
   }
 
   async function loadChain() {
-    const pairs = MARKETS.filter((item) => item.pair).map((item) => item.pair);
-    const url = 'https://data-api.binance.vision/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(pairs));
+    const catalog = marketCatalog();
     try {
-      const res = await fetch(url);
-      const data = await res.json();
-      const byPair = {};
-      (Array.isArray(data) ? data : []).forEach((row) => { byPair[row.symbol] = row; });
-      chainRows = MARKETS.map((item) => {
-        if (item.stable) return { id: item.id, name: item.name, mark: item.mark, price: 1, change: 0 };
-        const tick = byPair[item.pair];
-        return {
-          id: item.id,
-          name: item.name,
-          mark: item.mark,
-          price: tick ? Number(tick.lastPrice) : null,
-          change: tick ? Number(tick.priceChangePercent) : null,
-        };
+      const byId = {};
+      if (typeof APIProxy !== 'undefined' && APIProxy.fetchMarketQuotes) {
+        const quotes = await APIProxy.fetchMarketQuotes();
+        quotes.forEach((quote) => { if (quote && quote.id) byId[quote.id] = quote; });
+      }
+      chainRows = catalog.map((item) => {
+        ensureMarketFeed();
+        const quote = byId[item.id];
+        if (quote && quote.price != null) {
+          if (typeof MarketData !== 'undefined' && MarketData._injectRealPrice) {
+            MarketData._injectRealPrice(item.id, {
+              price: Number(quote.price),
+              high24h: Number(quote.high24h),
+              low24h: Number(quote.low24h),
+              vol24h: Number(quote.vol24h),
+              chg24h: Number(quote.chg24h),
+              pct24h: Number(quote.pct24h),
+              bid: Number(quote.bid),
+              ask: Number(quote.ask),
+            });
+          }
+          return { id: item.id, name: item.name, mark: item.mark, price: Number(quote.price), change: Number(quote.pct24h) };
+        }
+        const live = (typeof MarketData !== 'undefined' && MarketData.getAsset) ? MarketData.getAsset(item.id) : null;
+        if (live && live.price != null) {
+          return { id: item.id, name: item.name, mark: item.mark, price: Number(live.price), change: Number(live.pct24h) };
+        }
+        return { id: item.id, name: item.name, mark: item.mark, price: null, change: null };
       });
       chainRows.forEach((row) => {
         if (row.price == null) return;
@@ -714,7 +816,7 @@
       paintChain();
     } catch (err) {
       if (!chainRows.length) {
-        chainRows = MARKETS.map((item) => ({ id: item.id, name: item.name, mark: item.mark, price: item.stable ? 1 : null, change: item.stable ? 0 : null }));
+        chainRows = marketCatalog().map((item) => ({ id: item.id, name: item.name, mark: item.mark, price: item.stable ? 1 : null, change: item.stable ? 0 : null }));
         paintChain();
       }
     }
@@ -787,7 +889,18 @@
     bindWalletCopy();
     bindChainTabs();
     loadChain();
-    setInterval(loadChain, 12000);
+    setInterval(loadChain, 4000);
+    if (typeof MarketData !== 'undefined' && typeof MarketData.on === 'function') {
+      MarketData.on('tick', () => {
+        if (!chainRows.length) return;
+        chainRows = chainRows.map((row) => {
+          const live = MarketData.getAsset(row.id);
+          if (!live || live.price == null) return row;
+          return { id: row.id, name: row.name, mark: row.mark, price: Number(live.price), change: Number(live.pct24h) };
+        });
+        paintChain();
+      });
+    }
     bindOpen();
     bindDeposit();
     bindNext();
@@ -799,7 +912,10 @@
     const app = document.getElementById('app');
     if (app) {
       const watch = new MutationObserver(() => {
-        if (app.classList.contains('app-visible')) loadAccount();
+        if (app.classList.contains('app-visible')) {
+          markKnownAccount();
+          loadAccount();
+        }
       });
       watch.observe(app, { attributes: true, attributeFilter: ['class'] });
     }

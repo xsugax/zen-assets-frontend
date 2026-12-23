@@ -11,7 +11,7 @@ const ChartEngine = (() => {
   // ── Theme Tokens ─────────────────────────────────────────
   const C = {
     gold:   '#3d7eff', amber: '#245fd6', slate: '#64748b',
-    green:  '#0052FF', red:   '#0A0B0D',  teal:  '#4a9ca6',
+    green:  '#05B169', red:   '#CF202F',  teal:  '#4a9ca6',
     bg:     '#151a24', grid:  'rgba(255,255,255,0.03)',
     text:   'rgba(139,152,173,0.6)',
   };
@@ -176,7 +176,7 @@ const ChartEngine = (() => {
     destroy(canvasId);
     const ctx = getCtx(canvasId); if (!ctx) return;
     const labels = macdLine.map((_, i) => '');
-    const BAR_COLORS = histData.map(v => v >= 0 ? 'rgba(0,82,255,0.6)' : 'rgba(10,11,13,0.55)');
+    const BAR_COLORS = histData.map(v => v >= 0 ? 'rgba(5,177,105,0.7)' : 'rgba(207,32,47,0.7)');
     const opt = baseOpts();
     charts[canvasId] = new Chart(ctx, {
       type: 'bar',
@@ -222,7 +222,7 @@ const ChartEngine = (() => {
   function createVolumeChart(canvasId, volData) {
     destroy(canvasId);
     const ctx = getCtx(canvasId); if (!ctx) return;
-    const COLORS = volData.map(v => v.up ? 'rgba(0,82,255,0.55)' : 'rgba(10,11,13,0.45)');
+    const COLORS = volData.map(v => v.up ? 'rgba(5,177,105,0.55)' : 'rgba(207,32,47,0.5)');
     const opt = baseOpts();
     charts[canvasId] = new Chart(ctx, {
       type: 'bar',
@@ -331,8 +331,8 @@ const ChartEngine = (() => {
     const container = document.getElementById(containerId);
     if (!container) { console.warn('Container not found:', containerId); return null; }
 
-    // Always try to get REAL Binance data first
     let realData = null;
+    ohlcData = [];
     if (typeof RealDataAdapter !== 'undefined' && RealDataAdapter.isRealDataEnabled()) {
       const interval = timeframe || '5m';
       realData = await RealDataAdapter.fetchHistoricalCandles(symbol, interval, 200);
@@ -341,7 +341,8 @@ const ChartEngine = (() => {
         console.log(`✅ Using REAL Binance data for ${symbol} chart (${realData.length} ${interval} candles)`);
         ohlcData = realData;
       } else {
-        console.warn(`⚠️ Could not fetch real data for ${symbol}, using simulated data`);
+        console.warn(`⚠️ Could not fetch real data for ${symbol}`);
+        ohlcData = [];
       }
     }
 
@@ -388,12 +389,12 @@ const ChartEngine = (() => {
 
     // Add candlestick series
     const candleSeries = chart.addCandlestickSeries({
-      upColor: '#0052FF',
-      downColor: '#0A0B0D',
-      borderUpColor: '#0052FF',
-      borderDownColor: '#0A0B0D',
-      wickUpColor: '#0052FF',
-      wickDownColor: '#0A0B0D',
+      upColor: '#05B169',
+      downColor: '#CF202F',
+      borderUpColor: '#05B169',
+      borderDownColor: '#CF202F',
+      wickUpColor: '#05B169',
+      wickDownColor: '#CF202F',
       borderVisible: true,
       wickVisible: true,
     });

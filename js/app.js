@@ -154,7 +154,7 @@ const App = (() => {
   const $ = id => document.getElementById(id);
   const $$ = sel => document.querySelectorAll(sel);
   const fmt = (n, decimals = 2) => { const v = parseFloat(n); return isNaN(v) ? '0.00' : v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); };
-  const fmtPx = px => px > 1000 ? fmt(px, 2) : px > 1 ? fmt(px, 4) : fmt(px, 6);
+  const fmtPx = px => { const v = parseFloat(px); if (!isFinite(v)) return '—'; return v > 1000 ? fmt(v, 2) : v > 1 ? fmt(v, 4) : fmt(v, 6); };
   const clsPnl = v => v >= 0 ? 'up' : 'down';
   const signPnl = v => v >= 0 ? '+' : '';
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -474,7 +474,9 @@ const App = (() => {
     const snap = MarketData.getTickerSnapshot();
     const html = snap.map(t => {
       const cls = t.pct >= 0 ? 'up' : 'down';
-      return `<span class="ticker-item ${cls}"><b>${t.sym}</b><span>${t.pct >= 0 ? '+' : ''}${t.pct.toFixed(2)}%</span></span>`;
+      const pct = Number(t.pct);
+      const pctText = Number.isFinite(pct) ? `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%` : '—';
+      return `<span class="ticker-item ${cls}">${assetMarkHtml(t.id || t.sym, t.sym)}<b>${t.sym}</b><span>${pctText}</span></span>`;
     }).join('');
     track.innerHTML = html + html; // duplicate for seamless scroll
   }
@@ -576,6 +578,7 @@ const App = (() => {
       if (name === 'plugins')      renderPlugins();
       if (name === 'transparency') renderTransparency();
       if (name === 'security')     renderSecurity();
+      if (name === 'profile')      paintProfile();
       if (name === 'buy-crypto')   initBuyCryptoAnimations();
       if (name === 'dashboard')    { refreshDashboardCharts(); renderDashCopyTraders(); }
     } catch(e) { console.error('Section render error:', e); }
@@ -621,8 +624,10 @@ const App = (() => {
         } else if (action === 'withdraw') {
           openWithdrawModal();
         } else if (action === 'notifications') {
-          const panel = $('notif-panel');
-          if (panel) panel.classList.toggle('open');
+          openDeskPage('notif-page');
+        } else if (action === 'profile') {
+          navigate('profile');
+          paintProfile();
         }
       });
     });
@@ -712,6 +717,7 @@ const App = (() => {
     initMobileNav();
     initSearchOverlay();
     initNotifPanel();
+    initDeskPages();
     initOrderForm();
     initMarketControls();
     initMarketSelector();
@@ -1197,7 +1203,7 @@ const App = (() => {
       const a = MarketData.getAsset(c.id);
       const pct = a ? a.pct24h : 0;
       const cls = pct >= 0 ? 'up' : 'down';
-      return `<div class="asset-class-card" onclick="App.navigatePublic('markets')"><i class="fa-solid ${c.icon} ${cls}" style="color:${pct>=0?'#0052FF':'#0A0B0D'}"></i><span class="ac-name">${c.label}</span><span class="ac-change ${cls}">${signPnl(pct)}${pct.toFixed(2)}%</span></div>`;
+      return `<div class="asset-class-card" onclick="App.navigatePublic('markets')"><i class="fa-solid ${c.icon} ${cls}" style="color:${pct>=0?'#05B169':'#CF202F'}"></i><span class="ac-name">${c.label}</span><span class="ac-change ${cls}">${signPnl(pct)}${pct.toFixed(2)}%</span></div>`;
     }).join('');
   }
 
@@ -1292,6 +1298,19 @@ const App = (() => {
     }
   }
 
+  function coinFile(id) {
+    if (window.ZenMarks) return ZenMarks.fileOf(id);
+    const key = String(id || '').toUpperCase().replace(/\/USD$/, '').replace(/USD$/, '');
+    return key ? key.toLowerCase() : '';
+  }
+  function assetMarkHtml(id, name) {
+    if (window.ZenMarks) return ZenMarks.html(id, name, 28);
+    const file = coinFile(id);
+    if (file) return '<img class="asset-mark" src="assets/coins/' + file + '.svg?v=239" alt="" width="28" height="28" />';
+    const letter = String(name || id || '?').trim().charAt(0).toUpperCase();
+    return '<span class="asset-mark asset-mark-letter">' + letter + '</span>';
+  }
+
   // ── Markets Section ───────────────────────────────────────
   function renderMarketsTable() {
     const tbody = $('market-table-body'); if (!tbody) return;
@@ -1302,14 +1321,14 @@ const App = (() => {
     tbody.innerHTML = assets.map((a, idx) => {
       const pctCls = a.pct24h >= 0 ? 'up' : 'down';
       const sig = AIEngine.getSignals().find(s => s.assetId === a.id);
-      const sigBadge = sig ? `<span class="sig-dir-badge ${sig.dir}" style="font-size:9px">${sig.dir.toUpperCase()} ${sig.conf}%</span>` : '<span style="color:#2a3a52;font-size:10px;font-family:monospace">—</span>';
+      const sigBadge = sig ? `<span class="sig-dir-badge ${sig.dir}" style="font-size:9px">${sig.dir.toUpperCase()} ${sig.conf}%</span>` : '<span style="color:#5B616E;font-size:10px;font-family:monospace">—</span>';
       const spark = `<canvas id="spark-${a.id}" width="60" height="24" style="display:block"></canvas>`;
       const mcStr = a.mc ? fmtVolume(a.mc) : '—';
-      return `<tr>
+      return `<tr data-asset-id="${a.id}">
         <td class="mono" style="color:#64748b">${idx + 1}</td>
-        <td style="cursor:pointer" onclick="App.quickTrade('${a.id}')"><b>${a.sym}</b><small>${a.name}</small></td>
-        <td class="mono">$${fmtPx(a.price)}</td>
-        <td class="mono ${pctCls}">${signPnl(a.pct24h)}${a.pct24h.toFixed(2)}%</td>
+        <td style="cursor:pointer" onclick="App.quickTrade('${a.id}')"><span class="asset-cell">${assetMarkHtml(a.id, a.name)}<span><b>${a.sym}</b><small>${a.name}</small></span></span></td>
+        <td class="mono live-price" data-live-price="${a.id}">$${fmtPx(a.price)}</td>
+        <td class="mono live-chg ${pctCls}" data-live-chg="${a.id}">${signPnl(a.pct24h)}${a.pct24h.toFixed(2)}%</td>
         <td class="mono">$${fmtPx(a.high24h)}</td>
         <td class="mono">$${fmtPx(a.low24h)}</td>
         <td class="mono">${fmtVolume(a.vol24h)}</td>
@@ -1323,7 +1342,7 @@ const App = (() => {
     setTimeout(() => {
       assets.forEach(a => {
         const hist = MarketData.getPriceHistory(a.id, 30);
-        ChartEngine.createSparkline(`spark-${a.id}`, hist, a.pct24h >= 0 ? '#0052FF' : '#0A0B0D');
+        ChartEngine.createSparkline(`spark-${a.id}`, hist, a.pct24h >= 0 ? '#05B169' : '#CF202F');
       });
     }, 80);
 
@@ -1465,7 +1484,7 @@ const App = (() => {
     const sigs = AIEngine.getSignals().slice(0, 12);
     grid.innerHTML = sigs.map(s => `<div class="ai-setup-card">
       <div class="asc-header">
-        <span class="asc-symbol">${s.symbol}</span>
+        <span class="sc-asset">${assetMarkHtml(s.assetId || s.symbol, s.symbol)}<span class="asc-symbol">${s.symbol}</span></span>
         <span class="sig-dir-badge ${s.dir}">${s.dir.toUpperCase()}</span>
         <span class="badge-ai" style="margin-left:auto">${s.conf}%</span>
       </div>
@@ -1518,7 +1537,7 @@ const App = (() => {
         const pnlCls = clsPnl(h.pnl);
         const pct24Cls = clsPnl(h.pct24h);
         return `<tr>
-          <td><b>${h.sym}</b><small>${h.name}</small></td>
+          <td><span class="hold-asset">${assetMarkHtml(h.sym, h.name)}<span><b>${h.sym}</b><small>${h.name}</small></span></span></td>
           <td class="mono">${h.qty}</td>
           <td class="mono">$${fmtPx(h.price)}</td>
           <td class="mono">$${fmtPx(h.avgEntry)}</td>
@@ -1646,11 +1665,11 @@ const App = (() => {
 
     container.innerHTML = positions.map(p => {
       const pnlCls = clsPnl(p.pnl);
-      const sideColor = p.side === 'long' ? '#0052FF' : '#0A0B0D';
+      const sideColor = p.side === 'long' ? '#05B169' : '#CF202F';
       const mktBadge = p.market ? `<span class="pos-market-badge mkt-${p.market}">${p.market}</span>` : '';
       return `<div class="position-row">
         ${mktBadge}<span class="pos-symbol">${p.sym}</span>
-        <span class="sig-dir-badge ${p.side === 'long' ? 'buy' : 'sell'}" style="background:${p.side==='long'?'#E7F0FF':'#FFFFFF'};color:${sideColor}">${p.side.toUpperCase()}</span>
+        <span class="sig-dir-badge ${p.side === 'long' ? 'buy' : 'sell'}" style="background:${p.side==='long'?'rgba(5,177,105,0.12)':'rgba(207,32,47,0.12)'};color:${sideColor}">${p.side.toUpperCase()}</span>
         <span class="pos-qty">${p.qty}</span>
         <span class="pos-entry">@$${fmtPx(p.entry)}</span>
         <span class="pos-cur">$${fmtPx(p.cur)}</span>
@@ -2103,8 +2122,9 @@ const App = (() => {
     const head = `<tr><th></th>${syms.map(s=>`<th>${s}</th>`).join('')}</tr>`;
     const rows = syms.map((r, ri) => `<tr><th>${r}</th>${syms.map((c, ci) => {
       const v = matrix[ri][ci];
-      const bg = v > 0.5 ? `rgba(0,82,255,${v*.35})` : v < -0.3 ? `rgba(10,11,13,${Math.abs(v)*.18})` : 'rgba(231,240,255,.8)';
-      const color = v >= 0 ? '#0052FF' : '#0A0B0D';
+      const dark = document.documentElement.getAttribute('data-mode') === 'dark';
+      const bg = v > 0.5 ? `rgba(5,177,105,${v*.35})` : v < -0.3 ? `rgba(207,32,47,${Math.abs(v)*.28})` : (dark ? '#16181C' : '#FFFFFF');
+      const color = v >= 0 ? '#05B169' : '#CF202F';
       return `<td style="background:${bg};color:${v===1?'#fff':color}">${v.toFixed(2)}</td>`;
     }).join('')}</tr>`).join('');
     container.innerHTML = `<table class="corr-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
@@ -2150,7 +2170,7 @@ const App = (() => {
       const confPct   = s.conf + '%';
       return `<div class="signal-card ${s.dir}">
         <div class="sc-top">
-          <span class="sc-sym">${s.symbol}</span>
+          <span class="sc-asset">${assetMarkHtml(s.assetId || s.symbol, s.symbol)}<span class="sc-sym">${s.symbol}</span></span>
           <span class="sig-dir-badge ${s.dir}">${s.dir.toUpperCase()}</span>
           <span class="badge-ai" style="margin-left:auto;color:${confColor}">${s.conf}%</span>
         </div>
@@ -2392,12 +2412,42 @@ const App = (() => {
   let _lastMetricsCache = null;
   let _lastMetricsKey = '';
 
+  function _flashLive(el, up) {
+    if (!el) return;
+    el.classList.remove('live-up', 'live-down');
+    void el.offsetWidth;
+    el.classList.add(up ? 'live-up' : 'live-down');
+  }
+
+  function _paintLivePrices() {
+    if (typeof MarketData === 'undefined') return;
+    document.querySelectorAll('[data-live-price]').forEach((el) => {
+      const asset = MarketData.getAsset(el.getAttribute('data-live-price'));
+      if (!asset) return;
+      const next = '$' + fmtPx(asset.price);
+      if (el.textContent !== next) {
+        const prev = parseFloat(String(el.textContent).replace(/[^0-9.]/g, '')) || asset.price;
+        el.textContent = next;
+        _flashLive(el, asset.price >= prev);
+      }
+    });
+    document.querySelectorAll('[data-live-chg]').forEach((el) => {
+      const asset = MarketData.getAsset(el.getAttribute('data-live-chg'));
+      if (!asset) return;
+      const next = signPnl(asset.pct24h) + asset.pct24h.toFixed(2) + '%';
+      el.textContent = next;
+      el.classList.toggle('up', asset.pct24h >= 0);
+      el.classList.toggle('down', asset.pct24h < 0);
+    });
+  }
+
   function _lightTick() {
     updateMarketPulseBar();
     updateFearGreed();
     const execEl = $('exec-speed');
     if (execEl) execEl.textContent = (0.2 + Math.random() * 1.3).toFixed(1) + 'ms';
     updateAIOrb();
+    _paintLivePrices();
   }
 
   function _heavyTick() {
@@ -2431,8 +2481,8 @@ const App = (() => {
         const bearPct = 100 - fg2.value;
         const neutPct = Math.round(50 - Math.abs(fg2.value - 50) * 0.5);
         sentBrkEl.innerHTML =
-          mkBar('Bullish', bullPct, '#0052FF') +
-          mkBar('Bearish', bearPct, '#0A0B0D') +
+          mkBar('Bullish', bullPct, '#05B169') +
+          mkBar('Bearish', bearPct, '#CF202F') +
           mkBar('Neutral', neutPct, '#f0a500');
       }
     }
@@ -2467,7 +2517,7 @@ const App = (() => {
         const top = sigs.slice(0, 10);
         alertList.innerHTML = top.length > 0
           ? top.map(s => {
-              const clr  = s.dir === 'buy' ? '#0052FF' : '#0A0B0D';
+              const clr  = s.dir === 'buy' ? '#05B169' : '#CF202F';
               const icon = s.dir === 'buy' ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down';
               return `<div class="np-item unread">` +
                 `<div class="np-icon" style="background:${clr}1a;color:${clr}"><i class="fa ${icon}"></i></div>` +
@@ -2553,60 +2603,180 @@ const App = (() => {
   }
 
   // ── Notification Panel ─────────────────────────────────────
-  function initNotifPanel() {
-    const notifBtn  = $('notif-btn');
-    const notifPanel = $('notif-panel');
-    const alertBtn  = $('alert-btn');
-    const alertPanel = $('alert-panel');
+  function openDeskPage(id) {
+    ['search-overlay', 'notif-page', 'section-page', 'profile-page'].forEach((pageId) => {
+      const page = $(pageId);
+      if (!page) return;
+      const on = pageId === id;
+      page.classList.toggle('open', on);
+      page.hidden = !on;
+    });
+    const dropdown = $('user-dropdown');
+    if (dropdown) dropdown.classList.remove('open');
+    const moreMenu = $('mobile-more-menu');
+    if (moreMenu) moreMenu.classList.remove('open');
+    if (id === 'search-overlay') {
+      paintSearchResults();
+      const input = $('search-input');
+      if (input) setTimeout(() => input.focus(), 40);
+    }
+    if (id === 'notif-page') paintNoticePage();
+    if (id === 'profile-page' || id === 'profile') paintProfile();
+  }
 
-    if (notifBtn && notifPanel) {
-      notifBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        notifPanel.classList.toggle('open');
-        if (alertPanel) alertPanel.classList.remove('open');
-      });
-    }
-    if (alertBtn && alertPanel) {
-      alertBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        alertPanel.classList.toggle('open');
-        if (notifPanel) notifPanel.classList.remove('open');
-      });
-    }
-    document.addEventListener('click', () => {
-      if (notifPanel) notifPanel.classList.remove('open');
-      if (alertPanel) alertPanel.classList.remove('open');
+  function closeDeskPages() {
+    ['search-overlay', 'notif-page', 'section-page', 'profile-page'].forEach((pageId) => {
+      const page = $(pageId);
+      if (!page) return;
+      page.classList.remove('open');
+      page.hidden = true;
     });
   }
 
-  // ── Search Overlay ────────────────────────────────────────
-  function initSearchOverlay() {
-    const searchBtn = $('search-btn');
-    const overlay   = $('search-overlay');
-    const input     = $('search-input');
-    const results   = $('search-results');
-
-    const openSearch = () => { if (overlay) overlay.classList.add('open'); if (input) input.focus(); };
-    const closeSearch = () => { if (overlay) overlay.classList.remove('open'); };
-
-    if (searchBtn) searchBtn.addEventListener('click', e => { e.stopPropagation(); openSearch(); });
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
-      if (e.key === 'Escape') closeSearch();
+  function paintNoticePage() {
+    const source = $('notif-list');
+    const alerts = $('alert-list');
+    const dest = $('notif-page-list');
+    const alertDest = $('alert-page-list');
+    if (dest && source) dest.innerHTML = source.innerHTML;
+    if (alertDest && alerts) alertDest.innerHTML = alerts.innerHTML;
+    [dest, alertDest].forEach((list) => {
+      if (!list) return;
+      list.querySelectorAll('.np-item').forEach((item) => {
+        if (item.querySelector('.asset-mark')) return;
+        const label = String((item.querySelector('b') || item).textContent || '').toUpperCase();
+        const assets = (typeof MarketData !== 'undefined' && MarketData.getAllAssets) ? MarketData.getAllAssets().slice().sort((a, b) => String(b.sym).length - String(a.sym).length) : [];
+        const hit = assets.find((asset) => label.includes(String(asset.sym).toUpperCase()) || label.includes(String(asset.id).toUpperCase()) || label.includes(String(asset.name).toUpperCase()));
+        if (!hit) return;
+        item.insertAdjacentHTML('afterbegin', assetMarkHtml(hit.id, hit.name));
+      });
     });
-    if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });
+  }
 
-    if (input && results) {
-      input.addEventListener('input', () => {
-        const q = input.value.toLowerCase();
-        if (!q) { results.innerHTML = ''; return; }
-        const assets = MarketData.getAllAssets().filter(a => a.sym.toLowerCase().includes(q) || a.name.toLowerCase().includes(q));
-        results.innerHTML = assets.slice(0, 8).map(a => {
-          const cls = a.pct24h >= 0 ? 'up' : 'down';
-          return `<div class="search-result-item" onclick="App.navigatePublic('markets')"><span class="sri-symbol">${a.sym}</span><span class="sri-name">${a.name}</span><span class="sri-price ${cls}">$${fmtPx(a.price)}</span></div>`;
-        }).join('') || '<div class="search-no-result">No assets found</div>';
+  function paintProfile() {
+    const session = (typeof UserAuth !== 'undefined' && UserAuth.getSession)
+      ? UserAuth.getSession()
+      : null;
+    const name = (session && (session.fullName || session.email)) || ($('user-display-name')?.textContent) || 'Account';
+    const email = (session && session.email) || 'Signed in';
+    const plan = (session && session.planName) || ($('user-display-tier')?.textContent) || 'Private account';
+    const initial = String(name).trim().charAt(0).toUpperCase() || 'A';
+    ['profile-page-name', 'profile-section-name'].forEach((id) => { const el = $(id); if (el) el.textContent = name; });
+    ['profile-page-email', 'profile-section-email'].forEach((id) => { const el = $(id); if (el) el.textContent = email; });
+    ['profile-page-plan', 'profile-section-plan'].forEach((id) => { const el = $(id); if (el) el.textContent = plan; });
+    ['profile-page-avatar', 'profile-section-avatar', 'user-avatar-initial'].forEach((id) => { const el = $(id); if (el) el.textContent = initial; });
+  }
+
+  function initDeskPages() {
+    const sectionBtn = $('section-btn');
+    if (sectionBtn) sectionBtn.addEventListener('click', (e) => { e.stopPropagation(); openDeskPage('section-page'); });
+    document.querySelectorAll('[data-close-page]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const page = $(btn.getAttribute('data-close-page'));
+        if (page) { page.classList.remove('open'); page.hidden = true; }
+      });
+    });
+    document.querySelectorAll('.desk-page').forEach((page) => {
+      page.addEventListener('click', (e) => { if (e.target === page) closeDeskPages(); });
+    });
+    document.querySelectorAll('[data-open-page]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDeskPage(el.getAttribute('data-open-page') === 'profile' ? 'profile-page' : el.getAttribute('data-open-page'));
+      });
+    });
+    document.querySelectorAll('.section-fn[data-section], .mmm-item[data-section]').forEach((el) => {
+      if (el.closest('.mbn-item') || el.closest('#sidebar')) return;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = el.getAttribute('data-section');
+        closeDeskPages();
+        if (name === 'profile') {
+          navigate('profile');
+          paintProfile();
+          return;
+        }
+        navigate(name);
+      });
+    });
+    ['profile-page-logout', 'profile-section-logout'].forEach((id) => {
+      const logout = $(id);
+      if (logout) logout.addEventListener('click', () => { const old = $('ud-logout'); if (old) old.click(); });
+    });
+    document.querySelectorAll('#profile-page [data-action="withdraw"], #section-profile [data-action="withdraw"]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeDeskPages();
+        openWithdrawModal();
+      });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDeskPages(); });
+  }
+
+  function initNotifPanel() {
+    const notifBtn  = $('notif-btn');
+    const alertBtn  = $('alert-btn');
+    const clearPage = $('clear-alerts-page-btn');
+    if (notifBtn) {
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDeskPage('notif-page');
       });
     }
+    if (alertBtn) {
+      alertBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDeskPage('notif-page');
+      });
+    }
+    if (clearPage) {
+      clearPage.addEventListener('click', () => {
+        const btn = $('clear-alerts-btn');
+        if (btn) btn.click();
+        paintNoticePage();
+      });
+    }
+  }
+
+  // ── Search Overlay ────────────────────────────────────────
+  function paintSearchResults() {
+    const input = $('search-input');
+    const results = $('search-results');
+    if (!results || typeof MarketData === 'undefined') return;
+    const q = (input && input.value || '').toLowerCase().trim();
+    let assets = MarketData.getAllAssets();
+    if (q) assets = assets.filter((a) => a.sym.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q));
+    results.innerHTML = assets.map((a) => {
+      const cls = a.pct24h >= 0 ? 'up' : 'down';
+      return `<button type="button" class="search-result-item" data-asset="${a.id}">` +
+        assetMarkHtml(a.id, a.name) +
+        `<span class="sri-symbol">${a.sym}</span>` +
+        `<span class="sri-name">${a.name}</span>` +
+        `<span class="sri-price live-price" data-live-price="${a.id}">$${fmtPx(a.price)}</span>` +
+        `<span class="sri-chg live-chg ${cls}" data-live-chg="${a.id}">${signPnl(a.pct24h)}${a.pct24h.toFixed(2)}%</span>` +
+        `</button>`;
+    }).join('') || '<div class="search-no-result">No assets found</div>';
+    results.querySelectorAll('[data-asset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-asset');
+        closeDeskPages();
+        navigate('markets');
+        if (typeof App.quickTrade === 'function') App.quickTrade(id);
+      });
+    });
+  }
+
+  function initSearchOverlay() {
+    const searchBtn = $('search-btn');
+    const input = $('search-input');
+    const closeBtn = $('search-close');
+    if (searchBtn) searchBtn.addEventListener('click', (e) => { e.stopPropagation(); openDeskPage('search-overlay'); });
+    if (closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeDeskPages(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openDeskPage('search-overlay'); }
+    });
+    if (input) input.addEventListener('input', paintSearchResults);
   }
 
   // ── Order Form Order Type ────────────────────────────────
@@ -3552,7 +3722,9 @@ const App = (() => {
         _dismissRegisterScreen();
         _showRegistrationSuccess(fullName);
       } else {
-        errBox.textContent = result.error || 'Could not create the account.';
+        errBox.textContent = result.status === 409
+          ? 'An account with this email already exists. Sign in instead.'
+          : (result.error || 'Could not create the account.');
         errBox.classList.add('visible');
       }
       if (btn) { btn.innerHTML = origHTML; btn.disabled = false; }
@@ -3679,6 +3851,8 @@ const App = (() => {
   }
 
   function initModalHandlers() {
+    if (window.__zenModalHandlers) return;
+    window.__zenModalHandlers = true;
     // Tier Modal
     window.showTierModal = (event) => {
       if (event) event.preventDefault();
@@ -3762,6 +3936,14 @@ const App = (() => {
       const panel = document.getElementById('fm-' + method);
       if (panel) panel.classList.add('active');
     };
+    if (!window.__zenFundingBound) {
+      window.__zenFundingBound = true;
+      document.querySelectorAll('.fm-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          window.switchFundingMethod(tab.getAttribute('data-fm'), tab);
+        });
+      });
+    }
 
     // ── Ensure External Crypto Links Always Open ──────────
     // Some mobile browsers / webapp modes block target="_blank" on styled <a> cards.
@@ -3806,6 +3988,7 @@ const App = (() => {
   }
 
   function proceedAfterLogin() {
+    try { initModalHandlers(); } catch (e) { console.warn('Desk handlers init failed:', e.message); }
     _bootFinished = false;
     const loadingScreen = $('loading-screen');
     if (loadingScreen) {
@@ -3886,12 +4069,10 @@ const App = (() => {
     if (nameEl)   nameEl.textContent = session.fullName || 'Trader';
     if (avatarEl) avatarEl.textContent = (session.fullName || 'T').charAt(0).toUpperCase();
     if (tierEl) {
-      const t = UserAuth.TIERS[session.tier];
-      tierEl.textContent = t ? `${t.label.toUpperCase()} TIER` : 'MEMBER';
+      tierEl.textContent = session.planName || 'Private account';
     }
     if (tierLabel) {
-      const t = UserAuth.TIERS[session.tier];
-      tierLabel.textContent = t ? `${t.label} Tier` : 'Member';
+      tierLabel.textContent = session.planName || 'Private account';
     }
 
     // Admin panel removed from the main UI
@@ -4104,7 +4285,7 @@ const App = (() => {
   // ── Admin Panel (moved to standalone admin.html) ───────
 
   return {
-    init, navigate,
+    init, navigate, renderAnalytics,
     // Public
     quickTrade, togglePlugin, installPlugin, uninstallPlugin,
     closePosition, toggleCopyTrader, navigatePublic, showToast, addNotification,

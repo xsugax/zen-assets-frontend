@@ -172,7 +172,7 @@ const MarketEngine = (() => {
       };
     });
 
-    _startTicker();
+    // Private and LLC names have no public exchange feed, so they are not priced.
   }
 
   function _getBasePrice(id) {

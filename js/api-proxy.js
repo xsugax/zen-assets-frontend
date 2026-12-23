@@ -75,6 +75,14 @@ const APIProxy = (() => {
   }
 
   // ── ZEN backend market proxy (primary — no browser CORS issues) ──
+  async function fetchMarketQuotes() {
+    const r = await _timedFetch(`${MARKET_API_BASE}/quotes`, 12000);
+    if (!r.ok) throw new Error(`Market API HTTP ${r.status}`);
+    const data = await r.json();
+    if (!data.ok || !Array.isArray(data.quotes)) throw new Error('Market API returned no quotes');
+    return data.quotes;
+  }
+
   async function fetchMarketKlines(symbol, interval = '1h', limit = 120) {
     const q = new URLSearchParams({
       symbol: String(symbol).toUpperCase(),
@@ -90,5 +98,9 @@ const APIProxy = (() => {
     return data.candles;
   }
 
-  return { fetchBinance, fetchCryptoCompare, fetchCoinGecko, fetchMarketKlines, _timedFetch };
+  async function fetchYahoo(endpoint) {
+    throw new Error('Yahoo quotes are served by the ZEN market API');
+  }
+
+  return { fetchBinance, fetchCryptoCompare, fetchCoinGecko, fetchMarketKlines, fetchMarketQuotes, fetchYahoo, _timedFetch };
 })();

@@ -31,11 +31,11 @@ const RealDataAdapter = (() => {
       BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana',
       BNB: 'binancecoin', XRP: 'ripple', ADA: 'cardano',
       AVAX: 'avalanche-2', LINK: 'chainlink', MATIC: 'matic-network',
-      UNI: 'uniswap', AAVE: 'aave',
+      UNI: 'uniswap', AAVE: 'aave', DOGE: 'dogecoin', TRON: 'tron', USDT: 'tether',
     },
     binancePairs: [
       'btcusdt','ethusdt','solusdt','bnbusdt','xrpusdt',
-      'adausdt','avaxusdt','linkusdt','maticusdt','uniusdt','aaveusdt',
+      'adausdt','avaxusdt','linkusdt','dogeusdt','trxusdt','polusdt','uniusdt','aaveusdt',
     ],
     // Yahoo Finance symbols
     yahooSymbols: {
@@ -62,21 +62,52 @@ const RealDataAdapter = (() => {
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
 
   // ── Initialize ───────────────────────────────────────────
+  let _started = false;
   function init() {
+    if (_started) return;
     if (!CONFIG.enableRealData) {
       console.log('📊 RealDataAdapter: Simulated mode');
       return;
     }
+    _started = true;
 
     console.log('🚀 RealDataAdapter: Real data streams — ALL asset classes');
 
-    // 1. Crypto — Binance WebSocket (real-time)
+    startZenQuoteFeed();
     initBinanceWebSocket();
-
-    // 2. Non-crypto uses high-quality simulated data (no free CORS-enabled stock/forex API)
-
-    // 3. Initial crypto snapshot
     fetchInitialCryptoData();
+  }
+
+  function startZenQuoteFeed() {
+    const pull = async () => {
+      try {
+        if (typeof APIProxy === 'undefined' || !APIProxy.fetchMarketQuotes) return;
+        const quotes = await APIProxy.fetchMarketQuotes();
+        quotes.forEach((quote) => {
+          if (!quote || !quote.id || !Number.isFinite(Number(quote.price))) return;
+          const normalized = {
+            symbol: quote.id,
+            price: Number(quote.price),
+            priceChange: Number(quote.chg24h) || 0,
+            priceChangePct: Number(quote.pct24h) || 0,
+            high24h: Number(quote.high24h) || Number(quote.price),
+            low24h: Number(quote.low24h) || Number(quote.price),
+            volume24h: Number(quote.vol24h) || 0,
+            bid: Number(quote.bid) || Number(quote.price),
+            ask: Number(quote.ask) || Number(quote.price),
+            open: Number(quote.open) || Number(quote.price),
+            source: quote.source || 'zen-market',
+          };
+          cache[quote.id] = { ...cache[quote.id], ...normalized };
+          emit('price_update', normalized);
+          injectIntoMarketData(normalized);
+        });
+      } catch (err) {
+        console.warn('ZEN market quotes failed:', err.message);
+      }
+    };
+    pull();
+    restTimers.zenQuotes = setInterval(pull, isMobile ? 2500 : 1500);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -90,11 +121,6 @@ const RealDataAdapter = (() => {
   function injectIntoMarketData(n) {
     if (typeof MarketData === 'undefined') return;
     
-    // Throttle: skip inject if too soon since last one (mobile-friendly)
-    const now = Date.now();
-    if (now - _lastInjectTime < _INJECT_THROTTLE_MS) return;
-    _lastInjectTime = now;
-    
     MarketData._injectRealPrice?.(n.symbol, {
       price: n.price, high24h: n.high24h, low24h: n.low24h,
       vol24h: n.volume24h, chg24h: n.priceChange, pct24h: n.priceChangePct,
@@ -104,9 +130,7 @@ const RealDataAdapter = (() => {
 
   function initBinanceWebSocket() {
     // On mobile, only connect top 3 pairs to save battery/CPU
-    const pairs = isMobile
-      ? CONFIG.binancePairs.slice(0, 3)   // BTC, ETH, SOL only
-      : CONFIG.binancePairs;
+    const pairs = CONFIG.binancePairs;
 
     console.log(`🔌 Initializing Binance WebSocket for ${pairs.length} pairs:`, pairs);
 
@@ -153,7 +177,8 @@ const RealDataAdapter = (() => {
   }
 
   function processBinanceTicker(pair, data) {
-    const symbol = pair.toUpperCase().replace('USDT', '');
+    const raw = pair.toUpperCase().replace('USDT', '');
+    const symbol = raw === 'TRX' ? 'TRON' : raw === 'POL' ? 'MATIC' : raw;
     const normalized = {
       symbol, price: parseFloat(data.c),
       priceChange: parseFloat(data.p), priceChangePct: parseFloat(data.P),
@@ -306,12 +331,14 @@ const RealDataAdapter = (() => {
   }
 
   async function fetchHistoricalCandles(symbol, interval = '1h', limit = 120) {
-    // Non-crypto uses simulated — no free CORS-enabled source for stocks/forex
-    if (!CONFIG.cryptoIds[symbol]) return null;
-
-    // Crypto: ZEN backend → Binance → CryptoCompare → CoinGecko
     const zen = await fetchZenMarketCandles(symbol, interval, limit);
     if (zen && zen.length >= 5) return zen;
+
+    if (!CONFIG.cryptoIds[symbol]) {
+      const yahoo = await fetchYahooCandles(symbol, interval, limit);
+      if (yahoo && yahoo.length >= 5) return yahoo;
+      return null;
+    }
 
     const binance = await fetchBinanceCandles(symbol, interval, limit);
     if (binance && binance.length >= 5) return binance;
@@ -330,7 +357,7 @@ const RealDataAdapter = (() => {
     try {
       const valid = ['1m','3m','5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w','1M'];
       if (!valid.includes(interval)) interval = '1h';
-      const pair = `${symbol}USDT`;
+      const pair = `${symbol === 'TRON' ? 'TRX' : symbol === 'MATIC' ? 'POL' : symbol}USDT`;
       const endpoint = `/klines?symbol=${pair}&interval=${interval}&limit=${limit}`;
       console.log(`📡 Binance candles: ${pair} ${interval}`);
       
@@ -606,10 +633,20 @@ const RealDataAdapter = (() => {
 
   // Start CoinGecko redundant feed after main init
   const _origInit = init;
+  let _cgStarted = false;
   init = function() {
     _origInit();
+    if (_cgStarted) return;
+    _cgStarted = true;
     startCoinGeckoFeed();
   };
+
+  function bootPublicFeed() {
+    if (typeof MarketData !== 'undefined' && typeof MarketData.init === 'function') MarketData.init();
+    init();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootPublicFeed);
+  else bootPublicFeed();
 
   return {
     init, destroy,

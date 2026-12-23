@@ -164,7 +164,7 @@ const AutoTrader = (() => {
     };
     const colors = {
       scan: '#7d8a9a', signal: '#00bcd4', sizing: '#f0a500',
-      entry: '#0052FF', manage: '#8b98ad', exit: step.pnl >= 0 ? '#0052FF' : '#0A0B0D',
+      entry: '#05B169', manage: '#8b98ad', exit: step.pnl >= 0 ? '#05B169' : '#CF202F',
       compound: '#3d7eff',
     };
 

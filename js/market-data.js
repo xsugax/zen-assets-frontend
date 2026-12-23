@@ -9,54 +9,50 @@ const MarketData = (() => {
   // ── Asset Registry ──────────────────────────────────────
   const ASSETS = [
     // Crypto
-    { id: 'BTC',  sym: 'BTC/USD',  name: 'Bitcoin',    price: 67420.00, cat: 'crypto',    vol: 28.4e9,  mc: 1.32e12 },
-    { id: 'ETH',  sym: 'ETH/USD',  name: 'Ethereum',   price: 3524.50,  cat: 'crypto',    vol: 12.1e9,  mc: 424e9 },
-    { id: 'SOL',  sym: 'SOL/USD',  name: 'Solana',     price: 172.80,   cat: 'crypto',    vol: 2.8e9,   mc: 79e9 },
-    { id: 'BNB',  sym: 'BNB/USD',  name: 'BNB',        price: 608.40,   cat: 'crypto',    vol: 1.9e9,   mc: 88e9 },
-    { id: 'XRP',  sym: 'XRP/USD',  name: 'XRP',        price: 0.6210,   cat: 'crypto',    vol: 1.4e9,   mc: 35e9 },
-    { id: 'ADA',  sym: 'ADA/USD',  name: 'Cardano',    price: 0.4825,   cat: 'crypto',    vol: 480e6,   mc: 17e9 },
-    { id: 'AVAX', sym: 'AVAX/USD', name: 'Avalanche',  price: 37.60,    cat: 'crypto',    vol: 620e6,   mc: 15e9 },
-    { id: 'LINK', sym: 'LINK/USD', name: 'Chainlink',  price: 17.40,    cat: 'crypto',    vol: 540e6,   mc: 10e9 },
+    { id: 'BTC',  sym: 'BTC/USD',  name: 'Bitcoin',    price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'ETH',  sym: 'ETH/USD',  name: 'Ethereum',   price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'SOL',  sym: 'SOL/USD',  name: 'Solana',     price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'BNB',  sym: 'BNB/USD',  name: 'BNB',        price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'XRP',  sym: 'XRP/USD',  name: 'XRP',        price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'ADA',  sym: 'ADA/USD',  name: 'Cardano',    price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'AVAX', sym: 'AVAX/USD', name: 'Avalanche',  price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'LINK', sym: 'LINK/USD', name: 'Chainlink',  price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'DOGE', sym: 'DOGE/USD', name: 'Dogecoin',   price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'TRON', sym: 'TRX/USD',  name: 'TRON',       price: null, cat: 'crypto',    vol: 0,  mc: null },
+    { id: 'USDT', sym: 'USDT/USD', name: 'Tether',     price: null, cat: 'crypto',    vol: 0,  mc: null },
     // Stocks
-    { id: 'AAPL', sym: 'AAPL',     name: 'Apple Inc',  price: 229.87,   cat: 'stocks',    vol: 54e6,    mc: 3.52e12 },
-    { id: 'TSLA', sym: 'TSLA',     name: 'Tesla',      price: 248.50,   cat: 'stocks',    vol: 82e6,    mc: 791e9 },
-    { id: 'NVDA', sym: 'NVDA',     name: 'NVIDIA',     price: 875.40,   cat: 'stocks',    vol: 41e6,    mc: 2.15e12 },
-    { id: 'MSFT', sym: 'MSFT',     name: 'Microsoft',  price: 415.30,   cat: 'stocks',    vol: 23e6,    mc: 3.08e12 },
-    { id: 'AMZN', sym: 'AMZN',     name: 'Amazon',     price: 183.40,   cat: 'stocks',    vol: 35e6,    mc: 1.91e12 },
-    { id: 'META', sym: 'META',     name: 'Meta',       price: 521.60,   cat: 'stocks',    vol: 18e6,    mc: 1.33e12 },
-    { id: 'GOOGL',sym: 'GOOGL',    name: 'Alphabet',   price: 172.10,   cat: 'stocks',    vol: 27e6,    mc: 2.14e12 },
+    { id: 'AAPL', sym: 'AAPL',     name: 'Apple Inc',  price: null, cat: 'stocks',    vol: 0,    mc: null },
+    { id: 'TSLA', sym: 'TSLA',     name: 'Tesla',      price: null, cat: 'stocks',    vol: 0,    mc: null },
+    { id: 'NVDA', sym: 'NVDA',     name: 'NVIDIA',     price: null, cat: 'stocks',    vol: 0,    mc: null },
+    { id: 'MSFT', sym: 'MSFT',     name: 'Microsoft',  price: null, cat: 'stocks',    vol: 0,    mc: null },
+    { id: 'AMZN', sym: 'AMZN',     name: 'Amazon',     price: null, cat: 'stocks',    vol: 0,    mc: null },
+    { id: 'META', sym: 'META',     name: 'Meta',       price: null, cat: 'stocks',    vol: 0,    mc: null },
+    { id: 'GOOGL',sym: 'GOOGL',    name: 'Alphabet',   price: null, cat: 'stocks',    vol: 0,    mc: null },
     // Forex
-    { id: 'EURUSD',sym:'EUR/USD',  name: 'Euro/Dollar',price: 1.0842,   cat: 'forex',     vol: 32e9,    mc: null },
-    { id: 'GBPUSD',sym:'GBP/USD',  name: 'Pound/Dollar',price:1.2650,   cat: 'forex',     vol: 18e9,    mc: null },
-    { id: 'USDJPY',sym:'USD/JPY',  name: 'Dollar/Yen', price: 149.40,   cat: 'forex',     vol: 25e9,    mc: null },
+    { id: 'EURUSD',sym:'EUR/USD',  name: 'Euro/Dollar',price: null, cat: 'forex',     vol: 0,    mc: null },
+    { id: 'GBPUSD',sym:'GBP/USD',  name: 'Pound/Dollar',price: null, cat: 'forex',    vol: 0,    mc: null },
+    { id: 'USDJPY',sym:'USD/JPY',  name: 'Dollar/Yen', price: null, cat: 'forex',     vol: 0,    mc: null },
     // Commodities
-    { id: 'GOLD',  sym: 'XAU/USD', name: 'Gold',       price: 2385.20,  cat: 'commodities',vol:14e9,    mc: null },
-    { id: 'SILVER',sym: 'XAG/USD', name: 'Silver',     price: 28.74,    cat: 'commodities',vol:4.2e9,   mc: null },
-    { id: 'OIL',   sym: 'WTI/USD', name: 'Crude Oil',  price: 81.60,    cat: 'commodities',vol:9.8e9,   mc: null },
+    { id: 'GOLD',  sym: 'XAU/USD', name: 'Gold',       price: null, cat: 'commodities',vol: 0,   mc: null },
+    { id: 'SILVER',sym: 'XAG/USD', name: 'Silver',     price: null, cat: 'commodities',vol: 0,   mc: null },
+    { id: 'OIL',   sym: 'WTI/USD', name: 'Crude Oil',  price: null, cat: 'commodities',vol: 0,   mc: null },
     // Indices
-    { id: 'SPX',   sym: 'S&P 500', name: 'S&P 500',    price: 5487.20,  cat: 'indices',   vol: 2.8e9,   mc: null },
-    { id: 'NDX',   sym: 'NASDAQ',  name: 'Nasdaq 100', price: 19322.40, cat: 'indices',   vol: 1.9e9,   mc: null },
-    { id: 'DJI',   sym: 'DOW',     name: 'Dow Jones',  price: 39127.80, cat: 'indices',   vol: 1.1e9,   mc: null },
+    { id: 'SPX',   sym: 'S&P 500', name: 'S&P 500',    price: null, cat: 'indices',   vol: 0,    mc: null },
+    { id: 'NDX',   sym: 'NASDAQ',  name: 'Nasdaq 100', price: null, cat: 'indices',   vol: 0,    mc: null },
+    { id: 'DJI',   sym: 'DOW',     name: 'Dow Jones',  price: null, cat: 'indices',   vol: 0,    mc: null },
     // ETFs
-    { id: 'SPY',   sym: 'SPY',     name: 'SPDR S&P 500',    price: 548.20,  cat: 'etf',  vol: 78e6,  mc: 515e9 },
-    { id: 'QQQ',   sym: 'QQQ',     name: 'Invesco QQQ',     price: 478.60,  cat: 'etf',  vol: 52e6,  mc: 262e9 },
-    { id: 'IWM',   sym: 'IWM',     name: 'iShares Russell 2000', price: 210.30, cat: 'etf', vol: 28e6, mc: 68e9 },
-    { id: 'DIA',   sym: 'DIA',     name: 'SPDR Dow Jones',  price: 391.50,  cat: 'etf',  vol: 4.2e6, mc: 33e9 },
-    { id: 'GLD',   sym: 'GLD',     name: 'SPDR Gold Trust', price: 221.80,  cat: 'etf',  vol: 8.5e6, mc: 62e9 },
-    { id: 'VTI',   sym: 'VTI',     name: 'Vanguard Total Mkt', price: 272.40, cat: 'etf', vol: 3.8e6, mc: 412e9 },
-    { id: 'EEM',   sym: 'EEM',     name: 'iShares Emerging Mkts', price: 43.20, cat: 'etf', vol: 32e6, mc: 22e9 },
-    { id: 'ARKK',  sym: 'ARKK',    name: 'ARK Innovation',  price: 48.60,   cat: 'etf',  vol: 12e6,  mc: 7.2e9 },
+    { id: 'SPY',   sym: 'SPY',     name: 'SPDR S&P 500',    price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'QQQ',   sym: 'QQQ',     name: 'Invesco QQQ',     price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'IWM',   sym: 'IWM',     name: 'iShares Russell 2000', price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'DIA',   sym: 'DIA',     name: 'SPDR Dow Jones',  price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'GLD',   sym: 'GLD',     name: 'SPDR Gold Trust', price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'VTI',   sym: 'VTI',     name: 'Vanguard Total Mkt', price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'EEM',   sym: 'EEM',     name: 'iShares Emerging Mkts', price: null, cat: 'etf', vol: 0, mc: null },
+    { id: 'ARKK',  sym: 'ARKK',    name: 'ARK Innovation',  price: null, cat: 'etf', vol: 0, mc: null },
     // DeFi / Alt
-    { id: 'MATIC', sym:'MATIC/USD',name: 'Polygon',    price: 0.7240,   cat: 'defi',      vol: 320e6,   mc: 6.7e9 },
-    { id: 'UNI',   sym: 'UNI/USD', name: 'Uniswap',    price: 9.18,     cat: 'defi',      vol: 280e6,   mc: 5.5e9 },
-    { id: 'AAVE',  sym: 'AAVE/USD',name: 'Aave',       price: 98.40,    cat: 'defi',      vol: 210e6,   mc: 1.4e9 },
-    // Private Stocks (ZEN exclusive)
-    { id: 'BOYER',    sym: 'BOYER',    name: 'Boyer Industries',  price: 420.00,  cat: 'private', vol: 2.1e6,  mc: 8.4e9 },
-    { id: 'NOVA',     sym: 'NOVA',     name: 'Nova Technologies', price: 185.50,  cat: 'private', vol: 1.8e6,  mc: 3.7e9 },
-    { id: 'AXIOM',    sym: 'AXIOM',    name: 'Axiom Capital',     price: 92.80,   cat: 'private', vol: 950e3,  mc: 1.9e9 },
-    // LLC Assets (production-based)
-    { id: 'ZENMINES', sym: 'ZENMINES', name: 'ZenMines LLC',      price: 340.00,  cat: 'llc',     vol: 580e3,  mc: 2.7e9 },
-    { id: 'ZENTECH',  sym: 'ZENTECH',  name: 'ZenTech LLC',       price: 275.00,  cat: 'llc',     vol: 420e3,  mc: 2.2e9 },
+    { id: 'MATIC', sym:'MATIC/USD',name: 'Polygon',    price: null, cat: 'defi', vol: 0, mc: null },
+    { id: 'UNI',   sym: 'UNI/USD', name: 'Uniswap',    price: null, cat: 'defi', vol: 0, mc: null },
+    { id: 'AAVE',  sym: 'AAVE/USD',name: 'Aave',       price: null, cat: 'defi', vol: 0, mc: null },
   ];
 
   // ── State ────────────────────────────────────────────────
@@ -71,22 +67,24 @@ const MarketData = (() => {
   const VOLS = { crypto: 0.0025, stocks: 0.0008, forex: 0.0003, commodities: 0.0012, indices: 0.0005, defi: 0.004, etf: 0.0007, private: 0.0015, llc: 0.0010 };
 
   // ── Init ─────────────────────────────────────────────────
+  let _started = false;
   function init() {
+    if (_started) return;
+    _started = true;
     ASSETS.forEach(a => {
-      const px = a.price;
       state[a.id] = {
-        ...a, price: px,
-        open: px, prevClose: px * (1 - (Math.random()-.5)*.015),
-        high24h: px * 1.012, low24h: px * 0.985,
-        vol24h: a.vol, chg24h: 0, pct24h: 0,
-        ask: px * 1.0002, bid: px * 0.9998,
-        spread: px * 0.0003,
-        lastUpdate: Date.now(),
+        ...a, price: null,
+        open: null, prevClose: null,
+        high24h: null, low24h: null,
+        vol24h: null, chg24h: 0, pct24h: 0,
+        ask: null, bid: null,
+        spread: null,
+        live: false,
+        lastUpdate: 0,
       };
-      priceHistory[a.id] = buildSeed(px, a.cat);
+      priceHistory[a.id] = [];
     });
     startTicker();
-    startWhaleEngine();
   }
 
   function buildSeed(basePrice, cat) {
@@ -158,22 +156,17 @@ const MarketData = (() => {
   function startTicker() {
     const TICK_RATE = isMobile ? _TICK_INTERVAL.mobile : _TICK_INTERVAL.desktop;
     tickTimer = setInterval(() => {
-      // Skip processing if page/tab is hidden (saves CPU)
       if (document.hidden) return;
-
-      ASSETS.forEach(a => tick(a.id));
-      
-      // Throttle 'tick' emissions: only emit every 2nd tick on mobile (every 6s)
-      // and every tick on desktop (1.4s is already slow enough)
       _tickCounter++;
       if (isMobile && _tickCounter % 2 !== 0) return;
-      
       emit('tick', getTickerSnapshot());
     }, TICK_RATE);
   }
 
   function tick(id) {
+    return;
     const s   = state[id];
+    if (!s || s.live) return;
     const vol = VOLS[s.cat] || 0.001;
 
     // Boot regime on first tick
@@ -228,7 +221,7 @@ const MarketData = (() => {
   // ── Order Book ───────────────────────────────────────────
   function getOrderBook(id, depth = 12) {
     const s = state[id];
-    if (!s) return { asks: [], bids: [], mid: 0, spread: 0 };
+    if (!s || !Number.isFinite(s.price) || s.price <= 0) return { asks: [], bids: [], mid: 0, spread: 0 };
     const px = s.price;
     const step = s.price > 1000 ? 5 : s.price > 100 ? 0.5 : s.price > 1 ? 0.02 : 0.0002;
     const asks = [], bids = [];
@@ -278,7 +271,7 @@ const MarketData = (() => {
   function getTickerSnapshot() {
     return ASSETS.slice(0, 12).map(a => {
       const s = state[a.id];
-      return { sym: a.sym, price: s.price, pct: s.pct24h };
+      return { id: a.id, sym: a.sym, price: s.price, pct: s.pct24h, live: !!s.live };
     });
   }
 
@@ -367,7 +360,9 @@ const MarketData = (() => {
     // ── Look up asset ──────────────────────────────────────
     const asset = ASSETS.find(a => a.id === id);
     if (!asset) return [];
-    const currentPrice = state[id]?.price || asset.price;
+    return [];
+    const currentPrice = state[id]?.price;
+    if (!Number.isFinite(currentPrice) || currentPrice <= 0) return [];
     const refPrice     = asset.price;
     const cat          = asset.cat || 'crypto';
 
@@ -707,6 +702,7 @@ const MarketData = (() => {
 
     const prev  = s.price;
     s.price     = data.price;
+    s.live      = true;
     s.ask       = data.ask  || parseFloat((data.price * 1.0002).toFixed(8));
     s.bid       = data.bid  || parseFloat((data.price * 0.9998).toFixed(8));
     s.spread    = parseFloat((s.ask - s.bid).toFixed(8));
