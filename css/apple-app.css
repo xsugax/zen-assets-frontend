@@ -1,0 +1,944 @@
+/* Zen Assets — Apple-store native feel.
+   Phone: iOS. iPad: iPadOS split. Mac: macOS sidebar + toolbar.
+   Loaded after coinbase.css so this pass owns the final chrome. */
+
+:root {
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --apple-bg: #F2F2F7;
+  --apple-surface: #FFFFFF;
+  --apple-elevated: #FFFFFF;
+  --apple-label: #000000;
+  --apple-secondary: #3C3C43;
+  --apple-tertiary: #8E8E93;
+  --apple-fill: #E5E5EA;
+  --apple-fill-2: #F2F2F7;
+  --apple-separator: rgba(60, 60, 67, 0.18);
+  --apple-blue: #0052FF;
+  --apple-blue-press: #003ECC;
+  --apple-up: #05B169;
+  --apple-down: #CF202F;
+  --apple-radius: 12px;
+  --apple-radius-lg: 20px;
+  --apple-nav: 52px;
+  --apple-tab: 56px;
+  --apple-blur: saturate(180%) blur(22px);
+  --topbar-h: 52px;
+  --sidebar-w: 272px;
+}
+
+html[data-mode="dark"] {
+  --apple-bg: #000000;
+  --apple-surface: #1C1C1E;
+  --apple-elevated: #2C2C2E;
+  --apple-label: #FFFFFF;
+  --apple-secondary: #EBEBF5;
+  --apple-tertiary: #8E8E93;
+  --apple-fill: #2C2C2E;
+  --apple-fill-2: #1C1C1E;
+  --apple-separator: rgba(84, 84, 88, 0.65);
+}
+
+html,
+body,
+#login-screen,
+#app,
+#app.app-visible,
+#desk-account,
+.admin-body {
+  font-family: var(--apple-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  background: var(--apple-bg) !important;
+  color: var(--apple-label) !important;
+}
+
+#zen-splash,
+#loading-screen {
+  background: var(--apple-bg) !important;
+}
+.splash-brand,
+.boot-brand-main {
+  font-family: var(--apple-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--apple-label) !important;
+}
+.splash-mark,
+.boot-mark {
+  border-radius: 22% !important;
+  box-shadow: 0 10px 28px rgba(0, 82, 255, 0.18) !important;
+}
+
+/* ── Homepage canvas ─────────────────────────────────────── */
+#login-screen.login-screen {
+  background: var(--apple-bg) !important;
+}
+#login-screen .login-top-nav.desk-nav {
+  min-height: calc(var(--apple-nav) + env(safe-area-inset-top, 0px)) !important;
+  padding:
+    env(safe-area-inset-top, 0px)
+    max(16px, env(safe-area-inset-right, 0px))
+    0
+    max(16px, env(safe-area-inset-left, 0px)) !important;
+  background: rgba(242, 242, 247, 0.78) !important;
+  border-bottom: 0.5px solid var(--apple-separator) !important;
+  box-shadow: none !important;
+  backdrop-filter: var(--apple-blur) !important;
+  -webkit-backdrop-filter: var(--apple-blur) !important;
+}
+html[data-mode="dark"] #login-screen .login-top-nav.desk-nav {
+  background: rgba(28, 28, 30, 0.78) !important;
+  border-bottom-color: var(--apple-separator) !important;
+}
+#login-screen .brand-main,
+#login-screen .brand-text .brand-main,
+#app .brand-main {
+  font-family: var(--apple-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--apple-label) !important;
+}
+#login-screen .desk-nav .ltn-links a {
+  font-family: var(--apple-font) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--apple-label) !important;
+}
+#login-screen .desk-nav .ltn-signin {
+  color: var(--apple-blue) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+#login-screen .desk-nav .ltn-register,
+#login-screen .desk-btn-gold,
+#desk-account .desk-btn-gold,
+#login-screen .desk-plan-choose,
+.btn-login,
+.btn-register,
+.btn-primary,
+#app .btn-primary {
+  background: var(--apple-blue) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  min-height: 44px !important;
+  font-family: var(--apple-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: none !important;
+}
+#login-screen .desk-nav .ltn-register:hover,
+#login-screen .desk-btn-gold:hover,
+#desk-account .desk-btn-gold:hover,
+.btn-login:hover,
+.btn-register:hover,
+.btn-primary:hover {
+  background: var(--apple-blue-press) !important;
+}
+#login-screen .desk-btn-quiet,
+#desk-account .desk-btn-quiet {
+  background: var(--apple-fill) !important;
+  color: var(--apple-label) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+}
+#login-screen .ltn-menu-btn,
+#sidebar-toggle.desk-menu-btn {
+  min-width: 44px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--apple-fill) !important;
+  color: var(--apple-blue) !important;
+  font: 600 15px/1 var(--apple-font) !important;
+}
+
+#login-screen .desk-home,
+#desk-account {
+  font-family: var(--apple-font) !important;
+  color: var(--apple-label) !important;
+}
+#login-screen .desk-kicker,
+#desk-account .desk-kicker,
+#login-screen .ascent-cinema-kicker {
+  color: var(--apple-blue) !important;
+  font-family: var(--apple-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+#login-screen .desk-hero h1,
+#login-screen .desk-section h2,
+#desk-account h2,
+#app .sh-title,
+#app .ch-title {
+  font-family: var(--apple-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--apple-label) !important;
+}
+#login-screen .desk-hero h1 {
+  font-size: clamp(34px, 5.4vw, 64px) !important;
+  line-height: 1.05 !important;
+  max-width: 16ch;
+}
+#login-screen .desk-hero p:not(.desk-kicker),
+#login-screen .desk-section-head + p,
+#login-screen .desk-hero-copy > p:not(.desk-kicker),
+#login-screen .desk-plan-note {
+  color: var(--apple-tertiary) !important;
+  font-family: var(--apple-font) !important;
+  font-size: 17px !important;
+  line-height: 1.47 !important;
+  font-weight: 400 !important;
+}
+
+#login-screen .chain-shell,
+#login-screen .desk-plan,
+#login-screen .desk-calc-panel,
+#login-screen .learn-card,
+#login-screen .desk-faq .faq-list,
+#login-screen .desk-vision-card,
+#login-screen .desk-place,
+#desk-account .desk-account-intro,
+#desk-account .desk-metric,
+#desk-account .desk-holdings-panel,
+#desk-account .desk-open-panel,
+#desk-account .desk-deposit-panel,
+#desk-account .desk-invest,
+.glass-card,
+#app .glass-card,
+.kpi-card {
+  background: var(--apple-surface) !important;
+  border: 0 !important;
+  border-radius: var(--apple-radius-lg) !important;
+  box-shadow: none !important;
+  color: var(--apple-label) !important;
+}
+#login-screen .desk-vision-card img,
+#login-screen .desk-place img {
+  border-radius: 16px !important;
+}
+#login-screen .chain-list,
+#login-screen .wallet-row,
+#desk-account .desk-deposit-rail {
+  border-color: var(--apple-separator) !important;
+}
+#login-screen .wallet-row code,
+#login-screen #ascent-cinema .ad-wallet code,
+#desk-account .desk-deposit-rail code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-all !important;
+  color: var(--apple-label) !important;
+}
+
+.zen-lang,
+.zen-theme {
+  border: 0 !important;
+  background: var(--apple-fill) !important;
+  color: var(--apple-label) !important;
+  border-radius: 8px !important;
+  font-family: var(--apple-font) !important;
+}
+
+/* ── Auth sheets ─────────────────────────────────────────── */
+#login-overlay.visible,
+#register-overlay.visible,
+#forgot-password-overlay.visible {
+  background: rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+html[data-mode="dark"] #login-overlay.visible,
+html[data-mode="dark"] #register-overlay.visible,
+html[data-mode="dark"] #forgot-password-overlay.visible {
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+.login-form-card,
+.register-card,
+#login-screen .login-form-card,
+#login-screen .register-card,
+#login-overlay.visible .login-form-card {
+  background: var(--apple-surface) !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18) !important;
+  color: var(--apple-label) !important;
+}
+.login-title,
+#login-overlay .login-title,
+.register-header h2 {
+  font-family: var(--apple-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--apple-label) !important;
+}
+.login-subtitle-enhanced,
+#login-overlay .login-subtitle-enhanced,
+.login-form .form-group label,
+.register-form .form-group label {
+  font-family: var(--apple-font) !important;
+  color: var(--apple-tertiary) !important;
+}
+.login-form .form-input,
+.register-form .form-input,
+#login-overlay .form-input {
+  min-height: 44px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--apple-fill-2) !important;
+  color: var(--apple-label) !important;
+  font-family: var(--apple-font) !important;
+  font-size: 17px !important;
+  box-shadow: inset 0 0 0 0.5px var(--apple-separator) !important;
+}
+.login-mode-tabs {
+  background: var(--apple-fill) !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  padding: 2px !important;
+}
+.login-tab {
+  border-radius: 7px !important;
+  font-family: var(--apple-font) !important;
+  font-weight: 600 !important;
+}
+.login-tab.active {
+  background: var(--apple-surface) !important;
+  color: var(--apple-label) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+}
+.auth-tab.active { border-color: var(--apple-blue) !important; }
+.auth-modal-close {
+  width: 30px !important;
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--apple-fill) !important;
+  color: var(--apple-tertiary) !important;
+}
+
+/* ── Logged-in app chrome ────────────────────────────────── */
+#app,
+#app.app-visible,
+#main-content,
+#app #main-content {
+  background: var(--apple-bg) !important;
+  color: var(--apple-label) !important;
+}
+#topbar,
+#app #topbar,
+#app .topbar {
+  min-height: calc(var(--apple-nav) + env(safe-area-inset-top, 0px)) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  background: rgba(242, 242, 247, 0.78) !important;
+  border-bottom: 0.5px solid var(--apple-separator) !important;
+  box-shadow: none !important;
+  backdrop-filter: var(--apple-blur) !important;
+  -webkit-backdrop-filter: var(--apple-blur) !important;
+}
+html[data-mode="dark"] #topbar,
+html[data-mode="dark"] #app #topbar {
+  background: rgba(28, 28, 30, 0.78) !important;
+}
+#sidebar,
+#app #sidebar,
+#app .sidebar {
+  background: rgba(242, 242, 247, 0.92) !important;
+  border-right: 0.5px solid var(--apple-separator) !important;
+  box-shadow: none !important;
+}
+html[data-mode="dark"] #sidebar,
+html[data-mode="dark"] #app #sidebar {
+  background: rgba(28, 28, 30, 0.94) !important;
+}
+#sidebar .nav-group-label {
+  font-family: var(--apple-font) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--apple-tertiary) !important;
+}
+#sidebar .nav-item,
+#sidebar .ni-label {
+  font-family: var(--apple-font) !important;
+  color: var(--apple-label) !important;
+  border-radius: 10px !important;
+}
+#sidebar .nav-item:hover {
+  background: var(--apple-fill) !important;
+}
+#sidebar .nav-item.active,
+#sidebar .nav-item.active .ni-label {
+  background: var(--apple-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+#sidebar .nav-item.active .ni-icon,
+#sidebar .nav-item.active .ni-icon i {
+  color: #FFFFFF !important;
+}
+#app .market-pulse-bar,
+#market-pulse-bar {
+  background: var(--apple-fill) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+}
+#app .kpi-label,
+#app .mpb-sym,
+#app .user-tier,
+#app .sh-breadcrumb,
+#desk-account .desk-metric span {
+  font-family: var(--apple-font) !important;
+  color: var(--apple-tertiary) !important;
+  font-weight: 500 !important;
+}
+#app .kpi-value,
+#app .mpb-price,
+#desk-account .desk-metric strong {
+  font-family: var(--apple-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--apple-label) !important;
+}
+.user-dropdown,
+.notif-panel {
+  background: var(--apple-surface) !important;
+  border: 0.5px solid var(--apple-separator) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16) !important;
+}
+#desk-account .desk-balance-hero {
+  background: var(--apple-surface) !important;
+  border-radius: 22px !important;
+  padding: 22px 20px !important;
+}
+
+/* Admin */
+body.admin-body,
+.admin-app,
+.admin-main,
+.admin-login-screen {
+  background: var(--apple-bg) !important;
+  font-family: var(--apple-font) !important;
+}
+.admin-header,
+.admin-sidebar,
+.admin-card,
+.admin-login-container {
+  background: var(--apple-surface) !important;
+  border-color: var(--apple-separator) !important;
+  font-family: var(--apple-font) !important;
+}
+
+/* ── Phone: iOS ──────────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --sidebar-w: 0px;
+    --topbar-h: 52px;
+  }
+
+  #login-screen .login-container {
+    padding: 8px 16px 48px !important;
+  }
+  #login-screen .desk-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 0 8px !important;
+    gap: 18px !important;
+  }
+  #login-screen .desk-hero h1 {
+    font-size: 34px !important;
+    max-width: none !important;
+  }
+  #login-screen .desk-hero-art {
+    min-height: 0 !important;
+  }
+  #login-screen .desk-section h2 {
+    font-size: 28px !important;
+  }
+  #login-screen .desk-vision-grid,
+  #login-screen .desk-plan-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  #login-screen .ltn-links { display: none; }
+  #login-screen .login-top-nav.nav-open .ltn-links {
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--apple-surface) !important;
+    border-radius: 0 0 16px 16px !important;
+    padding: 8px 16px 16px !important;
+  }
+  #login-screen .login-top-nav.nav-open .ltn-links a {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    border-bottom: 0.5px solid var(--apple-separator) !important;
+    font-size: 17px !important;
+  }
+  #login-screen .zen-lang [data-lang-name],
+  #login-screen .ltn-signin { display: none !important; }
+
+  #login-overlay.visible,
+  #register-overlay.visible,
+  #forgot-password-overlay.visible {
+    align-items: stretch !important;
+    padding:
+      env(safe-area-inset-top, 0px)
+      0
+      env(safe-area-inset-bottom, 0px)
+      0 !important;
+    background: var(--apple-bg) !important;
+    backdrop-filter: none !important;
+  }
+  #login-overlay.visible .login-form-card,
+  #register-overlay.visible .register-card,
+  #forgot-password-overlay.visible .register-card {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 100dvh !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 18px 20px 28px !important;
+    overflow-y: auto !important;
+  }
+  #login-overlay .login-title {
+    font-size: 34px !important;
+    margin: 18px 0 8px !important;
+  }
+
+  #sidebar,
+  #app #sidebar { display: none !important; }
+  #main-content,
+  #app #main-content {
+    left: 0 !important;
+    padding: 16px 16px calc(var(--apple-tab) + 28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #app .ticker-wrap,
+  #app .market-pulse-bar,
+  #app .hdr-stat,
+  #app .hdr-time-block,
+  #app .zen-lang [data-lang-name],
+  #sidebar-toggle.desk-menu-btn { display: none !important; }
+
+  #app.app-visible ~ #mobile-bottom-nav.mobile-bottom-nav,
+  #mobile-bottom-nav.mobile-bottom-nav {
+    display: none;
+  }
+  #app.app-visible ~ #mobile-bottom-nav.mobile-bottom-nav {
+    display: flex !important;
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: auto !important;
+    min-height: calc(var(--apple-tab) + env(safe-area-inset-bottom, 0px)) !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-around !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    background: rgba(249, 249, 249, 0.86) !important;
+    border-top: 0.5px solid var(--apple-separator) !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: var(--apple-blur) !important;
+    -webkit-backdrop-filter: var(--apple-blur) !important;
+    z-index: 9998 !important;
+  }
+  html[data-mode="dark"] #app.app-visible ~ #mobile-bottom-nav.mobile-bottom-nav {
+    background: rgba(22, 22, 24, 0.86) !important;
+  }
+  #mobile-bottom-nav .mbn-item {
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 4px 2px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--apple-tertiary) !important;
+    font-family: var(--apple-font) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+  }
+  #mobile-bottom-nav .mbn-item i {
+    display: block !important;
+    font-size: 20px !important;
+    color: inherit !important;
+  }
+  #mobile-bottom-nav .mbn-item.active {
+    background: transparent !important;
+    color: var(--apple-blue) !important;
+    border: 0 !important;
+  }
+  #mobile-bottom-nav .mbn-item.active i { color: var(--apple-blue) !important; }
+
+  #mobile-more-menu .mmm-panel {
+    background: var(--apple-surface) !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #mobile-more-menu .mmm-item {
+    min-height: 44px !important;
+    border-radius: 10px !important;
+    background: var(--apple-fill-2) !important;
+    font-family: var(--apple-font) !important;
+  }
+
+  #desk-account .desk-account-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #desk-account .desk-balance-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  #desk-account .desk-balance-actions .desk-btn-gold {
+    grid-column: 1 / -1;
+  }
+  #smartsupp-widget-container,
+  #smartsupp-widget-container > div,
+  #chat-application {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ── iPad: iPadOS ────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 1194px) {
+  :root {
+    --sidebar-w: 248px;
+    --topbar-h: 56px;
+  }
+
+  #login-screen .login-container {
+    max-width: 980px !important;
+    padding: 12px 28px 72px !important;
+  }
+  #login-screen .desk-hero {
+    display: grid !important;
+    grid-template-columns: 1.05fr 0.95fr !important;
+    gap: 28px !important;
+    align-items: center !important;
+    padding: 28px 0 16px !important;
+  }
+  #login-screen .desk-hero h1 {
+    font-size: 44px !important;
+  }
+  #login-screen .desk-hero-art { min-height: 420px !important; }
+  #login-screen .desk-vision-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  #login-screen .desk-plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #login-screen .login-top-nav.desk-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-height: 56px !important;
+  }
+  #login-screen .ltn-brand,
+  #login-screen .brand-pill {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+  }
+  #login-screen .brand-text {
+    display: block !important;
+  }
+  #login-screen .brand-main,
+  #login-screen .brand-text .brand-main {
+    display: inline !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+  }
+  #login-screen .ltn-menu-btn { display: none !important; }
+  #login-screen .ltn-links {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  #login-screen .ltn-links a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+  }
+  #login-screen .zen-lang { display: none !important; }
+  #login-screen .ltn-actions { flex: 0 0 auto !important; }
+
+  #login-overlay.visible .login-form-card,
+  #register-overlay.visible .register-card {
+    width: min(520px, calc(100vw - 80px)) !important;
+    max-width: 520px !important;
+    border-radius: 22px !important;
+    padding: 32px 32px 28px !important;
+  }
+  #login-overlay .login-title { font-size: 32px !important; }
+
+  #app.app-visible ~ #mobile-bottom-nav,
+  #mobile-bottom-nav,
+  #mobile-more-menu { display: none !important; }
+
+  #sidebar,
+  #app #sidebar {
+    display: flex !important;
+    width: var(--sidebar-w) !important;
+    padding: 12px 10px 20px !important;
+  }
+  #sidebar .ni-label,
+  #sidebar .ni-badge,
+  #sidebar .nav-group-label,
+  #sidebar .sidebar-health span {
+    display: inline !important;
+  }
+  #sidebar .nav-item {
+    min-height: 44px !important;
+    padding: 8px 12px !important;
+  }
+  #main-content,
+  #app #main-content {
+    left: var(--sidebar-w) !important;
+    padding: 24px 28px 40px !important;
+  }
+  #sidebar-toggle.desk-menu-btn { display: none !important; }
+  #app .ticker-wrap { display: none !important; }
+  #desk-account .desk-account-grid {
+    grid-template-columns: 1.1fr 0.9fr !important;
+    gap: 16px !important;
+  }
+}
+
+/* ── MacBook: macOS ──────────────────────────────────────── */
+@media (min-width: 1195px) {
+  :root {
+    --sidebar-w: 272px;
+    --topbar-h: 56px;
+  }
+
+  #login-screen .login-top-nav.desk-nav {
+    padding-left: max(40px, calc((100% - 1180px) / 2)) !important;
+    padding-right: max(40px, calc((100% - 1180px) / 2)) !important;
+  }
+  #login-screen .login-container {
+    max-width: 1180px !important;
+    padding: 20px 40px 96px !important;
+  }
+  #login-screen .desk-hero {
+    display: grid !important;
+    grid-template-columns: 1.08fr 0.92fr !important;
+    gap: 48px !important;
+    padding: 48px 0 28px !important;
+  }
+  #login-screen .desk-hero h1 {
+    font-size: 64px !important;
+    max-width: 12ch;
+  }
+  #login-screen .desk-vision-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+  #login-screen .desk-plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  #login-overlay.visible .login-form-card,
+  #register-overlay.visible .register-card {
+    width: 440px !important;
+    max-width: 440px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  #app.app-visible ~ #mobile-bottom-nav,
+  #mobile-bottom-nav,
+  #mobile-more-menu { display: none !important; }
+
+  #sidebar,
+  #app #sidebar {
+    display: flex !important;
+    width: var(--sidebar-w) !important;
+    padding: 14px 12px 24px !important;
+  }
+  #sidebar .ni-label,
+  #sidebar .ni-badge,
+  #sidebar .nav-group-label,
+  #sidebar .sidebar-health span {
+    display: inline !important;
+  }
+  #sidebar .nav-item {
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+  }
+  #sidebar .nav-item:hover {
+    background: rgba(0, 82, 255, 0.08) !important;
+  }
+  #main-content,
+  #app #main-content {
+    left: var(--sidebar-w) !important;
+    padding: 28px 36px 48px !important;
+  }
+  #sidebar-toggle.desk-menu-btn { display: none !important; }
+  #desk-account .desk-account-grid {
+    grid-template-columns: 1.15fr 0.85fr !important;
+    gap: 20px !important;
+  }
+  #app .topbar-left,
+  #app .topbar-right {
+    gap: 10px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #login-screen .login-top-nav.desk-nav,
+  #topbar,
+  #mobile-bottom-nav {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Final pass: match Coinbase specificity so Apple chrome actually wins. */
+#login-screen .desk-nav .ltn-register,
+#login-screen .desk-btn-gold,
+#desk-account .desk-btn-gold,
+#login-screen .desk-plan-choose,
+.btn-login,
+.btn-primary.btn-login,
+.register-form .btn-register,
+.btn-register,
+.btn-primary,
+#app .btn-primary,
+#login-overlay .btn-login {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+#login-screen .login-form-card,
+#login-screen .register-card,
+#login-screen #login-overlay.visible .login-form-card,
+#login-screen #register-overlay.visible .register-card,
+#login-screen #forgot-password-overlay.visible .register-card {
+  border-radius: 20px !important;
+}
+#login-screen .plan-pick-engine,
+.plan-pick-engine {
+  color: var(--apple-secondary) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+}
+#login-screen .plan-pick select.form-input,
+#login-screen #reg-plan {
+  background: var(--apple-fill-2) !important;
+  color: var(--apple-label) !important;
+  border: 0 !important;
+}
+
+@media (max-width: 767px) {
+  #login-screen .desk-nav .ltn-signin {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 32px !important;
+    padding: 0 8px !important;
+    color: #0052FF !important;
+    background: transparent !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+  }
+  #login-screen #login-overlay.visible,
+  #login-screen #register-overlay.visible,
+  #login-screen #forgot-password-overlay.visible {
+    padding: 0 !important;
+    align-items: stretch !important;
+    background: #F2F2F7 !important;
+  }
+  html[data-mode="dark"] #login-screen #login-overlay.visible,
+  html[data-mode="dark"] #login-screen #register-overlay.visible,
+  html[data-mode="dark"] #login-screen #forgot-password-overlay.visible {
+    background: #000000 !important;
+  }
+  #login-screen #login-overlay.visible .login-form-card,
+  #login-screen #register-overlay.visible .register-card,
+  #login-screen #forgot-password-overlay.visible .register-card {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding:
+      max(16px, env(safe-area-inset-top, 0px))
+      20px
+      calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+  }
+  html:has(#login-overlay.visible) #smartsupp-widget-container,
+  html:has(#register-overlay.visible) #smartsupp-widget-container,
+  html:has(#forgot-password-overlay.visible) #smartsupp-widget-container,
+  html:has(#login-overlay.visible) #chat-application,
+  html:has(#register-overlay.visible) #chat-application,
+  html:has(#forgot-password-overlay.visible) #chat-application {
+    display: none !important;
+  }
+  #login-screen #login-overlay .login-title {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+    margin: 16px 0 8px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1194px) {
+  #login-screen #login-overlay.visible .login-form-card,
+  #login-screen #register-overlay.visible .register-card {
+    width: min(520px, calc(100vw - 80px)) !important;
+    max-width: 520px !important;
+    border-radius: 22px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 980px) {
+  #login-screen .ltn-links a[href="#desk-calc"],
+  #login-screen .ltn-links a[href="#lp-faq"] {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1195px) {
+  #login-screen .brand-text {
+    display: block !important;
+  }
+  #login-screen .brand-main,
+  #login-screen .brand-text .brand-main {
+    display: inline !important;
+  }
+  #login-screen #login-overlay.visible .login-form-card,
+  #login-screen #register-overlay.visible .register-card {
+    width: 440px !important;
+    max-width: 440px !important;
+    border-radius: 16px !important;
+  }
+}
